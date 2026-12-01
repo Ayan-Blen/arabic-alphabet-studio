@@ -1,0 +1,1553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arabic Alphabet Studio</title>
+<meta name="description" content="Learn to read the Arabic alphabet in 28 short lessons: shape families, tracing, joining and spaced review.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--surface:#FFFFFF;--surface-alt:#F3F5F7;--line:#D5DAE0;--ink:#14191F;--ink-muted:#5A6470;--primary:#0F4C5C;--primary-soft:#DCEAED;--accent:#A95408;--accent-soft:#F6E9DC;--positive:#1D7C4A;--negative:#9B1C13;--ghost:#E1E6EA;--hover:#E8ECEF;
+--sans:Inter,Arial,"Helvetica Neue",sans-serif;--arf:"Noto Naskh Arabic","Amiri","Geeza Pro","Times New Roman",serif;--r-sm:2px;--r-md:4px;--r-lg:8px;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--surface:#11161C;--surface-alt:#1A2129;--line:#2E3843;--ink:#ECEFF3;--ink-muted:#A3ADB8;--primary:#6FB5C4;--primary-soft:#1D434D;--accent:#EC9A4F;--accent-soft:#3A2A1C;--positive:#6FD3A0;--negative:#EA6A5E;--ghost:#26303A;--hover:#222B34}}
+:root[data-theme=dark]{--surface:#11161C;--surface-alt:#1A2129;--line:#2E3843;--ink:#ECEFF3;--ink-muted:#A3ADB8;--primary:#6FB5C4;--primary-soft:#1D434D;--accent:#EC9A4F;--accent-soft:#3A2A1C;--positive:#6FD3A0;--negative:#EA6A5E;--ghost:#26303A;--hover:#222B34}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--surface);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.6;-webkit-text-size-adjust:100%}
+a{color:var(--primary);font-weight:600;text-decoration:none}a:hover{text-decoration:underline}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+.ar{font-family:var(--arf);font-weight:500;line-height:1.7;unicode-bidi:isolate}
+.he{font-family:"Times New Roman",serif;font-size:20px}
+.inl{font-size:1.35em;line-height:1}.inl-lg{font-size:1.5em;line-height:1}
+.hl{color:var(--primary);font-weight:700}
+.muted{color:var(--ink-muted)}.small{font-size:13px;line-height:20px}.tnum{font-variant-numeric:tabular-nums}
+.eyebrow{font-size:12px;line-height:16px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--primary)}.eyebrow.muted{color:var(--ink-muted)}
+.lbl{display:block;font-size:12px;line-height:16px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-muted);margin-bottom:6px}
+.title{margin:4px 0 0;font-size:28px;line-height:34px;font-weight:700;letter-spacing:-.01em}
+.h2{margin:0;font-size:20px;line-height:28px;font-weight:600}.h3{margin:0;font-size:18px;line-height:26px;font-weight:600}.h4{margin:0;font-size:16px;line-height:24px;font-weight:600}
+.lead{margin:8px 0 0;font-size:16px;line-height:26px;color:var(--ink);max-width:720px}
+.page-head{margin-bottom:24px}
+.note{margin:16px 0 0;padding:12px 14px;background:var(--surface-alt);border-radius:var(--r-md);font-size:14px;line-height:22px}
+.note.warn{border-left:0;color:var(--ink)}
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 16px;border-radius:var(--r-sm);border:1px solid var(--ink-muted);background:var(--surface);color:var(--ink);font-size:14px;font-weight:600;cursor:pointer;text-decoration:none;white-space:nowrap}
+.btn:hover{background:var(--hover);text-decoration:none}
+.btn-primary{background:var(--primary);border-color:var(--primary);color:var(--surface)}.btn-primary:hover{background:var(--primary);filter:brightness(1.12)}
+.btn-soft{background:var(--primary-soft);border-color:var(--primary);color:var(--primary)}
+.btn-ghost{border-color:transparent;color:var(--primary);padding:0 10px}
+.btn-danger{background:var(--negative);border-color:var(--negative);color:var(--surface)}
+.btn-lg{min-height:48px;padding:0 24px;font-size:16px}.btn-xl{min-height:64px;padding:0 28px;font-size:17px}.btn-sm{min-height:36px;font-size:13px}
+.btn[disabled],.btn[aria-disabled="true"]{background:var(--surface-alt);border-color:var(--line);color:var(--ink-muted);cursor:not-allowed;filter:none}
+.link-btn{background:none;border:0;padding:4px 0;color:var(--primary);font-weight:600;cursor:pointer;min-height:44px}
+.row-btns{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:16px}.row-btns.center{justify-content:center}
+.icon-btn{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid var(--line);border-radius:var(--r-sm);color:var(--ink);flex:0 0 auto}
+.select,.input{font:inherit;font-size:15px;padding:10px 12px;border:1px solid var(--ink-muted);border-radius:var(--r-sm);background:var(--surface);color:var(--ink);width:100%}
+.mono{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px}
+/* shell */
+.shell{display:flex;min-height:100vh}
+.rail{flex:0 0 220px;background:var(--surface-alt);border-right:1px solid var(--line);padding:24px 14px;display:flex;flex-direction:column;gap:22px;position:sticky;top:0;height:100vh}
+.brand{display:flex;align-items:center;gap:10px;padding:0 10px;color:var(--ink);font-weight:700;font-size:16px}.brand:hover{text-decoration:none}
+.brand-mark{font-size:30px;line-height:30px;color:var(--primary);font-weight:700}
+.rail-links{display:flex;flex-direction:column;gap:2px}
+.nav-a{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:var(--r-sm);color:var(--ink);font-size:15px;font-weight:600}
+.nav-a:hover{background:var(--hover);text-decoration:none}
+.nav-a.is-active{background:var(--primary-soft);color:var(--primary)}
+.nav-badge{margin-left:auto;font-size:12px;color:var(--accent);font-variant-numeric:tabular-nums}
+.rail-foot{margin-top:auto;padding:12px 10px 0;border-top:1px solid var(--line)}
+.main{flex:1;min-width:0;padding:36px 40px 64px;outline:none}
+.wrap{max-width:1040px;margin:0 auto;display:flex;flex-direction:column;gap:28px}
+.wrap>.page-head{margin-bottom:-4px}
+.tabbar{display:none}
+@media (max-width:760px){
+ .rail{display:none}.main{padding:20px 16px 96px}.wrap{gap:22px}
+ .tabbar{display:flex;position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:1px solid var(--line);padding:4px 4px calc(6px + env(safe-area-inset-bottom));z-index:5}
+ .tab-a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px;min-height:52px;font-size:11px;font-weight:600;color:var(--ink-muted)}
+ .tab-a.is-active{color:var(--primary)}.tab-a:hover{text-decoration:none}
+ .title{font-size:24px;line-height:30px}
+}
+.notice{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:12px 14px;background:var(--accent-soft);border-radius:var(--r-md);font-size:14px;line-height:21px}
+/* cards and tiles */
+.card{border:1px solid var(--line);border-radius:var(--r-md);background:var(--surface)}
+.card.pad{padding:24px}.card.danger{border-color:var(--line)}
+.hero-card{display:flex;flex-wrap:wrap;overflow:hidden}
+.hero-l{flex:1 1 360px;padding:28px;display:flex;flex-direction:column;gap:8px}
+.hero-l .row-btns{margin-top:12px}
+.hero-r{flex:1 1 280px;background:var(--surface-alt);display:flex;align-items:center;justify-content:center;gap:22px;padding:28px;flex-wrap:wrap}
+.hero-g{font-size:56px;line-height:90px;color:var(--ink-muted)}.hero-g.cur{font-size:92px;color:var(--primary);font-weight:700}.hero-g.known{color:var(--ink)}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px}
+.tile{border:1px solid var(--line);border-radius:var(--r-md);padding:20px;display:flex;flex-direction:column;gap:6px}
+.tile-k{font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-muted)}
+.tile-v{font-size:36px;line-height:42px;font-weight:700;font-variant-numeric:tabular-nums}.tile-v small{font-size:15px;font-weight:600;color:var(--ink-muted)}.tile-v.accent{color:var(--accent)}
+.tile-ar{font-size:26px;line-height:40px;text-align:left}
+.bar{height:6px;background:var(--line);border-radius:2px;overflow:hidden}.bar span{display:block;height:100%;background:var(--primary)}
+.sec-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:12px}
+.unit-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));border-top:1px solid var(--line)}
+.us{display:flex;flex-direction:column;gap:2px;padding:14px 12px;border-bottom:1px solid var(--line);color:var(--ink);font-weight:400}.us:hover{background:var(--surface-alt);text-decoration:none}
+.us.is-cur{border-bottom:3px solid var(--primary)}
+.us-k{font-size:12px;font-weight:600;color:var(--ink-muted)}.us.is-cur .us-k{color:var(--primary)}.us-n{font-size:14px;font-weight:600}.us-ar{font-size:22px;line-height:36px;text-align:left}
+.list{display:flex;flex-direction:column;margin-top:8px}
+.list-a{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-top:1px solid var(--line);color:var(--ink);font-weight:400}.list-a:last-child{border-bottom:1px solid var(--line)}
+/* path */
+.unit{padding:20px 24px}.unit.is-cur{border-color:var(--primary)}
+.unit-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;padding-bottom:12px}
+.unit-ar{font-size:38px;line-height:58px}
+.prow{display:flex;align-items:center;gap:14px;padding:12px 0;border-top:1px solid var(--line);font-size:15px;line-height:22px}
+.prow.is-cur{background:var(--primary-soft);margin:0 -24px;padding:12px 24px;border-top-color:var(--primary)}
+.prow.is-locked{color:var(--ink-muted)}
+.st{display:inline-flex;flex:0 0 auto}.st-done{color:var(--positive)}.st-cur{color:var(--primary)}.st-lock{color:var(--ink-muted)}
+.row-g{font-size:28px;width:44px;text-align:center;flex:0 0 auto}.row-g.sm{font-size:20px}
+.prow-t{flex:1;min-width:0}
+.tag{display:inline-block;font-size:11px;line-height:16px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-muted);margin-right:8px;border:1px solid var(--line);padding:1px 6px;border-radius:var(--r-sm)}
+.loose .prow{border-bottom:1px solid var(--line);padding:16px 0}.loose .prow.is-cur{margin:0;padding:16px 24px}
+/* focus mode */
+.focus{min-height:100vh;display:flex;flex-direction:column}
+.fhead{display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px;padding:14px 28px;border-bottom:1px solid var(--line);background:var(--surface);position:sticky;top:0;z-index:4}
+.fhead-t{min-width:180px}.fhead-title{font-size:16px;font-weight:600}
+.steps{flex:1 1 380px;display:flex;gap:6px}
+.step{flex:1;display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:600;color:var(--ink-muted)}
+.step span{height:4px;background:var(--line)}.step.is-done{color:var(--primary)}.step.is-done span{background:var(--primary)}.step.is-cur{color:var(--ink)}.step.is-cur span{background:var(--primary);opacity:.45}
+.qprog{flex:1 1 300px;display:flex;align-items:center;gap:12px}.qprog .bar{flex:1}
+.fbody{flex:1;padding:36px 28px;outline:none}
+.fwrap{max-width:1080px;margin:0 auto}
+.ffoot{position:sticky;bottom:0;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 28px;border-top:1px solid var(--line);background:var(--surface)}
+@media (max-width:760px){.fhead{padding:10px 14px;gap:10px}.fhead-t{min-width:0;flex:1}.steps{flex-basis:100%;order:3}.step{font-size:10px}.fbody{padding:20px 16px}.ffoot{padding:10px 14px}.ffoot .btn-lg{padding:0 18px}.qprog{flex-basis:100%;order:3}}
+/* lesson parts */
+.split{display:flex;flex-wrap:wrap;gap:40px}
+.split-a{flex:1 1 320px;display:flex;flex-direction:column;gap:16px}.split-b{flex:999 1 480px;min-width:0}
+.split-a.narrow{flex:1 1 260px}.split-b.wide{flex:999 1 560px}
+.stage{background:var(--surface-alt);border-radius:var(--r-md);display:flex;align-items:center;justify-content:center;height:300px}
+.stage.small{height:180px;width:180px;margin:0 auto 12px}
+.stage-g{font-size:190px;line-height:1;font-weight:600}.stage.small .stage-g{font-size:110px}
+@media (max-width:760px){.stage{height:200px}.stage-g{font-size:130px}}
+.name-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px}.name-ar{font-size:30px}
+.vrow{display:flex;gap:8px;margin-top:8px}
+.vbtn{flex:1;display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;border:1px solid var(--ink-muted);border-radius:var(--r-sm);background:var(--surface);cursor:pointer;font-weight:600}
+.vbtn .ar{font-size:30px;line-height:1.3}.vbtn:hover{background:var(--hover)}
+.family{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-top:20px;padding:14px 18px;background:var(--surface-alt);border-radius:var(--r-md)}
+.family .lbl{margin:0}.family-g{display:flex;gap:18px}
+.fam{display:flex;flex-direction:column;align-items:center}.fam .ar{font-size:34px;line-height:48px}.fam small{font-size:12px;color:var(--ink-muted)}.fam.cur .ar,.fam.cur small{color:var(--primary);font-weight:700}
+.center-col{max-width:640px;margin:0 auto;text-align:center;display:flex;flex-direction:column;align-items:center}
+.center-col .lead{margin-left:auto;margin-right:auto}
+.done{padding-top:24px}
+.dir-cue{display:flex;align-items:center;gap:10px;margin:20px 0 10px;font-size:13px;font-weight:600;color:var(--ink-muted)}
+.forms{display:flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:var(--r-md);overflow:hidden}
+.form{flex:1 1 140px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:18px 10px;background:var(--surface);border:0;border-left:1px solid var(--line);cursor:pointer}
+.form:last-child{border-left:0}.form.is-sel{background:var(--primary-soft)}.form:hover{background:var(--hover)}
+.form-g{font-size:60px;line-height:90px}.form-l{font-size:14px;font-weight:600}.form-n{font-size:12px;color:var(--ink-muted)}
+.ex-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:12px}
+.ex-grid.five{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.ex{display:flex;flex-direction:column;align-items:center;gap:2px;padding:14px 10px;border:1px solid var(--line);border-radius:var(--r-md);background:var(--surface);cursor:pointer;text-align:center}
+.ex:hover{border-color:var(--primary)}.ex.wide{width:100%;max-width:360px}.ex.tall{gap:6px;padding:18px 12px}
+.ex-w{font-size:32px;line-height:52px}.ex-w.big{font-size:48px;line-height:64px}.ex-small{font-size:24px;line-height:40px;color:var(--ink-muted)}
+.ex-t{font-size:13px;color:var(--ink-muted)}.ex-f{font-size:12px;font-weight:600;color:var(--primary)}
+/* trace */
+.seg{display:flex;border-radius:var(--r-sm);overflow:hidden;margin:16px 0 12px}.seg.seg-wrap{flex-wrap:wrap;gap:8px;overflow:visible}
+.seg-b{flex:1;display:flex;flex-direction:column;align-items:center;gap:0;min-height:52px;padding:6px 8px;border:1px solid var(--line);background:var(--surface);cursor:pointer;font-size:13px;font-weight:600}
+.seg.seg-wrap .seg-b{flex:0 1 auto;min-width:96px;border-radius:var(--r-sm)}
+.seg-b .ar{font-size:24px;line-height:32px}.seg-b.is-sel{background:var(--primary-soft);border-color:var(--primary);color:var(--primary)}
+.pad-wrap{border:1px solid var(--ink-muted);border-radius:var(--r-md);background:var(--surface);overflow:hidden;line-height:0}
+#pad{display:block;touch-action:none;cursor:crosshair}
+.trace-status{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;margin-top:12px;padding:12px 16px;background:var(--surface-alt);border-radius:var(--r-md);min-height:48px}
+.trace-status>svg{flex:0 0 auto}.trace-status>span:not(.small),.trace-status>strong{flex:1;margin-left:8px}
+.ic-ok{color:var(--positive);vertical-align:-4px}.ic-no{color:var(--negative);vertical-align:-4px}
+/* builder and sandbox */
+.build{margin-top:20px;padding:20px;border:1px solid var(--line);border-radius:var(--r-md);display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.build-target{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center}
+.build-out{min-height:96px;display:flex;align-items:center;justify-content:center}.build-w{font-size:64px;line-height:96px}
+.tiles{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:16px}
+.tile-b{display:flex;flex-direction:column;align-items:center;min-width:76px;min-height:76px;padding:6px 10px;border:1px solid var(--ink-muted);border-radius:var(--r-md);background:var(--surface);cursor:pointer;font-size:12px;color:var(--ink-muted)}
+.tile-b .ar{font-size:36px;line-height:50px;color:var(--ink)}.tile-b:hover{background:var(--hover)}.tile-b.is-used{opacity:.35;cursor:default}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.chip{display:flex;flex-direction:column;align-items:center;padding:4px 10px;border:1px solid var(--line);border-radius:var(--r-sm)}.chip .ar{font-size:24px;line-height:36px}.chip small{font-size:11px;color:var(--ink-muted)}
+.kbd{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:16px}
+.key{min-height:52px;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--surface);cursor:pointer}.key .ar{font-size:26px;line-height:36px}.key:hover{background:var(--hover)}
+/* concepts */
+.big-choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:20px 0}
+.big-choice{display:flex;flex-direction:column;align-items:center;gap:4px;padding:18px 12px;border:1px solid var(--ink-muted);border-radius:var(--r-md);background:var(--surface);cursor:pointer}
+.big-choice:hover{background:var(--hover)}.bc-g{font-size:56px;line-height:84px}.big-choice span{font-size:13px;color:var(--ink-muted)}
+.big-choice.sun{border-color:var(--accent)}.big-choice.moon{border-color:var(--primary)}
+.chain{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0}
+.chain-b{display:flex;flex-direction:column;align-items:center;min-width:72px;padding:8px;border:1px solid var(--line);border-radius:var(--r-md)}.chain-b .ar{font-size:36px;line-height:52px}.chain-b small{font-size:12px;color:var(--ink-muted)}
+.g28{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin-top:16px}
+@media (max-width:760px){.g28{grid-template-columns:repeat(4,minmax(0,1fr))}.kbd{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.gcell,.pcell{display:flex;flex-direction:column;align-items:center;gap:0;padding:8px 4px;border:1px solid var(--line);border-radius:var(--r-md);background:var(--surface);cursor:pointer;color:var(--ink);font-weight:400;text-align:center}
+.gcell:hover,.pcell:hover{border-color:var(--primary);text-decoration:none}
+.gcell .ar,.pcell .ar{font-size:32px;line-height:48px}.g28.big .gcell .ar{font-size:40px;line-height:60px}
+.gcell small,.pcell small{font-size:11px;line-height:15px;color:var(--ink-muted)}
+.gcell.sun{background:var(--accent-soft)}.gcell.moon{background:var(--primary-soft)}.gcell.is-sel{outline:2px solid var(--ink);outline-offset:-2px}
+.pcell.is-learning{border-color:var(--primary)}.pcell.is-known{background:var(--primary-soft);border-color:var(--primary)}
+.legend{display:flex;gap:6px;align-items:center;font-size:12px;color:var(--ink-muted)}.lg{display:inline-block;width:12px;height:12px;border:1px solid var(--line);border-radius:2px;margin-left:8px}.lg.learning{border-color:var(--primary)}.lg.known{background:var(--primary-soft);border-color:var(--primary)}
+.detail{margin-top:16px;padding:16px;background:var(--surface-alt);border-radius:var(--r-md);min-height:64px;display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+.detail p{margin:0;flex:1 1 240px}
+/* quiz */
+.quiz{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:24px}
+.q-head{text-align:center}.q-prompt{margin:6px 0 0;font-size:26px;line-height:34px;font-weight:700}
+.q-visual{display:flex;align-items:center;justify-content:center;min-height:170px;background:var(--surface-alt);border-radius:var(--r-md);padding:12px}
+.q-show{font-size:96px;line-height:150px;font-weight:600}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.opt{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:112px;padding:12px;border:1px solid var(--ink-muted);border-radius:var(--r-md);background:var(--surface);cursor:pointer}
+.opt:hover{background:var(--hover)}
+.opt-key{position:absolute;top:8px;left:10px;font-size:12px;font-weight:600;color:var(--ink-muted)}
+.opt-ar{font-size:52px;line-height:72px}.opt-lat{font-size:22px;line-height:30px;font-weight:600}
+.opt-sub{min-height:16px;font-size:12px;line-height:16px;font-weight:600}
+.opt.is-right{border:2px solid var(--positive)}.opt.is-right .opt-sub{color:var(--positive)}
+.opt.is-wrong{border:2px solid var(--negative)}.opt.is-wrong .opt-sub{color:var(--negative)}
+.opt.is-dim{border-color:var(--line);color:var(--ink-muted);cursor:default}.opt.is-dim:hover,.opt.is-right:hover,.opt.is-wrong:hover{background:var(--surface)}
+.fb{display:flex;flex-wrap:wrap;align-items:center;gap:16px;padding:18px 20px;background:var(--surface-alt);border-radius:var(--r-md)}
+.fb-body{flex:1 1 360px;display:flex;flex-direction:column;gap:4px}
+.fb-title{font-size:16px;font-weight:700}.fb-ok .fb-title{color:var(--positive)}.fb-no .fb-title{color:var(--negative)}
+.fb-title svg{vertical-align:-4px}.fb-text{font-size:15px;line-height:24px}.fb-meta{font-size:13px;color:var(--ink-muted)}
+.fb-actions{display:flex;gap:10px;flex-wrap:wrap}
+.hint{text-align:center;font-size:13px;color:var(--ink-muted);margin:0}
+@media (max-width:760px){.opts{grid-template-columns:repeat(2,minmax(0,1fr))}.opt{min-height:96px}.opt-ar{font-size:42px;line-height:60px}.q-prompt{font-size:21px;line-height:28px}.q-show{font-size:72px;line-height:120px}.q-visual{min-height:130px}.hint{display:none}}
+.score{font-size:56px;line-height:64px;font-weight:700}.score small{font-size:20px;color:var(--ink-muted)}
+/* explore */
+.lib-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:12px}
+.lib-card{display:flex;flex-direction:column;gap:4px;padding:18px;border:1px solid var(--line);border-radius:var(--r-md);color:var(--ink);font-weight:400}
+.lib-card:hover{border-color:var(--primary);text-decoration:none}
+.lib-g{font-size:28px;line-height:42px;color:var(--primary)}.lib-g.lat{font-weight:700;font-size:24px}.lib-t{font-size:16px;font-weight:600}.lib-card .tag{align-self:flex-start;margin-top:6px}
+.back{display:inline-block;margin-bottom:-8px;font-size:14px}
+.prose{max-width:720px}.prose p{margin:0 0 14px;font-size:16px;line-height:27px}
+.prose-list{max-width:720px;margin:0;padding-left:20px;font-size:16px;line-height:27px}.prose-list li{margin-bottom:10px}
+.table-box{overflow-x:auto;border-top:1px solid var(--line);margin-top:12px}
+.table{width:100%;border-collapse:collapse;min-width:520px}
+.table th{text-align:left;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;padding:10px 12px;background:var(--surface-alt);border-bottom:1px solid var(--ink)}
+.table td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:middle;font-size:14px}
+.td-ar{font-size:24px;line-height:36px}
+.root-big{font-size:40px;line-height:56px;color:var(--primary)}
+.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:12px}
+.prog .pcell small{font-size:10.5px}
+
+.mhead{display:none}
+@media (max-width:760px){.mhead{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line);font-weight:700;font-size:15px;color:var(--ink)}.mhead .brand-mark{font-size:24px;line-height:24px}.shell{flex-direction:column}}
+.grp{display:flex;flex-direction:column;gap:12px}
+.mt{margin-top:24px!important}.mb{margin-bottom:8px!important}
+/* unit 0 warm-up */
+.st-open{color:var(--line)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;margin-top:20px}
+.fact{border:1px solid var(--line);border-radius:var(--r-md);padding:16px 18px;display:flex;flex-direction:column;gap:6px;font-size:15px;line-height:24px}
+.fact-k{font-size:18px;font-weight:700;color:var(--primary)}
+.timeline{list-style:none;margin:20px 0 0;padding:0;border-left:2px solid var(--line);max-width:760px}
+.timeline li{position:relative;padding:0 0 18px 24px;display:flex;flex-direction:column;gap:2px;font-size:15px;line-height:24px}
+.timeline li::before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:6px;background:var(--surface);border:2px solid var(--primary)}
+.timeline li:last-child::before{background:var(--primary)}
+.timeline strong{font-size:16px}.timeline span{color:var(--ink-muted)}
+.digits{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.digit{display:flex;flex-direction:column;align-items:center;min-width:52px;padding:6px 8px;border:1px solid var(--line);border-radius:var(--r-md)}.digit .ar{font-size:30px;line-height:44px}.digit small{font-size:12px;color:var(--ink-muted)}
+.dir-demo{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:20px}
+.dir-cue.center{justify-content:center;margin:4px 0 0}
+.dots-stage{display:flex;flex-direction:column;align-items:center;gap:6px;padding:20px;margin:20px 0 4px;background:var(--surface-alt);border-radius:var(--r-md)}
+.stage-g.mid{font-size:120px;line-height:170px}
+.seg.seg-wrap.center{justify-content:center}
+.chips-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chip-b{min-height:40px;padding:0 14px;border:1px solid var(--ink-muted);border-radius:var(--r-sm);background:var(--surface);cursor:pointer;font-size:14px;font-weight:600}
+.chip-b.is-sel{background:var(--primary);border-color:var(--primary);color:var(--surface)}
+.shift{display:flex;align-items:center;gap:8px;padding:6px 12px;border:1px solid var(--line);border-radius:var(--r-sm)}.shift .ar{font-size:22px;line-height:32px}.shift small{font-size:12px;color:var(--ink-muted)}
+.hero-l>a.small{margin-top:4px}
+
+.ar.inl,.ar.inl-lg{white-space:nowrap}
+.row-g.w{width:64px;font-size:18px}
+
+/* inside Google Sites: leave room for the host's floating info button at the bottom left */
+.embedded .rail{padding-bottom:64px}
+.embedded .ffoot{padding-left:64px}
+@media (max-width:760px){.embedded .ffoot{padding-left:14px}.embedded .tabbar{padding-bottom:calc(44px + env(safe-area-inset-bottom))}.embedded .main{padding-bottom:140px}.embedded .ffoot{padding-bottom:52px}}
+
+/* in-app links (href removed at render) */
+a[data-go]{cursor:pointer}
+.diag{margin:8px 0 0;font-size:11px;line-height:16px;color:var(--ink-muted)}
+
+</style>
+</head>
+<body>
+<div id="app"><p style="padding:24px;font-family:Arial,sans-serif">Loading Arabic Alphabet Studio…</p></div>
+<noscript><p style="padding:24px;font-family:Arial,sans-serif">This app needs JavaScript turned on.</p></noscript>
+<script>
+(function () {
+'use strict';
+try {
+/* ---------- Content data ---------- */
+// u = unit, sm = sun/moon, fwd = joins the next letter, c = consonant transliteration
+// dots = [count, position], tip = how to write the isolated form
+const LETTERS = [
+  {id:'alif', g:'ا', n:'alif', ar:'أَلِف', c:'ʾ', u:1, sm:'moon', fwd:false, dots:null,
+   snd:'Long ā, as in “father”. At the start of a word it carries hamza (أ), a short catch in the throat.',
+   tip:'One stroke, from the top straight down to the line.', ex:'بَاب'},
+  {id:'ba', g:'ب', n:'bā’', ar:'بَاء', c:'b', u:1, sm:'moon', fwd:true, dots:[1,'below'],
+   snd:'b, as in “bed”.', tip:'Start at the right tip, sweep left along the line into a flat bowl and curl up at the left. Then one dot below.', ex:'بَيْت'},
+  {id:'ta', g:'ت', n:'tā’', ar:'تَاء', c:'t', u:1, sm:'sun', fwd:true, dots:[2,'above'],
+   snd:'t, a light t with the tongue on the teeth.', tip:'The same boat as bā’. Then two dots above, side by side.', ex:'تَمْر'},
+  {id:'tha', g:'ث', n:'thā’', ar:'ثَاء', c:'th', u:1, sm:'sun', fwd:true, dots:[3,'above'],
+   snd:'th, as in “think”, never as in “this”.', tip:'The same boat again. Then three dots above: two side by side, one on top.', ex:'ثَوْب'},
+
+  {id:'jim', g:'ج', n:'jīm', ar:'جِيم', c:'j', u:2, sm:'moon', fwd:true, dots:[1,'inside'],
+   snd:'j, as in “jam” (a hard g in Egypt).', tip:'Start at the top left, draw the short head to the right, then swing down and round into a big open curve. Dot inside the curve.', ex:'جَمَل'},
+  {id:'haa', g:'ح', n:'ḥā’', ar:'حَاء', c:'ḥ', u:2, sm:'moon', fwd:true, dots:null,
+   snd:'ḥ, a strong breathy h from the middle of the throat, like breathing on glasses.', tip:'The same shape as jīm, with no dot.', ex:'حَلِيب'},
+  {id:'kha', g:'خ', n:'khā’', ar:'خَاء', c:'kh', u:2, sm:'moon', fwd:true, dots:[1,'above'],
+   snd:'kh, like the ch in Scottish “loch”.', tip:'The same shape as ḥā’, with one dot above the head.', ex:'خُبْز'},
+  {id:'dal', g:'د', n:'dāl', ar:'دَال', c:'d', u:2, sm:'sun', fwd:false, dots:null,
+   snd:'d, with the tongue on the teeth.', tip:'Start at the top, slant down to the right, then pull left along the line.', ex:'دُبّ'},
+  {id:'dhal', g:'ذ', n:'dhāl', ar:'ذَال', c:'dh', u:2, sm:'sun', fwd:false, dots:[1,'above'],
+   snd:'dh, the th in “this”.', tip:'Write dāl, then one dot above.', ex:'ذَهَب'},
+
+  {id:'ra', g:'ر', n:'rā’', ar:'رَاء', c:'r', u:3, sm:'sun', fwd:false, dots:null,
+   snd:'r, a tapped or rolled r.', tip:'Start just above the line and curve down and to the left, below the line, like a large comma.', ex:'رَجُل'},
+  {id:'zay', g:'ز', n:'zāy', ar:'زَاي', c:'z', u:3, sm:'sun', fwd:false, dots:[1,'above'],
+   snd:'z, as in “zoo”.', tip:'Write rā’, then one dot above.', ex:'زَيْت'},
+  {id:'sin', g:'س', n:'sīn', ar:'سِين', c:'s', u:3, sm:'sun', fwd:true, dots:null,
+   snd:'s, as in “sun”.', tip:'Three small teeth from right to left, then a deep bowl that dips below the line.', ex:'سَمَك'},
+  {id:'shin', g:'ش', n:'shīn', ar:'شِين', c:'sh', u:3, sm:'sun', fwd:true, dots:[3,'above'],
+   snd:'sh, as in “ship”.', tip:'Write sīn, then three dots above the teeth.', ex:'شَمْس'},
+
+  {id:'sad', g:'ص', n:'ṣād', ar:'صَاد', c:'ṣ', u:4, sm:'sun', fwd:true, dots:null,
+   snd:'ṣ, a heavy s with the back of the tongue raised.', tip:'Draw the flat oval loop first, then a small tooth, then a deep bowl below the line.', ex:'صَقْر'},
+  {id:'dad', g:'ض', n:'ḍād', ar:'ضَاد', c:'ḍ', u:4, sm:'sun', fwd:true, dots:[1,'above'],
+   snd:'ḍ, a heavy d. Arabic is called “the language of ḍād”.', tip:'Write ṣād, then one dot above the loop.', ex:'ضَيْف'},
+  {id:'tta', g:'ط', n:'ṭā’', ar:'طَاء', c:'ṭ', u:4, sm:'sun', fwd:true, dots:null,
+   snd:'ṭ, a heavy t.', tip:'Draw the flat oval loop on the line, then add the tall upright stroke from the top down.', ex:'طَالِب'},
+  {id:'zza', g:'ظ', n:'ẓā’', ar:'ظَاء', c:'ẓ', u:4, sm:'sun', fwd:true, dots:[1,'above'],
+   snd:'ẓ, a heavy dh, like the th in “this” said deeper.', tip:'Write ṭā’, then one dot above, beside the upright.', ex:'ظِلّ'},
+
+  {id:'ayn', g:'ع', n:'ʿayn', ar:'عَيْن', c:'ʿ', u:5, sm:'moon', fwd:true, dots:null,
+   snd:'ʿ, a voiced squeeze deep in the throat. English has no equivalent.', tip:'A small open curve at the top, like a backwards c, then swing down into a big open bowl below the line.', ex:'عَيْن'},
+  {id:'ghayn', g:'غ', n:'ghayn', ar:'غَيْن', c:'gh', u:5, sm:'moon', fwd:true, dots:[1,'above'],
+   snd:'gh, a gargled sound like the French r.', tip:'Write ʿayn, then one dot above.', ex:'غَزَال'},
+  {id:'fa', g:'ف', n:'fā’', ar:'فَاء', c:'f', u:5, sm:'moon', fwd:true, dots:[1,'above'],
+   snd:'f, as in “fun”.', tip:'A small loop on the right, then a flat line to the left that curls up. One dot above the loop.', ex:'فِيل'},
+  {id:'qaf', g:'ق', n:'qāf', ar:'قَاف', c:'q', u:5, sm:'moon', fwd:true, dots:[2,'above'],
+   snd:'q, a k made further back, against the soft palate.', tip:'A small loop, then a deep round bowl below the line. Two dots above the loop.', ex:'قَمَر'},
+
+  {id:'kaf', g:'ك', n:'kāf', ar:'كَاف', c:'k', u:6, sm:'moon', fwd:true, dots:null,
+   snd:'k, as in “kite”.', tip:'The tall stroke down and along the line, curling up at the left end. Then the small zigzag inside.', ex:'كِتَاب'},
+  {id:'lam', g:'ل', n:'lām', ar:'لَام', c:'l', u:6, sm:'sun', fwd:true, dots:null,
+   snd:'l, as in “lemon”.', tip:'From the top straight down, then sweep into a deep bowl that curls up on the left.', ex:'لَيْل'},
+  {id:'mim', g:'م', n:'mīm', ar:'مِيم', c:'m', u:6, sm:'moon', fwd:true, dots:null,
+   snd:'m, as in “moon”.', tip:'A small round loop on the line, then a tail straight down below it.', ex:'مَطَر'},
+  {id:'nun', g:'ن', n:'nūn', ar:'نُون', c:'n', u:6, sm:'sun', fwd:true, dots:[1,'above'],
+   snd:'n, as in “noon”.', tip:'A deep round bowl from right to left, then one dot above the middle.', ex:'نُور'},
+  {id:'ha', g:'ه', n:'hā’', ar:'هَاء', c:'h', u:6, sm:'moon', fwd:true, dots:null,
+   snd:'h, as in “hat”, and still heard at the end of a word.', tip:'A round loop sitting on the line, like a small circle.', ex:'هِلَال'},
+  {id:'waw', g:'و', n:'wāw', ar:'وَاو', c:'w', u:6, sm:'moon', fwd:false, dots:null,
+   snd:'w, as in “wet”. It also writes the long vowel ū.', tip:'A small round head on the line, then a tail curving down and to the left below it.', ex:'وَرْد'},
+  {id:'ya', g:'ي', n:'yā’', ar:'يَاء', c:'y', u:6, sm:'moon', fwd:true, dots:[2,'below'],
+   snd:'y, as in “yes”. It also writes the long vowel ī.', tip:'Start at the right with an s-shaped swing that dips into a bowl below the line. Two dots below.', ex:'يَد'}
+];
+
+const UNITS = [
+  {u:1, name:'The boat family', sub:'One boat-shaped body. Only the dots change.'},
+  {u:2, name:'The hook family', sub:'Three letters on one hook, plus the two “angle” letters.'},
+  {u:3, name:'Crescent and teeth', sub:'A small comma shape and a row of teeth.'},
+  {u:4, name:'The emphatics', sub:'Heavy sounds with an oval loop.'},
+  {u:5, name:'Throat and loops', sub:'Two throat letters and two loop letters.'},
+  {u:6, name:'The one-offs', sub:'Seven letters with shapes of their own.'}
+];
+
+// Lookalike (shape) and soundalike groups, used to pick hard distractors
+const LOOKALIKE = [['ba','ta','tha','nun','ya'],['jim','haa','kha'],['dal','dhal'],['ra','zay','waw'],['sin','shin'],['sad','dad'],['tta','zza'],['ayn','ghayn'],['fa','qaf']];
+const SOUNDALIKE = [['ta','tta'],['dal','dad'],['sin','sad'],['dhal','zza','zay'],['ha','haa','kha'],['kaf','qaf'],['alif','ayn'],['tha','sin','dhal']];
+
+// Word bank: [vowelled word, transliteration, meaning]. Only the 28 basic letters.
+const WORDS = [
+  ['بَاب','bāb','door'],['تَابَ','tāba','he repented'],['بَاتَ','bāta','he stayed the night'],['ثَبَتَ','thabata','it stood firm'],
+  ['بَثَّ','baththa','he broadcast'],['ثَابِت','thābit','firm'],['جَدّ','jadd','grandfather'],['حُبّ','ḥubb','love'],
+  ['حَجّ','ḥajj','pilgrimage'],['تَاج','tāj','crown'],['دَجَاج','dajāj','chickens'],['خَدّ','khadd','cheek'],
+  ['ذَابَ','dhāba','it melted'],['جَذَبَ','jadhaba','he pulled'],['حَدَث','ḥadath','event'],['بَحْث','baḥth','research'],
+  ['حَادّ','ḥādd','sharp'],['دُبّ','dubb','bear'],['دَرْس','dars','lesson'],['بَحْر','baḥr','sea'],['خُبْز','khubz','bread'],
+  ['شَرَاب','sharāb','drink'],['سِرّ','sirr','secret'],['رُزّ','ruzz','rice'],['جِسْر','jisr','bridge'],
+  ['شَجَر','shajar','trees'],['بَرْد','bard','cold'],['خَرَجَ','kharaja','he went out'],['شَرِبَ','shariba','he drank'],
+  ['بُرْج','burj','tower'],['ثَلْج','thalj','snow'],['زُجَاج','zujāj','glass'],['ذَهَب','dhahab','gold'],
+  ['صَبَاح','ṣabāḥ','morning'],['ضَبَاب','ḍabāb','fog'],['بَطّ','baṭṭ','ducks'],['خَطّ','khaṭṭ','line, handwriting'],
+  ['حَظّ','ḥaẓẓ','luck'],['حَضَرَ','ḥaḍara','he attended'],['طَبَخَ','ṭabakha','he cooked'],['شَطّ','shaṭṭ','shore'],
+  ['ضِرْس','ḍirs','molar'],['ظِلّ','ẓill','shade'],['ظَرْف','ẓarf','envelope'],['عَرَب','ʿarab','Arabs'],
+  ['فَرَح','faraḥ','joy'],['صَقْر','ṣaqr','falcon'],['غَرْب','gharb','west'],['شَرْق','sharq','east'],
+  ['عِطْر','ʿiṭr','perfume'],['فَجْر','fajr','dawn'],['قَصْر','qaṣr','palace'],['سَفَر','safar','travel'],
+  ['قِطّ','qiṭṭ','cat'],['غُبَار','ghubār','dust'],['ذِرَاع','dhirāʿ','arm'],['كَتَبَ','kataba','he wrote'],
+  ['شُكْر','shukr','thanks'],['كِتَاب','kitāb','book'],['قَلْب','qalb','heart'],['كَلْب','kalb','dog'],
+  ['قَلَم','qalam','pen'],['مَكْتَب','maktab','office, desk'],['عِلْم','ʿilm','knowledge'],['شَمْس','shams','sun'],
+  ['قَمَر','qamar','moon'],['مَلِك','malik','king'],['سَلَام','salām','peace'],['جَمَل','jamal','camel'],
+  ['سَمَك','samak','fish'],['لَحْم','laḥm','meat'],['مَطَر','maṭar','rain'],['عَسَل','ʿasal','honey'],
+  ['لَبَن','laban','yogurt'],['سِنّ','sinn','tooth'],['نَجْم','najm','star'],['نَهْر','nahr','river'],
+  ['هِلَال','hilāl','crescent'],['شَهْر','shahr','month'],['نُور','nūr','light'],['وَلَد','walad','boy'],
+  ['وَرْد','ward','roses'],['لَوْن','lawn','colour'],['ثَوْب','thawb','robe'],['وَجْه','wajh','face'],
+  ['خَرُوف','kharūf','sheep'],['بَيْت','bayt','house'],['لَيْل','layl','night'],['يَوْم','yawm','day'],
+  ['يَد','yad','hand'],['فِيل','fīl','elephant'],['كَبِير','kabīr','big'],['جَمِيل','jamīl','beautiful'],
+  ['عَيْن','ʿayn','eye'],['مِفْتَاح','miftāḥ','key'],['زَيْت','zayt','oil'],['رَجُل','rajul','man'],
+  ['طَالِب','ṭālib','student'],['ضَيْف','ḍayf','guest'],['صَدِيق','ṣadīq','friend'],['غَزَال','ghazāl','gazelle'],
+  ['تَمْر','tamr','dates'],['حَلِيب','ḥalīb','milk'],['زَمِيل','zamīl','colleague'],['شَاي','shāy','tea'],
+  ['صَيْف','ṣayf','summer'],['طَرِيق','ṭarīq','road'],['فُنْدُق','funduq','hotel'],['كُرْسِيّ','kursiyy','chair'],
+  ['يَمِين','yamīn','right side']
+];
+
+// Course path. type: L lesson, C concept, CP checkpoint, F finale
+const PATH = [
+  {id:'l:alif',t:'L',l:'alif',u:1},{id:'l:ba',t:'L',l:'ba',u:1},{id:'c:vowels',t:'C',c:'vowels',u:1},
+  {id:'l:ta',t:'L',l:'ta',u:1},{id:'l:tha',t:'L',l:'tha',u:1},{id:'cp:1',t:'CP',u:1},
+  {id:'c:joining',t:'C',c:'joining',u:0, after:1},
+  {id:'l:jim',t:'L',l:'jim',u:2},{id:'l:haa',t:'L',l:'haa',u:2},{id:'l:kha',t:'L',l:'kha',u:2},
+  {id:'l:dal',t:'L',l:'dal',u:2},{id:'l:dhal',t:'L',l:'dhal',u:2},{id:'cp:2',t:'CP',u:2},
+  {id:'l:ra',t:'L',l:'ra',u:3},{id:'l:zay',t:'L',l:'zay',u:3},{id:'l:sin',t:'L',l:'sin',u:3},{id:'l:shin',t:'L',l:'shin',u:3},{id:'cp:3',t:'CP',u:3},
+  {id:'c:sunmoon',t:'C',c:'sunmoon',u:0, after:3},
+  {id:'l:sad',t:'L',l:'sad',u:4},{id:'l:dad',t:'L',l:'dad',u:4},{id:'l:tta',t:'L',l:'tta',u:4},{id:'l:zza',t:'L',l:'zza',u:4},{id:'cp:4',t:'CP',u:4},
+  {id:'l:ayn',t:'L',l:'ayn',u:5},{id:'l:ghayn',t:'L',l:'ghayn',u:5},{id:'l:fa',t:'L',l:'fa',u:5},{id:'l:qaf',t:'L',l:'qaf',u:5},{id:'cp:5',t:'CP',u:5},
+  {id:'l:kaf',t:'L',l:'kaf',u:6},{id:'l:lam',t:'L',l:'lam',u:6},{id:'l:mim',t:'L',l:'mim',u:6},{id:'l:nun',t:'L',l:'nun',u:6},
+  {id:'l:ha',t:'L',l:'ha',u:6},{id:'l:waw',t:'L',l:'waw',u:6},{id:'l:ya',t:'L',l:'ya',u:6},{id:'cp:6',t:'CP',u:6},
+  {id:'c:beyond',t:'C',c:'beyond',u:0, after:6},
+  {id:'f:final',t:'F',u:0, after:7}
+];
+
+const CONCEPTS = {
+  vowels:{title:'Short vowels', sub:'Three small marks turn ب into ba, bi and bu'},
+  joining:{title:'How letters join', sub:'Four positions, and six letters that break the chain'},
+  sunmoon:{title:'Sun and moon letters', sub:'What ال does to the next sound'},
+  beyond:{title:'Beyond the 28', sub:'Hamza, tā’ marbūṭa, alif maqṣūra and lām-alif'}
+};
+
+/* ---------- Explore library ---------- */
+const ROOTS = [
+  {r:'ك ت ب', t:'k-t-b', m:'writing', w:[['كَتَبَ','kataba','he wrote'],['كِتَاب','kitāb','book'],['كَاتِب','kātib','writer'],['مَكْتَب','maktab','office, desk'],['مَكْتَبَة','maktaba','library']]},
+  {r:'ع ل م', t:'ʿ-l-m', m:'knowing', w:[['عِلْم','ʿilm','knowledge'],['عَالِم','ʿālim','scholar'],['مُعَلِّم','muʿallim','teacher'],['تَعَلَّمَ','taʿallama','he learned'],['مَعْلُوم','maʿlūm','known']]},
+  {r:'س ل م', t:'s-l-m', m:'peace, safety', w:[['سَلَام','salām','peace'],['سَلِيم','salīm','safe, sound'],['سَلَّمَ','sallama','he greeted, handed over'],['إِسْلَام','islām','submission (Islam)'],['مُسْلِم','muslim','one who submits (Muslim)']]},
+  {r:'د ر س', t:'d-r-s', m:'studying', w:[['دَرَسَ','darasa','he studied'],['دَرْس','dars','lesson'],['مَدْرَسَة','madrasa','school'],['مُدَرِّس','mudarris','teacher'],['دِرَاسَة','dirāsa','study']]},
+  {r:'ح ك م', t:'ḥ-k-m', m:'judging, wisdom', w:[['حُكْم','ḥukm','rule, judgment'],['حَاكِم','ḥākim','ruler'],['مَحْكَمَة','maḥkama','court'],['حِكْمَة','ḥikma','wisdom'],['حَكِيم','ḥakīm','wise']]}
+];
+const COGNATES = [
+  ['سَلَام','salām','שלום','shalom','peace'],['بَيْت','bayt','בית','bayit','house'],['مَلِك','malik','מלך','melekh','king'],
+  ['يَوْم','yawm','יום','yom','day'],['لَيْلَة','layla','לילה','layla','night'],['أَرْض','arḍ','ארץ','erets','earth, land'],
+  ['رَأْس','raʾs','ראש','rosh','head'],['لِسَان','lisān','לשון','lashon','tongue, language'],['دَم','dam','דם','dam','blood'],
+  ['ذَهَب','dhahab','זהב','zahav','gold'],['جَمَل','jamal','גמל','gamal','camel'],['نَفْس','nafs','נפש','nefesh','soul, self'],
+  ['كَبِد','kabid','כבד','kaved','liver'],['ثَلَاثَة','thalātha','שלוש','shalosh','three'],['خَمْسَة','khamsa','חמש','ḥamesh','five']
+];
+const LOANWORDS = [
+  ['Algebra','الجَبْر','al-jabr','“restoring”, from the title of al-Khwārizmī’s 9th-century book on equations'],
+  ['Algorithm','الخَوارِزْمِي','al-Khwārizmī','the Latin form of the mathematician’s name'],
+  ['Alcohol','الكُحْل','al-kuḥl','fine kohl powder, later any distilled essence'],
+  ['Coffee','قَهْوَة','qahwa','via Turkish kahve and Italian caffè'],
+  ['Sugar','سُكَّر','sukkar','via Medieval Latin and French'],
+  ['Cotton','قُطْن','quṭn','via Old French coton'],
+  ['Zero, cipher','صِفْر','ṣifr','“empty”; it reached Europe twice, giving both words'],
+  ['Magazine','مَخَازِن','makhāzin','“storehouses”, first a store of goods, then of articles'],
+  ['Admiral','أَمِير البَحْر','amīr al-baḥr','“commander of the sea”'],
+  ['Safari','سَفَر','safar','“journey”, via Swahili']
+];
+const ARABIZI = [['2','ء','hamza ʾ'],['3','ع','ʿayn'],['3’','غ','ghayn'],['5 or 7’','خ','khā’'],['6','ط','ṭā’'],['6’','ظ','ẓā’'],['7','ح','ḥā’'],['8','ق','qāf'],['9','ص','ṣād'],['9’','ض','ḍād']];
+
+/* ---------- Core: lookups, storage, audio, Arabic joining, SRS ---------- */
+const LT = {}; const BYG = {};
+LETTERS.forEach((l, i) => { l.i = i; LT[l.id] = l; BYG[l.g] = l; });
+const ZWJ = '‍';
+const MARKS = /[ً-ٰٟ]/;
+const strip = w => w.replace(/[ً-ٰٟ]/g, '');
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ar = (t, cls) => `<span class="ar${cls ? ' ' + cls : ''}" lang="ar" dir="rtl">${t}</span>`;
+const shuffle = a => { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
+const pickOne = a => a[Math.floor(Math.random() * a.length)];
+
+/* dates */
+const fmt = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+const today = () => fmt(new Date());
+const addDays = (iso, n) => { const [y, m, d] = iso.split('-').map(Number); return fmt(new Date(y, m - 1, d + n)); };
+const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const DAYS = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const niceDate = iso => { const [y, m, d] = iso.split('-').map(Number); return d + ' ' + MONTHS[m - 1]; };
+const dueWords = iso => { const t = today(); if (iso <= t) return 'today'; if (iso === addDays(t, 1)) return 'tomorrow'; return 'on ' + niceDate(iso); };
+
+/* storage */
+const KEY = 'aas.v2';
+function fresh() {
+  return {version: 2, settings: {rate: 0.9, goal: 10}, done: {}, srs: {}, cur: null,
+    streak: {days: 0, last: null}, time: {date: today(), sec: 0}, stats: {ans: 0, ok: 0}, traced: {}};
+}
+function load() {
+  try { const raw = localStorage.getItem(KEY); if (raw) { const o = JSON.parse(raw); if (o && o.version === 2) return Object.assign(fresh(), o); } } catch (e) {}
+  return fresh();
+}
+let S = load();
+function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+
+/* time and streak */
+let lastTick = 0;
+function touch() {
+  const t = today();
+  if (S.time.date !== t) S.time = {date: t, sec: 0};
+  const now = Date.now();
+  if (lastTick && now - lastTick < 90000) S.time.sec += Math.round((now - lastTick) / 1000);
+  lastTick = now;
+}
+function markActive() {
+  const t = today(), s = S.streak;
+  if (s.last === t) return;
+  s.days = s.last === addDays(t, -1) ? s.days + 1 : 1;
+  s.last = t;
+}
+const streakDays = () => (S.streak.last === today() || S.streak.last === addDays(today(), -1)) ? S.streak.days : 0;
+const minutesToday = () => S.time.date === today() ? Math.floor(S.time.sec / 60) : 0;
+
+/* audio: the browser's own speech engine */
+const Speech = {
+  ok: typeof window !== 'undefined' && 'speechSynthesis' in window, voice: null, checked: false, warned: false,
+  init() {
+    if (!this.ok) return;
+    const pick = () => {
+      const vs = speechSynthesis.getVoices();
+      if (vs.length) this.checked = true;
+      this.voice = vs.find(v => /^ar[-_]SA/i.test(v.lang)) || vs.find(v => /^ar/i.test(v.lang)) || null;
+    };
+    pick();
+    try { speechSynthesis.addEventListener('voiceschanged', pick); } catch (e) {}
+  },
+  say(text, rate) {
+    if (!this.ok) { notice('Audio is not available in this browser. Everything else works.'); return; }
+    try {
+      speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'ar-SA'; if (this.voice) u.voice = this.voice;
+      u.rate = rate || S.settings.rate;
+      speechSynthesis.speak(u);
+      if (this.checked && !this.voice && !this.warned) {
+        this.warned = true;
+        notice('No Arabic voice was found on this device, so audio may be silent or read in another language. Adding an Arabic text-to-speech voice in your device settings fixes this.');
+      }
+    } catch (e) {}
+  }
+};
+
+/* Arabic joining analysis */
+const RJ = new Set([...'اأإآدذرزوؤة']);
+function jt(ch) {
+  if (RJ.has(ch)) return 'R';
+  if (ch === 'ء') return 'U';
+  if (ch === 'ـ') return 'C';
+  const c = ch.charCodeAt(0);
+  if (c >= 0x0626 && c <= 0x064A) return 'D';
+  return 'U';
+}
+function units(word) {
+  const out = [];
+  for (const ch of word) {
+    if (MARKS.test(ch) && out.length) out[out.length - 1].s += ch;
+    else out.push({b: ch, s: ch});
+  }
+  return out;
+}
+function analyse(word) {
+  const u = units(word);
+  return u.map((x, i) => {
+    const t = jt(x.b), prev = i > 0 ? jt(u[i - 1].b) : 'U', next = i < u.length - 1 ? jt(u[i + 1].b) : 'U';
+    const jp = i > 0 && (prev === 'D' || prev === 'C') && (t === 'D' || t === 'R' || t === 'C');
+    const jn = i < u.length - 1 && (t === 'D' || t === 'C') && (next === 'D' || next === 'R' || next === 'C');
+    return {b: x.b, s: x.s, jp, jn, form: jp ? (jn ? 'medial' : 'final') : (jn ? 'initial' : 'isolated')};
+  });
+}
+const pieces = word => analyse(word).filter(x => !x.jp).length;
+function formIn(word, g) { const a = analyse(word).find(x => x.b === g); return a ? a.form : null; }
+/* colour one letter inside a word without breaking the joins */
+function hlWord(word, g, cls) {
+  const a = analyse(word); const k = a.findIndex(x => x.b === g);
+  if (k < 0) return ar(word, cls);
+  let before = a.slice(0, k).map(x => x.s).join(''), mid = a[k].s, after = a.slice(k + 1).map(x => x.s).join('');
+  if (a[k].jp) { before += ZWJ; mid = ZWJ + mid; }
+  if (a[k].jn) { mid += ZWJ; after = ZWJ + after; }
+  return ar(`${before}<span class="hl">${mid}</span>${after}`, cls);
+}
+const FORM_LABEL = {isolated: 'Isolated', initial: 'Initial', medial: 'Medial', final: 'Final'};
+const FORM_NOTE = {isolated: 'touches nothing', initial: 'joins the next letter', medial: 'joins both sides', final: 'joins the letter before'};
+function formsOf(L) {
+  const g = L.g;
+  if (!L.fwd) return [['isolated', g], ['final', 'ـ' + g]];
+  return [['isolated', g], ['initial', g + 'ـ'], ['medial', 'ـ' + g + 'ـ'], ['final', 'ـ' + g]];
+}
+const VOWEL = {a: 'َ', i: 'ِ', u: 'ُ'};
+function syl(L, v) {
+  if (L.id === 'alif') return (v === 'i' ? 'إ' : 'أ') + VOWEL[v];
+  return L.g + VOWEL[v];
+}
+const sylT = (L, v) => (L.id === 'alif' ? '' : L.c) + v;
+
+/* words */
+const WOBJ = WORDS.map(([w, t, m]) => ({w, t, m, set: new Set(strip(w))}));
+const learnedIds = () => PATH.filter(n => n.t === 'L' && S.done[n.id]).map(n => n.l);
+function wordsFor(L, knownSet) { // words that contain L and use only known letters
+  return WOBJ.filter(o => o.set.has(L.g) && [...o.set].every(ch => knownSet.has(ch)));
+}
+function knownGlyphs(extra) { const s = new Set(learnedIds().map(id => LT[id].g)); if (extra) s.add(extra.g); return s; }
+function readableWords() { const k = knownGlyphs(); return WOBJ.filter(o => [...o.set].every(ch => k.has(ch))); }
+function exampleWords(L) { // up to 4 words showing different positions
+  const seen = {}, out = [];
+  const pool = WOBJ.filter(o => o.set.has(L.g));
+  const first = WOBJ.find(o => o.w === L.ex);
+  const ordered = (first ? [first] : []).concat(pool.filter(o => o !== first));
+  for (const o of ordered) { const f = formIn(o.w, L.g); if (f && !seen[f]) { seen[f] = 1; out.push(o); } if (out.length >= 4) break; }
+  return out;
+}
+
+/* spaced review: boxes 1-5 */
+const INTERVAL = [0, 1, 3, 7, 14, 30];
+function addToSrs(id, box) { if (!S.srs[id]) S.srs[id] = {box: box || 1, due: addDays(today(), INTERVAL[box || 1]), k: 0, lapses: 0}; }
+function grade(id, ok) {
+  const r = S.srs[id]; if (!r) return;
+  r.box = ok ? Math.min(5, r.box + 1) : 1; if (!ok) r.lapses++;
+  r.due = addDays(today(), INTERVAL[r.box]); r.last = today();
+}
+const dueIds = () => learnedIds().filter(id => S.srs[id] && S.srs[id].due <= today()).sort((a, b) => S.srs[a].due < S.srs[b].due ? -1 : 1);
+const knownCount = () => Object.values(S.srs).filter(r => r.box >= 3).length;
+function nextDue() { const ds = Object.values(S.srs).map(r => r.due).sort(); return ds[0] || null; }
+
+/* path */
+const firstOpen = () => PATH.findIndex(n => !S.done[n.id]);
+function isUnlocked(i) { const f = firstOpen(); return f === -1 || i <= f || !!S.done[PATH[i].id]; }
+function nodeHref(n) { if (n.t === 'W') return '#warm-' + n.w.id; return n.t === 'L' ? '#lesson-' + n.l : n.t === 'C' ? '#concept-' + n.c : n.t === 'CP' ? '#checkpoint-' + n.u : '#finale'; }
+function nodeTitle(n) {
+  if (n.t === 'W') return n.w.title;
+  if (n.t === 'L') { const L = LT[n.l]; return L.n; }
+  if (n.t === 'C') return CONCEPTS[n.c].title;
+  if (n.t === 'CP') return 'Unit ' + n.u + ' checkpoint';
+  return 'Finale: read real words';
+}
+const unitLetters = u => LETTERS.filter(l => l.u === u);
+function lessonPos(id) { const L = LT[id]; const ls = unitLetters(L.u); return [ls.indexOf(L) + 1, ls.length]; }
+function firstIncompleteUnit() { for (const U of UNITS) { if (!S.done['cp:' + U.u]) return U.u; } return null; }
+
+/* distractors */
+function related(id) {
+  const out = new Set();
+  [...LOOKALIKE, ...SOUNDALIKE].forEach(g => { if (g.includes(id)) g.forEach(x => x !== id && out.add(x)); });
+  return [...out];
+}
+function distractors(id, pool, n) {
+  const rel = shuffle(related(id).filter(x => pool.includes(x)));
+  const rest = shuffle(pool.filter(x => x !== id && !rel.includes(x)));
+  return rel.concat(rest).slice(0, n);
+}
+
+/* notices: an inline banner at the top of the current screen */
+let NOTICE = null;
+function notice(msg) { NOTICE = msg; const el = document.getElementById('notice'); if (el) { el.innerHTML = noticeHTML(); el.hidden = false; } }
+const noticeHTML = () => NOTICE ? `<div class="notice" role="status"><span>${esc(NOTICE)}</span><button class="btn btn-ghost btn-sm" data-a="dismiss" type="button">Dismiss</button></div>` : '';
+
+/* ---------- Questions and the quiz engine ---------- */
+const VNAME = {a: 'fatḥa', i: 'kasra', u: 'ḍamma'};
+const VDESC = {a: 'a small line above', i: 'a small line below', u: 'a small curl above'};
+const optGlyph = id => ({id, ar: LT[id].g, name: LT[id].n});
+const soundLabel = L => L.id === 'alif' ? 'ā (long a)' : L.c;
+
+function qListen(L, pool) {
+  const ds = distractors(L.id, pool, 3); if (!ds.length) return null;
+  return {kind: 'Listen', prompt: 'Which letter makes this sound?', audio: syl(L, 'a'), autoplay: true,
+    options: shuffle([L.id, ...ds]).map(optGlyph), answer: L.id, lid: L.id,
+    right: `${ar(L.g, 'inl')} is ${L.n}. ${esc(L.snd)}`, wrong: `The sound was ${ar(L.g, 'inl')}, ${L.n}. ${esc(L.snd)}`};
+}
+function qName(L, pool) {
+  const ds = distractors(L.id, pool, 3); if (!ds.length) return null;
+  return {kind: 'Name', prompt: `Which letter is ${L.n}?`, options: shuffle([L.id, ...ds]).map(optGlyph), answer: L.id, lid: L.id, audioAfter: L.ar,
+    right: `${L.n} is ${ar(L.g, 'inl')}.`, wrong: `${L.n} is ${ar(L.g, 'inl')}. ${esc(L.tip)}`};
+}
+function qSound(L, pool) { // glyph shown, Latin sounds as options: works with a tiny pool
+  const others = distractors(L.id, LETTERS.map(l => l.id), 6).map(id => LT[id]).filter(o => soundLabel(o) !== soundLabel(L));
+  const uniq = []; others.forEach(o => { if (!uniq.find(x => soundLabel(x) === soundLabel(o))) uniq.push(o); });
+  const opts = shuffle([L, ...uniq.slice(0, 3)]).map(o => ({id: o.id, lat: soundLabel(o)}));
+  return {kind: 'Sound', prompt: 'Which sound does this letter make?', show: L.g, options: opts, answer: L.id, lid: L.id, audioAfter: syl(L, 'a'),
+    right: `${ar(L.g, 'inl')} is ${L.n}. ${esc(L.snd)}`, wrong: `${ar(L.g, 'inl')} is ${L.n}. ${esc(L.snd)}`};
+}
+function qRead(L, pool) {
+  if (L.id === 'alif') return null;
+  const v = pickOne(['a', 'i', 'u']);
+  const opts = [{id: 'c', lat: sylT(L, v)}];
+  ['a', 'i', 'u'].filter(x => x !== v).forEach(o => opts.push({id: 'v' + o, lat: sylT(L, o)}));
+  const d = distractors(L.id, pool.filter(x => x !== 'alif' && LT[x].c !== L.c), 1)[0];
+  if (d) opts.push({id: 'd', lat: sylT(LT[d], v)});
+  return {kind: 'Read', prompt: 'How does this read?', show: syl(L, v), options: shuffle(opts), answer: 'c', lid: L.id, audioAfter: syl(L, v),
+    right: `${ar(syl(L, v), 'inl')} reads ${sylT(L, v)}: ${L.n} with ${VNAME[v]}, ${VDESC[v]}.`,
+    wrong: `It reads ${sylT(L, v)}: ${L.n} with ${VNAME[v]}, ${VDESC[v]}.`};
+}
+function qForm(L, knownSet) {
+  const ws = wordsFor(L, knownSet); if (!ws.length) return null;
+  const o = pickOne(ws); const f = formIn(o.w, L.g);
+  return {kind: 'Forms', prompt: `Which form of ${ar(L.g, 'inl')} is in this word?`, show: o.w,
+    options: formsOf(L).map(x => ({id: x[0], lat: FORM_LABEL[x[0]]})), answer: f, lid: L.id, audioAfter: o.w,
+    right: `In ${ar(o.w, 'inl')} (${o.t}, “${esc(o.m)}”) ${L.n} ${FORM_NOTE[f]}, so it takes its ${f} form.`,
+    wrong: `It is the ${f} form: in ${ar(o.w, 'inl')} (${o.t}) ${L.n} ${FORM_NOTE[f]}.`};
+}
+function qWord(o, pool) {
+  const others = shuffle(pool.filter(x => x !== o && x.t !== o.t)).sort((a, b) => Math.abs(a.t.length - o.t.length) - Math.abs(b.t.length - o.t.length)).slice(0, 3);
+  return {kind: 'Read a word', prompt: 'How does this word read?', show: o.w,
+    options: shuffle([{id: 'c', lat: o.t}, ...others.map((x, i) => ({id: 'd' + i, lat: x.t}))]), answer: 'c', audioAfter: o.w,
+    right: `${ar(o.w, 'inl')} reads ${o.t}, “${esc(o.m)}”.`, wrong: `${ar(o.w, 'inl')} reads ${o.t}, “${esc(o.m)}”.`};
+}
+function alWord(o) {
+  const u = units(o.w); const L = BYG[u[0].b]; if (!L) return null;
+  if (L.sm === 'sun') return {w: 'ال' + u[0].b + 'ّ' + u[0].s.slice(1) + u.slice(1).map(x => x.s).join(''), t: 'a' + L.c + '-' + o.t};
+  return {w: 'الْ' + o.w, t: 'al-' + o.t};
+}
+function qSun(L) {
+  const ex = WOBJ.find(o => strip(o.w)[0] === L.g); const al = ex ? alWord(ex) : null;
+  const tail = al ? `: ${ar(al.w, 'inl')}, ${al.t}` : '';
+  const text = L.sm === 'sun' ? `${ar(L.g, 'inl')} is a sun letter, so the l goes silent and the next sound doubles${tail}.` : `${ar(L.g, 'inl')} is a moon letter, so the l is pronounced${tail}.`;
+  return {kind: 'Sun or moon', prompt: `Before ${ar(L.g, 'inl')}, what happens to the l of ${ar('ال', 'inl')}?`, show: 'ال + ' + L.g,
+    options: [{id: 'sun', lat: 'It goes silent'}, {id: 'moon', lat: 'It is pronounced'}], answer: L.sm, lid: L.id, audioAfter: al ? al.w : null, right: text, wrong: text};
+}
+/* one question for a letter, rotating through the types that work for it */
+function questionFor(id, pool, k) {
+  const L = LT[id]; const known = new Set(pool.map(x => LT[x].g)); known.add(L.g);
+  const types = ['listen', 'read', 'name', 'form', 'sound'];
+  if (S.done['c:sunmoon']) types.push('sun');
+  for (let n = 0; n < types.length; n++) {
+    const t = types[(k + n) % types.length];
+    const q = t === 'listen' ? qListen(L, pool) : t === 'read' ? qRead(L, pool) : t === 'name' ? qName(L, pool) : t === 'form' ? qForm(L, known) : t === 'sun' ? qSun(L) : qSound(L, pool);
+    if (q) return q;
+  }
+  return qSound(L, pool);
+}
+
+/* engine */
+function newQuiz(qs, opts) { return Object.assign({qs: qs.filter(Boolean), i: 0, picked: null, correct: 0, answered: 0, graded: {}}, opts || {}); }
+function quizPick(Q, idx) {
+  if (!Q || Q.picked !== null) return;
+  const q = Q.qs[Q.i]; const o = q.options[idx]; if (!o) return;
+  Q.picked = o.id; const ok = o.id === q.answer;
+  if (!q.retry) { Q.answered++; if (ok) Q.correct++; }
+  S.stats.ans++; if (ok) S.stats.ok++;
+  if (Q.grade && q.lid && !Q.graded[q.lid] && !q.retry) { Q.graded[q.lid] = true; grade(q.lid, ok); }
+  if (!ok && Q.requeue && !q.retry) Q.qs.splice(Math.min(Q.qs.length, Q.i + 4), 0, Object.assign({}, q, {retry: true, options: shuffle(q.options)}));
+  if (ok && q.audioAfter) Speech.say(q.audioAfter);
+  save();
+}
+function quizNext(Q) { Q.i++; Q.picked = null; if (Q.i >= Q.qs.length) { Q.finished = true; if (Q.onDone) Q.onDone(Q); } }
+function quizHTML(Q) {
+  const q = Q.qs[Q.i]; if (!q) return '';
+  const answered = Q.picked !== null, ok = answered && Q.picked === q.answer;
+  const arOpts = q.options.some(o => o.ar);
+  let visual = '';
+  if (q.audio) visual = `<button class="btn btn-primary btn-xl" data-a="say" data-t="${esc(q.audio)}" type="button">${ICON.sound}<span>Play sound</span></button>`;
+  else if (q.show) visual = ar(q.show, 'q-show');
+  const opts = q.options.map((o, i) => {
+    let st = '', mark = '';
+    if (answered) { if (o.id === q.answer) { st = ' is-right'; mark = 'Correct'; } else if (o.id === Q.picked) { st = ' is-wrong'; mark = 'Your answer'; } else st = ' is-dim'; }
+    const label = o.ar ? ar(o.ar, 'opt-ar') : `<span class="opt-lat">${esc(o.lat)}</span>`;
+    const subText = [mark, answered && o.name ? o.name : ''].filter(Boolean).join(' · ');
+    return `<button type="button" class="opt${st}" data-a="pick" data-i="${i}"${answered ? ' aria-disabled="true"' : ''}><span class="opt-key" dir="ltr">${i + 1}</span>${label}<span class="opt-sub" dir="ltr">${esc(subText)}</span></button>`;
+  }).join('');
+  let meta = '';
+  if (answered && !ok && Q.requeue && !q.retry) meta = 'It comes back later in this session.';
+  else if (answered && ok && Q.grade && q.lid && S.srs[q.lid] && !q.retry) meta = 'Next review ' + dueWords(S.srs[q.lid].due) + '.';
+  const fb = answered ? `<div class="fb ${ok ? 'fb-ok' : 'fb-no'}" role="status"><div class="fb-body"><div class="fb-title">${ok ? ICON.check + ' Correct' : ICON.cross + ' Not quite'}</div><div class="fb-text">${ok ? q.right : q.wrong}</div>${meta ? `<div class="fb-meta">${meta}</div>` : ''}</div><div class="fb-actions">${q.audioAfter ? `<button class="btn btn-secondary" data-a="say" data-t="${esc(q.audioAfter)}" type="button">${ICON.sound}<span>Hear it</span></button>` : ''}<button class="btn btn-primary" data-a="qnext" type="button" id="qnext">Continue</button></div></div>` : '';
+  return `<div class="quiz"><div class="q-head"><div class="eyebrow">${esc(q.kind)}</div><h2 class="q-prompt">${q.prompt}</h2></div><div class="q-visual">${visual}</div><div class="opts${arOpts ? ' opts-ar' : ''}"${arOpts ? ' dir="rtl"' : ''}>${opts}</div>${fb}<p class="hint">Keys 1 to ${q.options.length} answer · Enter continues${arOpts ? ' · names appear after you answer' : ''}</p></div>`;
+}
+
+/* ---------- Views ---------- */
+const sv = (d, extra) => `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"${extra || ''}>${d}</svg>`;
+const ICON = {
+  today: sv('<rect x="3.5" y="5" width="17" height="15" rx="1"/><path d="M3.5 10h17M8 3v4M16 3v4"/>'),
+  learn: sv('<circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h6a3 3 0 0 0 0-6h-4a3 3 0 0 1 0-6h6"/>'),
+  review: sv('<path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v4h-4"/>'),
+  explore: sv('<circle cx="12" cy="12" r="8.5"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>'),
+  progress: sv('<path d="M5 20V12M12 20V5M19 20v-9"/>'),
+  sound: sv('<path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/>'),
+  check: sv('<path d="M5 12.5l4.5 4.5L19 7.5"/>', ' class="ic-ok"'),
+  cross: sv('<path d="M6 6l12 12M18 6L6 18"/>', ' class="ic-no"'),
+  close: sv('<path d="M6 6l12 12M18 6L6 18"/>'),
+  lock: sv('<rect x="5" y="10.5" width="14" height="9.5" rx="1"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/>'),
+  dot: sv('<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3" fill="currentColor"/>'),
+  undo: sv('<path d="M9 14L4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3"/>'),
+  arrowL: '<svg width="72" height="12" viewBox="0 0 72 12" aria-hidden="true"><path d="M70 6H3M9 1L2 6l7 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>'
+};
+const btn = (label, attrs, cls) => `<button type="button" class="btn ${cls || 'btn-secondary'}" ${attrs || ''}>${label}</button>`;
+const linkBtn = (label, href, cls) => `<a class="btn ${cls || 'btn-secondary'}" href="${href}">${label}</a>`;
+const sayBtn = (text, label, cls) => `<button type="button" class="btn ${cls || 'btn-secondary'}" data-a="say" data-t="${esc(text)}">${ICON.sound}<span>${label || 'Play'}</span></button>`;
+const rateSelect = id => `<select id="${id}" class="select" data-a="rate">${[0.75, 0.9, 1].map(r => `<option value="${r}"${S.settings.rate === r ? ' selected' : ''}>${r}×</option>`).join('')}</select>`;
+const head = (eyebrow, title, lead) => `<header class="page-head"><div class="eyebrow">${eyebrow}</div><h1 class="title">${title}</h1>${lead ? `<p class="lead">${lead}</p>` : ''}</header>`;
+const bar = pct => `<div class="bar"><span style="width:${Math.max(0, Math.min(100, pct))}%"></span></div>`;
+
+function shell(active, content) {
+  const due = dueIds().length;
+  const items = [['today', '#today', 'Today', ICON.today], ['learn', '#learn', 'Learn', ICON.learn], ['review', '#review', 'Review', ICON.review], ['explore', '#explore', 'Explore', ICON.explore], ['progress', '#progress', 'Progress', ICON.progress]];
+  const rail = items.map(([id, h, l, ic]) => `<a class="nav-a${active === id ? ' is-active' : ''}" href="${h}"${active === id ? ' aria-current="page"' : ''}>${ic}<span>${l}</span>${id === 'review' && due ? `<span class="nav-badge">${due} due</span>` : ''}</a>`).join('');
+  const tabs = items.map(([id, h, l, ic]) => `<a class="tab-a${active === id ? ' is-active' : ''}" href="${h}"${active === id ? ' aria-current="page"' : ''}>${ic}<span>${l}${id === 'review' && due ? ` (${due})` : ''}</span></a>`).join('');
+  return `<div class="shell"><a class="mhead" href="#today">${ar('أ', 'brand-mark')}<span>Alphabet Studio</span></a><nav class="rail" aria-label="Main"><a class="brand" href="#today">${ar('أ', 'brand-mark')}<span>Alphabet Studio</span></a><div class="rail-links">${rail}</div><div class="rail-foot"><label class="lbl" for="rate-rail">Audio speed</label>${rateSelect('rate-rail')}</div></nav><main class="main" id="main" tabindex="-1"><div class="wrap"><div id="notice"${NOTICE ? '' : ' hidden'}>${noticeHTML()}</div>${content}</div></main><nav class="tabbar" aria-label="Main">${tabs}</nav></div>`;
+}
+const RESET_NOTE = () => CODE_EMBED ? `<p class="note warn">On this page, progress resets when the page is reloaded. To keep it, open Progress and copy your backup code before you leave.</p>` : '';
+function focusShell(o) {
+  const steps = o.steps ? `<div class="steps" aria-label="Step ${o.si + 1} of ${o.steps.length}">${o.steps.map((s, i) => `<div class="step ${i < o.si ? 'is-done' : i === o.si ? 'is-cur' : ''}"><span></span>${s}</div>`).join('')}</div>` : (o.progress || '');
+  return `<div class="focus"><header class="fhead"><a class="icon-btn" href="${o.close}" aria-label="Close">${ICON.close}</a><div class="fhead-t"><div class="eyebrow">${o.eyebrow}</div><div class="fhead-title">${o.title}</div></div>${steps}</header><main class="fbody" id="main" tabindex="-1"><div class="fwrap"><div id="notice"${NOTICE ? '' : ' hidden'}>${noticeHTML()}</div>${o.body}</div></main>${o.foot ? `<footer class="ffoot">${o.foot}</footer>` : ''}</div>`;
+}
+
+/* ----- Today ----- */
+function nextUp() {
+  const wi = WARM.findIndex(w => !S.done['w:' + w.id]); const fi = firstOpen();
+  if (!learnedIds().length && fi === 0 && wi > -1) return {t: 'W', w: WARM[wi], k: wi};
+  return fi === -1 ? null : PATH[fi];
+}
+function viewToday() {
+  const learned = learnedIds(); const fi = firstOpen(); const due = dueIds(); const n = nextUp(); const wd = warmDoneCount();
+  const d = new Date(); const dateStr = `${DAYS[d.getDay()]} ${d.getDate()} ${MONTHS[d.getMonth()]}`;
+  if (!learned.length && fi === 0 && wd === 0) {
+    return shell('today', `${head('Welcome', 'Read the Arabic alphabet, starting with how Arabic works', 'Begin with a short warm-up on the language itself: direction, roots, history and the words you already know. Then learn the letters in shape families, one short lesson at a time, with a few minutes of review each day.')}${RESET_NOTE()}
+    <section class="card hero-card"><div class="hero-l"><div class="eyebrow muted">Unit 0 · Warm-up · 6 short lessons, about 16 minutes</div><div class="h3">How Arabic works</div><p class="muted">Right to left, roots of three letters, where the script came from, and English words born in Arabic. Progress is saved in this browser.</p><div class="row-btns">${linkBtn('Start the warm-up', '#warm-map', 'btn-primary btn-lg')}${linkBtn('Skip to the first letter', '#lesson-alif')}</div><a class="small" href="#testout-1">I know some letters already</a></div><div class="hero-r" dir="rtl"><span class="ar hero-g cur">سَلَام</span></div></section>
+    <section class="grid4">${[['Unit 0', 'Warm-up', 'How the language and script work, before the letters.'], ['Units 1–6', 'Learn', 'Six shape families, each letter in one short lesson.'], ['Daily', 'Review', 'Letters come back after 1, 3, 7, 14 and 30 days.'], ['Every lesson', 'Read', 'Real words made only from letters you already know.']].map(([k, t, x]) => `<div class="tile"><div class="tile-k">${k}</div><div class="h4">${t}</div><p class="muted small">${x}</p></div>`).join('')}</section>`);
+  }
+  let card;
+  if (!n) {
+    card = `<section class="card pad"><div class="h3">You have finished the course</div><p class="muted">All 28 letters, the concepts and the finale are done. Keep reviewing to hold on to them.</p><div class="row-btns">${linkBtn('Review now', '#review', 'btn-primary btn-lg')}${linkBtn('Explore the library', '#explore')}</div></section>`;
+  } else if (n.t === 'W') {
+    card = `<section class="card hero-card"><div class="hero-l"><div class="eyebrow muted">Unit 0 · Warm-up · Lesson ${n.k + 1} of ${WARM.length} · ${n.w.min} min</div><div class="h3">${n.w.title}</div><p class="muted">${esc(n.w.sub)}</p><div class="row-btns">${linkBtn('Continue the warm-up', '#warm-' + n.w.id, 'btn-primary btn-lg')}${linkBtn('Skip to the first letter', '#lesson-alif')}</div></div><div class="hero-r" dir="rtl"><span class="ar hero-g cur">${n.w.g}</span></div></section>`;
+  } else {
+    let sub = '', glyphs = '', label = '';
+    if (n.t === 'L') {
+      const L = LT[n.l]; const [k, tot] = lessonPos(n.l); const Un = UNITS[L.u - 1];
+      label = `Unit ${L.u} · ${Un.name} · Lesson ${k} of ${tot}`; sub = esc(L.snd);
+      glyphs = unitLetters(L.u).map(x => `<span class="ar hero-g${x === L ? ' cur' : S.done['l:' + x.id] ? ' known' : ''}">${x.g}</span>`).join('');
+    } else if (n.t === 'C') { label = 'Concept lesson'; sub = CONCEPTS[n.c].sub; glyphs = `<span class="ar hero-g cur">${{vowels: 'بَ بِ بُ', joining: 'بـ ـبـ ـب', sunmoon: 'الشَّمْس', beyond: 'ء ة ى لا'}[n.c]}</span>`; }
+    else if (n.t === 'CP') { label = 'Checkpoint'; sub = `8 questions on unit ${n.u}. Pass 6 to unlock the next unit.`; glyphs = unitLetters(n.u).map(x => `<span class="ar hero-g known">${x.g}</span>`).join(''); }
+    else { label = 'Finale'; sub = 'Read 10 real words using all 28 letters.'; glyphs = `<span class="ar hero-g cur">كِتَاب</span>`; }
+    const startLabel = n.t === 'L' && S.cur && S.cur.l === n.l && S.cur.si > 0 ? 'Resume lesson' : n.t === 'L' ? 'Start lesson' : 'Start';
+    card = `<section class="card hero-card"><div class="hero-l"><div class="eyebrow muted">${label}</div><div class="h3">${n.t === 'L' ? `${LT[n.l].n} ${ar(LT[n.l].g, 'inl-lg')}` : esc(nodeTitle(n))}</div><p class="muted">${sub}</p><div class="row-btns">${linkBtn(startLabel, nodeHref(n), 'btn-primary btn-lg')}${due.length ? linkBtn(`Review ${due.length} first`, '#review', 'btn-ghost') : ''}</div></div><div class="hero-r" dir="rtl">${glyphs}</div></section>`;
+  }
+  const kc = knownCount(); const goal = S.settings.goal; const mins = minutesToday();
+  const tiles = `<section class="grid3">
+    <div class="tile"><div class="tile-k">Due for review</div><div class="tile-v${due.length ? ' accent' : ''}">${due.length} <small>letters</small></div>${due.length ? `<div class="ar tile-ar" dir="rtl">${due.slice(0, 8).map(id => LT[id].g).join(' ')}</div><a href="#review">Start review</a>` : `<p class="muted small">${learned.length ? 'Next review ' + dueWords(nextDue() || addDays(today(), 1)) + '.' : 'Finish a letter lesson to start your queue.'}</p>`}</div>
+    <div class="tile"><div class="tile-k">Letters known</div><div class="tile-v">${kc} <small>of 28</small></div>${bar(kc / 28 * 100)}<p class="muted small">${learned.length} learned. Known = recalled on 3 separate days.</p></div>
+    <div class="tile"><div class="tile-k">Today</div><div class="tile-v">${mins} <small>of ${goal} min</small></div>${bar(mins / goal * 100)}<p class="muted small">${streakDays()}-day streak</p></div></section>`;
+  const strip = `<section><div class="sec-head"><h2 class="h2">Your path</h2><a href="#learn">Open path</a></div><div class="unit-strip"><a class="us${n && n.t === 'W' ? ' is-cur' : ''}" href="#learn"><span class="us-k">0 · ${wd} of ${WARM.length}</span><span class="us-n">Warm-up</span>${ar('سَلَام', 'us-ar')}</a>${UNITS.map(Un => {
+    const ls = unitLetters(Un.u); const dn = ls.filter(l => S.done['l:' + l.id]).length; const cur = n && n.t !== 'W' && n.u === Un.u;
+    return `<a class="us${cur ? ' is-cur' : ''}" href="#learn"><span class="us-k">${Un.u} · ${dn} of ${ls.length}</span><span class="us-n">${Un.name}</span>${ar(ls.map(l => l.g).join(' '), 'us-ar')}</a>`; }).join('')}</div></section>`;
+  const restWarm = WARM.filter(w => !S.done['w:' + w.id]);
+  const warmList = restWarm.length && (!n || n.t !== 'W') ? `<section><h2 class="h3">Warm-up: ${wd} of ${WARM.length} done</h2><div class="list">${restWarm.map(w => `<a class="list-a" href="#warm-${w.id}"><span>${w.title}</span><span class="muted">${w.min} min</span></a>`).join('')}</div></section>` : '';
+  const title = !n ? 'All 28 letters done' : n.t === 'W' ? 'Next up: ' + n.w.title.charAt(0).toLowerCase() + n.w.title.slice(1) : 'Next up: ' + (n.t === 'L' ? `${LT[n.l].n}, ${UNITS[LT[n.l].u - 1].name.toLowerCase()}` : esc(nodeTitle(n)));
+  return shell('today', `${head(`${dateStr}${streakDays() ? ' · ' + streakDays() + '-day streak' : ''}`, title)}${RESET_NOTE()}${card}${tiles}${strip}${warmList}`);
+}
+
+/* ----- Learn path ----- */
+function rowState(i) { const n = PATH[i]; return S.done[n.id] ? 'done' : isUnlocked(i) ? 'cur' : 'locked'; }
+function pathRow(i) {
+  const n = PATH[i]; const st = rowState(i);
+  const icon = st === 'done' ? `<span class="st st-done" role="img" aria-label="Done">${ICON.check}</span>` : st === 'cur' ? `<span class="st st-cur" role="img" aria-label="Current">${ICON.dot}</span>` : `<span class="st st-lock" role="img" aria-label="Locked">${ICON.lock}</span>`;
+  let glyph = '', text = '';
+  if (n.t === 'L') { const L = LT[n.l]; glyph = ar(L.g, 'row-g'); text = `<strong>${L.n}</strong> · ${esc(L.snd.split('.')[0])}`; }
+  else if (n.t === 'C') { glyph = ar({vowels: 'بَ', joining: 'بـ', sunmoon: 'ال', beyond: 'ء'}[n.c], 'row-g'); text = `<span class="tag">Concept</span><strong>${CONCEPTS[n.c].title}</strong> · ${CONCEPTS[n.c].sub}`; }
+  else if (n.t === 'CP') { glyph = '<span class="row-g"></span>'; text = `<span class="tag">Checkpoint</span>Read and recognise the unit ${n.u} letters`; }
+  else { glyph = ar('كتاب', 'row-g sm'); text = `<span class="tag">Finale</span>Read real words with all 28 letters`; }
+  const action = st === 'cur' ? linkBtn('Start', nodeHref(n), 'btn-primary') : st === 'done' ? `<a href="${nodeHref(n)}" class="small">Replay</a>` : '<span class="muted small">Locked</span>';
+  return `<div class="prow is-${st}">${icon}${glyph}<span class="prow-t">${text}</span>${action}</div>`;
+}
+function viewLearn() {
+  const fu = firstIncompleteUnit();
+  let html = head(`Learn · ${learnedIds().length} of 28 letters learned`, 'A warm-up, then six shape families, with each rule taught when you need it');
+  html += `<div class="row-btns mb">${linkBtn('All 28 letters', '#explore-letters')}${fu ? linkBtn(`I know unit ${fu} already: test out`, '#testout-' + fu) : ''}</div>`;
+  const wd = warmDoneCount();
+  html += `<section class="unit card${wd < WARM.length && !learnedIds().length ? ' is-cur' : ''}"><div class="unit-h"><div><div class="eyebrow${wd === WARM.length ? '' : ' muted'}">Unit 0 · ${wd === WARM.length ? 'complete' : wd + ' of ' + WARM.length} · warm-up</div><div class="h3">How Arabic works</div><p class="muted small">Context before the letters: direction, history, dialects, roots, related languages and loanwords. Open any lesson; none of them lock the letters.</p></div>${ar('سَلَام', 'unit-ar')}</div>${warmRows()}</section>`;
+  let i = 0;
+  while (i < PATH.length) {
+    const n = PATH[i];
+    if (n.u) {
+      const U = UNITS[n.u - 1]; const idx = []; while (i < PATH.length && PATH[i].u === n.u) { idx.push(i); i++; }
+      const ls = unitLetters(U.u); const dn = ls.filter(l => S.done['l:' + l.id]).length; const done = S.done['cp:' + U.u];
+      const warmNext = nextUp() && nextUp().t === 'W';
+      html += `<section class="unit card${idx.some(k => rowState(k) === 'cur') && !warmNext ? ' is-cur' : ''}"><div class="unit-h"><div><div class="eyebrow${done ? '' : ' muted'}">Unit ${U.u} · ${done ? 'complete' : dn + ' of ' + ls.length}</div><div class="h3">${U.name}</div><p class="muted small">${U.sub}</p></div>${ar(ls.map(l => l.g).join(' '), 'unit-ar')}</div>${idx.map(pathRow).join('')}</section>`;
+    } else { html += `<div class="loose">${pathRow(i)}</div>`; i++; }
+  }
+  html += `<p class="muted small">Each letter lesson has the same steps: Meet, Listen, Forms, Trace, Join, Read. The Join and Read steps only use letters you have already learned.</p>`;
+  return shell('learn', html);
+}
+
+/* ----- Lesson ----- */
+function lessonSteps(L) {
+  const known = knownGlyphs(L);
+  const ws = shuffle(wordsFor(L, known));
+  return {steps: ['Meet', 'Listen', 'Forms', 'Trace'].concat(ws.length ? ['Join'] : []).concat(ws.length ? ['Read'] : []), join: ws.slice(0, 2), read: shuffle(ws).slice(0, 3)};
+}
+function familyLine(L) {
+  const fam = LOOKALIKE.find(g => g.includes(L.id)); if (!fam) return '';
+  const members = fam.filter(id => LT[id].u <= L.u || id === L.id).map(id => LT[id]);
+  if (members.length < 2) return '';
+  const dd = m => m.dots ? `${m.dots[0]} ${m.dots[1]}` : 'no dots';
+  return `<div class="family"><span class="lbl">Spot the family</span><span class="family-g" dir="rtl">${members.map(m => `<span class="fam${m === L ? ' cur' : ''}">${ar(m.g)}<small dir="ltr">${dd(m)}</small></span>`).join('')}</span></div>`;
+}
+function stepMeet(L) {
+  return `<div class="split"><section class="split-a"><div class="stage">${ar(L.g, 'stage-g')}</div><div class="name-row"><div class="h2">${L.n}</div>${ar(L.ar, 'name-ar')}</div></section>
+  <section class="split-b"><h1 class="title">Meet ${L.n}</h1><p class="lead">${esc(L.snd)}</p><div class="row-btns">${sayBtn(syl(L, 'a'), 'Play the sound', 'btn-soft btn-lg')}${sayBtn(L.ar, 'Hear its name')}</div>
+  <div class="lbl mt">With short vowels</div><div class="vrow" dir="rtl">${['a', 'i', 'u'].map(v => `<button type="button" class="vbtn" data-a="say" data-t="${esc(syl(L, v))}">${ar(syl(L, v))}<span dir="ltr">${sylT(L, v) || v}</span></button>`).join('')}</div>
+  ${familyLine(L)}${L.fwd ? '' : `<p class="note">${L.n} never joins the letter after it. The next letter starts a new piece.</p>`}</section></div>`;
+}
+function stepListen(L) {
+  if (U.quiz && !U.quiz.finished) return quizHTML(U.quiz);
+  return `<div class="center-col"><h1 class="title">Listen and repeat</h1><p class="lead">Play the sound, then say it out loud three times. ${esc(L.snd)}</p><div class="row-btns center">${sayBtn(syl(L, 'a'), 'Play the sound', 'btn-primary btn-xl')}</div><div class="vrow" dir="rtl">${['a', 'i', 'u'].map(v => `<button type="button" class="vbtn" data-a="say" data-t="${esc(syl(L, v))}">${ar(syl(L, v))}<span dir="ltr">${sylT(L, v) || v}</span></button>`).join('')}</div></div>`;
+}
+function formStrip(L, cls) {
+  return `<div class="forms ${cls || ''}" dir="rtl">${formsOf(L).map(([f, g], i) => `<button type="button" class="form${i === 0 ? ' is-sel' : ''}" data-a="say" data-t="${esc(L.g)}">${ar(g, 'form-g')}<span class="form-l" dir="ltr">${FORM_LABEL[f]}</span><span class="form-n" dir="ltr">${FORM_NOTE[f]}</span></button>`).join('')}</div>`;
+}
+function stepForms(L) {
+  const ex = exampleWords(L);
+  return `<h1 class="title">${L.fwd ? 'One letter, four shapes: its neighbours decide' : 'Two shapes only, because it never joins forward'}</h1><p class="lead">Arabic is joined handwriting. ${L.n} keeps its ${L.dots ? 'dots' : 'body'} and changes only how it connects.</p>
+  <div class="dir-cue">${ICON.arrowL}<span>Read from right to left</span></div>${formStrip(L)}
+  ${ex.length ? `<h2 class="h3 mt">In real words</h2><div class="ex-grid" dir="rtl">${ex.map(o => `<button type="button" class="ex" data-a="say" data-t="${esc(o.w)}">${hlWord(o.w, L.g, 'ex-w')}<span class="ex-t" dir="ltr">${o.t} · ${esc(o.m)}</span><span class="ex-f" dir="ltr">${FORM_LABEL[formIn(o.w, L.g)]}</span></button>`).join('')}</div><p class="muted small">Tap a word to hear it. The coloured letter is ${L.n}.</p>` : ''}`;
+}
+function stepTrace(L, ctx) {
+  const forms = formsOf(L); const sel = U.traceForm || 0;
+  return `<div class="split trace-split"><section class="split-b wide">${ctx === 'letter' ? '' : `<div class="sec-head"><h1 class="title">Trace ${L.n} ${ar(forms[sel][1], 'inl-lg')}</h1><span class="muted small">The isolated form is enough to continue</span></div>`}
+  <div class="seg" dir="rtl" role="group" aria-label="Form to trace">${forms.map(([f, g], i) => `<button type="button" class="seg-b${i === sel ? ' is-sel' : ''}" data-a="tform" data-i="${i}" aria-pressed="${i === sel}">${ar(g)}<span dir="ltr">${FORM_LABEL[f]}</span></button>`).join('')}</div>
+  <div class="pad-wrap"><canvas id="pad" aria-label="Tracing pad. Draw over the grey letter with your finger, mouse or pen."></canvas></div>
+  <div class="trace-status" id="tstatus" role="status">${traceStatusHTML()}</div>
+  <div class="row-btns">${btn(ICON.undo + '<span>Undo</span>', 'data-a="tundo"')}${btn('Clear', 'data-a="tclear"')}</div></section>
+  <aside class="split-a narrow"><h2 class="h4">How to write it</h2><p>${esc(L.tip)}</p><p class="muted small">Arabic is written from right to left. Trace over the grey shape; the check looks at how much of the letter you covered and how much of your line stayed on it.</p></aside></div>`;
+}
+function traceStatusHTML() {
+  const r = U.traceRes;
+  if (!r) return `<span class="muted">Draw over the grey letter.</span>`;
+  let msg;
+  if (r.pass) msg = `${ICON.check}<strong>Nice. That matches the letter.</strong>`;
+  else if (r.precision < 0.7) msg = `${ICON.cross}<span>Part of your line strays off the letter. Stay on the grey shape.</span>`;
+  else if (r.recall < 0.6) msg = `${ICON.cross}<span>Good so far. Keep going until the whole shape is covered.</span>`;
+  else msg = `${ICON.cross}<span>Good shape. Now add the ${r.missingDots > 1 ? 'dots' : 'missing part'}.</span>`;
+  return `${msg}<span class="muted small tnum">Match ${r.match}%</span>`;
+}
+function stepJoin(L) {
+  const J = U.join; const o = J.words[J.wi]; const letters = [...strip(o.w)];
+  const built = letters.slice(0, J.built).join('');
+  const complete = J.built >= letters.length;
+  return `<h1 class="title">Build the word</h1><p class="lead">Tap the letters in order, starting from the right. Watch them join.</p>
+  <div class="build"><div class="build-target"><span class="muted">${o.t} · “${esc(o.m)}”</span>${sayBtn(o.w, 'Hear it', 'btn-ghost btn-sm')}</div>
+  <div class="build-out">${complete ? ar(o.w, 'build-w') : built ? ar(built, 'build-w') : '<span class="muted">Your word appears here</span>'}</div>
+  <div class="muted small tnum">${complete ? `${ICON.check} Built · ${pieces(o.w)} connected piece${pieces(o.w) > 1 ? 's' : ''}` : `${J.built} of ${letters.length} letters`}</div></div>
+  ${J.msg ? `<p class="note warn" role="status">${J.msg}</p>` : ''}
+  ${complete ? '' : `<div class="tiles" dir="rtl">${J.tiles.map((t, i) => `<button type="button" class="tile-b${t.used ? ' is-used' : ''}" data-a="jtile" data-i="${i}"${t.used ? ' disabled' : ''}>${ar(t.g)}<span dir="ltr">${LT[BYG[t.g].id].n}</span></button>`).join('')}</div>`}
+  <p class="muted small">Word ${J.wi + 1} of ${J.words.length}</p>`;
+}
+function lessonDone(L) {
+  const i = PATH.findIndex(n => n.id === 'l:' + L.id); const next = PATH[i + 1];
+  const r = S.srs[L.id];
+  return `<div class="center-col done"><div class="stage small">${ar(L.g, 'stage-g')}</div><h1 class="title">${L.n} is learned</h1><p class="lead">It is in your review queue${r ? ', due ' + dueWords(r.due) : ''}. Recall it on 3 separate days and it counts as known.</p><div class="row-btns center">${next ? linkBtn('Next: ' + esc(nodeTitle(next)), nodeHref(next), 'btn-primary btn-lg') : ''}${linkBtn('Back to Today', '#today')}</div></div>`;
+}
+function viewLesson(id) {
+  const L = LT[id]; if (!L) return viewNotFound();
+  const pi = PATH.findIndex(n => n.id === 'l:' + id);
+  if (!isUnlocked(pi)) return lockedView();
+  if (!U.init) {
+    U.init = true; const st = lessonSteps(L); U.steps = st.steps; U.joinWords = st.join; U.readWords = st.read;
+    U.si = (S.cur && S.cur.l === id) ? Math.min(S.cur.si, U.steps.length - 1) : 0;
+    prepStep(L);
+  }
+  const [k, tot] = lessonPos(id);
+  const eyebrow = `Unit ${L.u} · Lesson ${k} of ${tot}`, title = `${L.n} ${ar(L.g, 'inl')}`;
+  if (U.si >= U.steps.length) return focusShell({close: '#learn', eyebrow, title, steps: U.steps, si: U.steps.length, body: lessonDone(L)});
+  const step = U.steps[U.si];
+  const body = step === 'Meet' ? stepMeet(L) : step === 'Listen' ? stepListen(L) : step === 'Forms' ? stepForms(L) : step === 'Trace' ? stepTrace(L) : step === 'Join' ? stepJoin(L) : (U.quiz && !U.quiz.finished ? quizHTML(U.quiz) : '');
+  const quizBusy = (step === 'Listen' || step === 'Read') && U.quiz && !U.quiz.finished;
+  const canNext = step === 'Trace' ? !!(U.traceRes && U.traceRes.pass) : step === 'Join' ? U.join.wi >= U.join.words.length - 1 && U.join.built >= [...strip(U.join.words[U.join.wi].w)].length : true;
+  const nextLabel = step === 'Join' && U.join.built >= [...strip(U.join.words[U.join.wi].w)].length && U.join.wi < U.join.words.length - 1 ? 'Next word' : U.si === U.steps.length - 1 ? 'Finish lesson' : 'Continue';
+  const joinNext = step === 'Join' && nextLabel === 'Next word';
+  const foot = quizBusy ? '' : `${U.si > 0 ? btn('Back', 'data-a="lback"') : linkBtn('Back', '#learn')}${step === 'Trace' ? `<button type="button" class="link-btn" data-a="lskip">Skip for now</button>` : '<span></span>'}<button type="button" class="btn btn-primary btn-lg" data-a="${joinNext ? 'jnext' : 'lnext'}"${canNext || joinNext ? '' : ' aria-disabled="true" disabled'}>${nextLabel}</button>`;
+  return focusShell({close: '#learn', eyebrow, title, steps: U.steps, si: U.si, body, foot});
+}
+function prepStep(L) {
+  const step = U.steps[U.si]; U.quiz = null; U.traceRes = null; U.traceForm = 0;
+  if (step === 'Listen') { const q = qListen(L, learnedIds()); if (q) U.quiz = newQuiz([q], {onDone: () => lessonAdvance(L)}); }
+  if (step === 'Read') U.quiz = newQuiz(U.readWords.map(o => qWord(o, WOBJ)), {onDone: () => lessonAdvance(L)});
+  if (step === 'Join') startJoin(0);
+  S.cur = {l: L.id, si: U.si}; save();
+}
+function startJoin(wi) {
+  const o = U.joinWords[wi]; const letters = [...strip(o.w)];
+  const known = learnedIds().map(id => LT[id].g).filter(g => !letters.includes(g));
+  const tiles = letters.map(g => ({g, used: false}));
+  if (known.length) tiles.push({g: pickOne(known), used: false, extra: true});
+  U.join = {words: U.joinWords, wi, built: 0, tiles: shuffle(tiles), msg: ''};
+}
+function lessonAdvance(L) {
+  U.si++;
+  if (U.si >= U.steps.length) {
+    const first = !S.done['l:' + L.id];
+    S.done['l:' + L.id] = true; addToSrs(L.id, 1); S.cur = null; markActive(); save();
+    if (first) U.justLearned = true;
+  } else prepStep(L);
+}
+
+/* ----- Concepts ----- */
+function conceptPages(c) {
+  if (c === 'vowels') return [
+    () => `<h1 class="title">Short vowels are small marks</h1><p class="lead">Arabic writes the consonants. Short vowels are small marks above or below a letter. Tap each one.</p><div class="big-choices" dir="rtl">${[['a', 'fatḥa', 'a small line above'], ['i', 'kasra', 'a small line below'], ['u', 'ḍamma', 'a small curl above']].map(([v, n, d]) => `<button type="button" class="big-choice" data-a="say" data-t="${esc(syl(LT.ba, v))}">${ar(syl(LT.ba, v), 'bc-g')}<strong dir="ltr">b${v}</strong><span dir="ltr">${n}: ${d}</span></button>`).join('')}</div><p class="muted">Most books for adults leave these marks out. Beginners' books, the Qur’an and this course keep them in.</p>`,
+    () => `<h1 class="title">Two more marks, and long vowels</h1><div class="big-choices" dir="rtl">${[['بْ', 'b', 'sukūn: no vowel at all'], ['بّ', 'bb', 'shadda: the letter is doubled'], ['بَا', 'bā', 'alif after fatḥa makes a long ā']].map(([g, t, d]) => `<button type="button" class="big-choice" data-a="say" data-t="${esc(g === 'بّ' ? 'بَّ' : g)}">${ar(g, 'bc-g')}<strong dir="ltr">${t}</strong><span dir="ltr">${d}</span></button>`).join('')}</div><p class="lead">So ${ar('بَاب', 'inl')} is b + ā + b: <strong>bāb</strong>, “door”. ${sayBtn('بَاب', 'Hear it', 'btn-ghost btn-sm')}</p>`
+  ];
+  if (c === 'joining') return [
+    () => `<h1 class="title">Four positions, decided by the neighbours</h1><p class="lead">Most letters have four shapes. The body stays; only the connections change.</p><div class="dir-cue">${ICON.arrowL}<span>Read from right to left</span></div>${formStrip(LT.ba)}<p class="muted">Isolated touches nothing. Initial joins the next letter. Medial joins both sides. Final joins the letter before.</p>`,
+    () => `<h1 class="title">Six letters break the chain</h1><p class="lead">These join the letter before them but never the one after. The next letter starts a new piece.</p><div class="chain" dir="rtl">${['alif', 'dal', 'dhal', 'ra', 'zay', 'waw'].map(id => `<span class="chain-b">${ar(LT[id].g)}<small dir="ltr">${LT[id].n}</small></span>`).join('')}</div><div class="ex-grid" dir="rtl">${['بَاب', 'دَرْس', 'ثَابِت'].map(w => `<button type="button" class="ex" data-a="say" data-t="${w}">${ar(w, 'ex-w')}<span class="ex-t" dir="ltr">${WOBJ.find(o => o.w === w).t} · ${pieces(w)} piece${pieces(w) > 1 ? 's' : ''}</span></button>`).join('')}</div>`,
+    () => sandboxHTML()
+  ];
+  if (c === 'sunmoon') return [
+    () => `<h1 class="title">“The” is always ${ar('ال', 'inl-lg')}, but not always said “al”</h1><p class="lead">Before 14 <strong>sun letters</strong> the l goes silent and the next letter doubles. Before 14 <strong>moon letters</strong> the l is pronounced.</p><div class="big-choices" dir="rtl"><button type="button" class="big-choice sun" data-a="say" data-t="الشَّمْس">${ar('الشَّمْس', 'bc-g')}<strong dir="ltr">ash-shams</strong><span dir="ltr">the sun: l silent, sh doubled</span></button><button type="button" class="big-choice moon" data-a="say" data-t="الْقَمَر">${ar('الْقَمَر', 'bc-g')}<strong dir="ltr">al-qamar</strong><span dir="ltr">the moon: l pronounced</span></button></div><p class="muted">Sun letters are made with the tip of the tongue near the teeth, where the l itself is made. That is why the l blends in.</p>`,
+    () => sunMoonGrid()
+  ];
+  if (c === 'beyond') return [
+    () => symbolPage('ء', 'Hamza: a catch in the throat', 'A short stop, like the break in “uh-oh”. It sits alone or on a seat: أ إ ؤ ئ.', [['سَمَاء', 'samāʾ', 'sky'], ['سَأَلَ', 'saʾala', 'he asked'], ['أَب', 'ab', 'father']]),
+    () => symbolPage('ة', 'Tā’ marbūṭa: a feminine ending', 'A hā’ shape with two dots, only at the end of a word. Said as a at a pause, and as t when the word is linked to the next.', [['مَدْرَسَة', 'madrasa', 'school'], ['غُرْفَة', 'ghurfa', 'room'], ['مَكْتَبَة', 'maktaba', 'library']]),
+    () => symbolPage('ى', 'Alif maqṣūra: a dotless yā’', 'Looks like yā’ without dots, only at the end of a word, and is read as a long ā.', [['عَلَى', 'ʿalā', 'on'], ['مُوسَى', 'mūsā', 'Moses'], ['هُدَى', 'hudā', 'guidance']]),
+    () => symbolPage('لا', 'Lām-alif: two letters, one shape', 'When lām meets alif they always fuse into this shape. It is also the word for “no”.', [['لَا', 'lā', 'no'], ['سَلَام', 'salām', 'peace'], ['هِلَال', 'hilāl', 'crescent']])
+  ];
+  return [];
+}
+function symbolPage(g, t, d, words) {
+  return `<div class="split"><section class="split-a"><div class="stage">${ar(g, 'stage-g')}</div></section><section class="split-b"><h1 class="title">${t}</h1><p class="lead">${d}</p><div class="ex-grid" dir="rtl">${words.map(([w, tr, m]) => `<button type="button" class="ex" data-a="say" data-t="${w}">${ar(w, 'ex-w')}<span class="ex-t" dir="ltr">${tr} · ${m}</span></button>`).join('')}</div></section></div>`;
+}
+function conceptQuiz(c) {
+  const pool = learnedIds();
+  if (c === 'vowels') return [
+    {kind: 'Vowels', prompt: 'Which one reads <strong>bi</strong>?', options: shuffle([['بَ', 'a'], ['بِ', 'i'], ['بُ', 'u'], ['بْ', 's']]).map(([g, id]) => ({id, ar: g})), answer: 'i', audioAfter: 'بِ', right: `${ar('بِ', 'inl')} has kasra, a small line below: bi.`, wrong: `It is ${ar('بِ', 'inl')}: kasra, the small line below, makes i.`},
+    {kind: 'Vowels', prompt: 'Which one reads <strong>bu</strong>?', options: shuffle([['بَ', 'a'], ['بِ', 'i'], ['بُ', 'u'], ['بّ', 'sh']]).map(([g, id]) => ({id, ar: g})), answer: 'u', audioAfter: 'بُ', right: `${ar('بُ', 'inl')} has ḍamma, the small curl above: bu.`, wrong: `It is ${ar('بُ', 'inl')}: ḍamma, the small curl above, makes u.`},
+    {kind: 'Marks', prompt: 'Which mark means <strong>no vowel</strong>?', options: shuffle([['بَ', 'a'], ['بْ', 's'], ['بّ', 'sh'], ['بِ', 'i']]).map(([g, id]) => ({id, ar: g})), answer: 's', right: `The small circle is sukūn: ${ar('بْ', 'inl')} has no vowel.`, wrong: `It is ${ar('بْ', 'inl')}: the small circle, sukūn, means no vowel.`},
+    qWord(WOBJ.find(o => o.w === 'بَاب'), WOBJ)
+  ];
+  if (c === 'joining') {
+    const known = knownGlyphs(); const qs = shuffle(pool).map(id => qForm(LT[id], known)).filter(Boolean).slice(0, 3);
+    return qs.length ? qs : [qForm(LT.ba, new Set(['ا', 'ب']))];
+  }
+  if (c === 'sunmoon') { const sun = shuffle(pool.filter(id => LT[id].sm === 'sun')).slice(0, 2), moon = shuffle(pool.filter(id => LT[id].sm === 'moon')).slice(0, 2); return shuffle(sun.concat(moon)).map(id => qSun(LT[id])); }
+  if (c === 'beyond') return [
+    {kind: 'Symbols', prompt: 'Which one is <strong>hamza</strong>?', options: shuffle(['ء', 'ة', 'ى', 'لا']).map(g => ({id: g, ar: g})), answer: 'ء', right: `${ar('ء', 'inl')} is hamza, a catch in the throat.`, wrong: `Hamza is ${ar('ء', 'inl')}.`},
+    {kind: 'Symbols', prompt: 'Which one is <strong>tā’ marbūṭa</strong>?', options: shuffle(['ء', 'ة', 'ى', 'ه']).map(g => ({id: g, ar: g})), answer: 'ة', right: `${ar('ة', 'inl')} is tā’ marbūṭa: a hā’ shape with two dots.`, wrong: `Tā’ marbūṭa is ${ar('ة', 'inl')}: a hā’ shape with two dots.`},
+    {kind: 'Symbols', prompt: 'Which one is <strong>alif maqṣūra</strong>?', options: shuffle(['ي', 'ى', 'ة', 'ا']).map(g => ({id: g, ar: g})), answer: 'ى', right: `${ar('ى', 'inl')} is alif maqṣūra, a yā’ shape with no dots, read ā.`, wrong: `Alif maqṣūra is ${ar('ى', 'inl')}: yā’ without dots.`},
+    qWord({w: 'مَدْرَسَة', t: 'madrasa', m: 'school'}, [{t: 'madrasat'}, {t: 'mudarris'}, {t: 'madāris'}, {t: 'darasa'}])
+  ];
+  return [];
+}
+function sandboxHTML() {
+  const w = U.sandbox || '';
+  const a = w ? analyse(w) : [];
+  return `<h1 class="title">Try it: build any word</h1><p class="lead">Tap letters to see Arabic join them as you go. Watch what happens after a chain-breaker.</p>
+  <div class="build"><div class="build-out">${w ? ar(w, 'build-w') : '<span class="muted">Tap letters below</span>'}</div><div class="muted small">${w ? `${a.length} letter${a.length > 1 ? 's' : ''} · ${pieces(w)} connected piece${pieces(w) > 1 ? 's' : ''}` : ''}</div>
+  ${w ? `<div class="chips" dir="rtl">${a.map(x => `<span class="chip">${ar(x.b)}<small dir="ltr">${FORM_LABEL[x.form]}</small></span>`).join('')}</div>` : ''}</div>
+  <div class="row-btns">${btn('Backspace', 'data-a="sbback"')}${btn('Clear', 'data-a="sbclear"')}${w ? sayBtn(w, 'Hear it', 'btn-ghost') : ''}</div>
+  <div class="kbd" dir="rtl">${LETTERS.map(l => `<button type="button" class="key" data-a="sbkey" data-g="${l.g}" aria-label="${l.n}">${ar(l.g)}</button>`).join('')}</div>`;
+}
+function sunMoonGrid() {
+  const sel = U.smSel ? LT[U.smSel] : null;
+  let detail = '<span class="muted">Tap a letter to see ال in front of it.</span>';
+  if (sel) { const ex = WOBJ.find(o => strip(o.w)[0] === sel.g); const al = ex ? alWord(ex) : null;
+    detail = `${al ? `<button type="button" class="ex wide" data-a="say" data-t="${al.w}">${ar(al.w, 'ex-w')}<span class="ex-t" dir="ltr">${al.t} · the ${esc(ex.m)}</span></button>` : ''}<p><strong>${sel.n}</strong> is a ${sel.sm} letter: ${sel.sm === 'sun' ? 'the l goes silent and ' + sel.c + ' doubles.' : 'the l is pronounced.'}</p>`; }
+  return `<h1 class="title">All 28, sorted</h1><p class="lead">Amber tiles are sun letters, teal tiles are moon letters.</p><div class="g28" dir="rtl">${LETTERS.map(l => `<button type="button" class="gcell ${l.sm}${U.smSel === l.id ? ' is-sel' : ''}" data-a="smsel" data-id="${l.id}">${ar(l.g)}<small dir="ltr">${l.sm === 'sun' ? '☼ ' : '☾ '}${l.n}</small></button>`).join('')}</div><div class="detail" role="status">${detail}</div>`;
+}
+function viewConcept(c) {
+  const pi = PATH.findIndex(n => n.id === 'c:' + c); if (pi < 0) return viewNotFound();
+  if (!isUnlocked(pi)) return lockedView();
+  const pages = conceptPages(c); const C = CONCEPTS[c];
+  if (!U.init) { U.init = true; U.pi = 0; }
+  const labels = pages.map((_, i) => 'Part ' + (i + 1)).concat(['Check']);
+  let body, foot;
+  if (U.pi < pages.length) {
+    body = pages[U.pi]();
+    foot = `${U.pi > 0 ? btn('Back', 'data-a="cback"') : linkBtn('Back', '#learn')}<span></span>${btn('Continue', 'data-a="cnext"', 'btn-primary btn-lg')}`;
+  } else if (!U.result) {
+    if (!U.quiz) U.quiz = newQuiz(conceptQuiz(c), {onDone: Q => { U.result = Q; if (!S.done['c:' + c]) { S.done['c:' + c] = true; markActive(); save(); } }});
+    body = quizHTML(U.quiz); foot = '';
+  } else {
+    const i = pi; const next = PATH[i + 1];
+    body = `<div class="center-col done"><h1 class="title">${C.title}: done</h1><p class="lead">${U.result.correct} of ${U.result.answered} correct on the check.</p><div class="row-btns center">${next ? linkBtn('Next: ' + esc(nodeTitle(next)), nodeHref(next), 'btn-primary btn-lg') : ''}${linkBtn('Back to Today', '#today')}</div></div>`;
+    foot = '';
+  }
+  return focusShell({close: '#learn', eyebrow: 'Concept lesson', title: C.title, steps: labels, si: Math.min(U.pi, pages.length), body, foot});
+}
+
+/* ----- Checkpoint, test-out, finale ----- */
+function resultView(o) {
+  return `<div class="center-col done"><div class="score tnum">${o.correct} <small>of ${o.total}</small></div><h1 class="title">${o.title}</h1><p class="lead">${o.text}</p><div class="row-btns center">${o.buttons}</div></div>`;
+}
+function viewCheckpoint(u) {
+  u = Number(u); const pi = PATH.findIndex(n => n.id === 'cp:' + u); if (pi < 0) return viewNotFound();
+  if (!isUnlocked(pi)) return lockedView();
+  if (!U.quiz) {
+    const pool = learnedIds(); const ls = shuffle(unitLetters(u).map(l => l.id));
+    const qs = ls.map((id, k) => questionFor(id, pool, k));
+    const ws = shuffle(WOBJ.filter(o => [...o.set].some(ch => BYG[ch] && BYG[ch].u === u) && [...o.set].every(ch => pool.includes(BYG[ch].id)))).slice(0, Math.max(2, 8 - qs.length));
+    const all = shuffle(qs.concat(ws.map(o => qWord(o, WOBJ)))).slice(0, 8);
+    U.quiz = newQuiz(all, {onDone: Q => { U.result = Q; const pass = Q.correct >= Math.ceil(Q.answered * 0.75); if (pass && !S.done['cp:' + u]) { S.done['cp:' + u] = true; markActive(); save(); } }});
+  }
+  let body;
+  if (U.result) { const Q = U.result; const pass = !!S.done['cp:' + u] && Q.correct >= Math.ceil(Q.answered * 0.75); const next = PATH[pi + 1];
+    body = resultView({correct: Q.correct, total: Q.answered, title: pass ? `Unit ${u} complete` : 'Not quite yet', text: pass ? 'The next part of the path is open.' : `You need ${Math.ceil(Q.answered * 0.75)} correct. Review the letters and try again; nothing is lost.`, buttons: pass ? (next ? linkBtn('Next: ' + esc(nodeTitle(next)), nodeHref(next), 'btn-primary btn-lg') : '') + linkBtn('Back to Today', '#today') : btn('Try again', 'data-a="retry"', 'btn-primary btn-lg') + linkBtn('Review first', '#review')}); }
+  else body = quizHTML(U.quiz);
+  return focusShell({close: '#learn', eyebrow: 'Checkpoint', title: `Unit ${u}: ${UNITS[u - 1].name}`, progress: qProgress(U.quiz), body});
+}
+function viewTestout(u) {
+  u = Number(u); const fu = firstIncompleteUnit();
+  if (!UNITS[u - 1]) return viewNotFound();
+  if (fu !== u) return shell('learn', `${head('Test out', 'Only the next unit can be tested out')}<p class="lead">${fu ? `Your next unit is unit ${fu}.` : 'You have completed every unit.'}</p><div class="row-btns">${fu ? linkBtn(`Test out of unit ${fu}`, '#testout-' + fu, 'btn-primary') : ''}${linkBtn('Back to the path', '#learn')}</div>`);
+  if (!U.quiz) {
+    const pool = LETTERS.filter(l => l.u <= u).map(l => l.id); const ls = unitLetters(u).map(l => l.id);
+    const qs = shuffle(ls.map(id => qListen(LT[id], pool)).concat(ls.map(id => qRead(LT[id], pool) || qSound(LT[id], pool))).concat(ls.map(id => qName(LT[id], pool)))).filter(Boolean).slice(0, 10);
+    U.quiz = newQuiz(qs, {onDone: Q => { U.result = Q; if (Q.correct >= Math.ceil(Q.answered * 0.8)) {
+      const end = PATH.findIndex(n => n.id === 'cp:' + u);
+      for (let i = 0; i <= end; i++) { const n = PATH[i]; S.done[n.id] = true; if (n.t === 'L') addToSrs(n.l, 2); }
+      S.cur = null; markActive(); save(); } }});
+  }
+  let body;
+  if (U.result) { const Q = U.result; const pass = Q.correct >= Math.ceil(Q.answered * 0.8);
+    body = resultView({correct: Q.correct, total: Q.answered, title: pass ? `Unit ${u} unlocked` : 'Start with the lessons', text: pass ? 'Those letters are in your review queue, due in 3 days.' : `Test-out needs ${Math.ceil(Q.answered * 0.8)} correct. The lessons are short; start there.`, buttons: pass ? linkBtn('Continue on the path', '#learn', 'btn-primary btn-lg') : linkBtn('Go to the lessons', '#learn', 'btn-primary btn-lg') + btn('Try again', 'data-a="retry"')}); }
+  else body = quizHTML(U.quiz);
+  return focusShell({close: '#learn', eyebrow: 'Test out', title: `Unit ${u}: ${UNITS[u - 1].name}`, progress: qProgress(U.quiz), body});
+}
+function viewFinale() {
+  const pi = PATH.findIndex(n => n.id === 'f:final'); if (!isUnlocked(pi)) return lockedView();
+  if (!U.quiz) U.quiz = newQuiz(shuffle(WOBJ).slice(0, 10).map(o => qWord(o, WOBJ)), {onDone: Q => { U.result = Q; if (Q.correct >= 7) { S.done['f:final'] = true; markActive(); save(); } }});
+  const body = U.result ? resultView({correct: U.result.correct, total: U.result.answered, title: U.result.correct >= 7 ? 'You can read the Arabic alphabet' : 'Almost there', text: U.result.correct >= 7 ? 'All 28 letters, their shapes and the main marks. Keep your daily review going, and try reading signs, menus and labels.' : 'You need 7 correct. Review, then try again.', buttons: U.result.correct >= 7 ? linkBtn('Back to Today', '#today', 'btn-primary btn-lg') + linkBtn('Explore the library', '#explore') : btn('Try again', 'data-a="retry"', 'btn-primary btn-lg') + linkBtn('Review', '#review')}) : quizHTML(U.quiz);
+  return focusShell({close: '#learn', eyebrow: 'Finale', title: 'Read real words', progress: qProgress(U.quiz), body});
+}
+function qProgress(Q) {
+  if (!Q) return ''; const n = Q.qs.length; const i = Math.min(Q.i, n);
+  return `<div class="qprog"><div class="bar"><span style="width:${i / n * 100}%"></span></div><span class="muted small tnum">${Math.min(i + 1, n)} of ${n}</span></div>`;
+}
+
+/* ----- Review ----- */
+function viewReview() {
+  const learned = learnedIds();
+  if (!U.quiz && !U.result) {
+    const due = dueIds();
+    if (!due.length && !U.extra) {
+      const fi = firstOpen();
+      return shell('review', `${head('Review', learned.length ? 'Nothing is due right now' : 'Your review queue is empty')}<p class="lead">${learned.length ? `Next review ${dueWords(nextDue() || addDays(today(), 1))}. Letters come back after 1, 3, 7, 14 and 30 days.` : 'Finish your first lesson and its letter joins the queue, due the next day.'}</p><div class="row-btns">${fi > -1 ? linkBtn('Next lesson: ' + esc(nodeTitle(PATH[fi])), nodeHref(PATH[fi]), 'btn-primary') : ''}${learned.length ? btn('Practise anyway', 'data-a="extra"') : ''}</div>`);
+    }
+    const ids = due.length && !U.extra ? due.slice(0, 10) : shuffle(learned).slice(0, 8);
+    const qs = ids.map(id => { const r = S.srs[id] || {k: 0}; const q = questionFor(id, learned, r.k || 0); if (S.srs[id]) S.srs[id].k = (r.k || 0) + 1; return q; });
+    U.quiz = newQuiz(qs, {requeue: true, grade: !U.extra, onDone: Q => { U.result = Q; markActive(); save(); }});
+  }
+  let body;
+  if (U.result) { const Q = U.result; const nd = nextDue();
+    body = resultView({correct: Q.correct, total: Q.answered, title: U.extra ? 'Practice done' : 'Review done', text: U.extra ? 'Extra practice does not change your schedule.' : `Next review ${dueWords(nd || addDays(today(), 1))}.`, buttons: linkBtn('Back to Today', '#today', 'btn-primary btn-lg') + (firstOpen() > -1 ? linkBtn('Next lesson', nodeHref(PATH[firstOpen()])) : '')}); }
+  else body = quizHTML(U.quiz);
+  return focusShell({close: '#today', eyebrow: U.extra ? 'Extra practice' : 'Review', title: U.extra ? 'Practise learned letters' : `${U.quiz.qs.length} cards`, progress: qProgress(U.quiz), body});
+}
+
+/* ----- Explore ----- */
+const ARTICLES = [
+  {id: 'letters', group: 'Reference', title: 'All 28 letters', sub: 'Forms, sounds, audio', time: 'Reference', g: 'ا ب ت ث'},
+  {id: 'sunmoon', group: 'Reference', title: 'Sun and moon chart', sub: 'What ال does to each letter', time: 'Reference', g: 'الشَّمْس'},
+  {id: 'arabizi', group: 'Reference', title: 'Arabizi decoder', sub: 'Chat numerals to Arabic script', time: 'Tool', lat: '7abibi'},
+  {id: 'beyond', group: 'Reference', title: 'Symbols beyond 28', sub: 'ء ة ى لا', time: 'Reference', g: 'ء ة ى لا'}
+];
+const OLD_ARTICLE = {sixty: 'map', history: 'origins', dots: 'origins', dialects: 'world', roots: 'roots', cousins: 'family', scripts: 'family', loanwords: 'loans'};
+function viewExplore() {
+  const groups = [...new Set(ARTICLES.map(a => a.group))];
+  const card = a => `<a class="lib-card" href="#explore-${a.id}">${a.g ? ar(a.g, 'lib-g') : a.lat ? `<span class="lib-g lat">${a.lat}</span>` : ''}<span class="lib-t">${a.title}</span><span class="muted small">${a.sub}</span><span class="tag">${a.time}</span></a>`;
+  const warmCards = WARM.map(w => `<a class="lib-card" href="#warm-${w.id}">${ar(w.g, 'lib-g')}<span class="lib-t">${w.title}</span><span class="muted small">${esc(w.sub)}</span><span class="tag">${S.done['w:' + w.id] ? 'Done · ' : ''}${w.min} min</span></a>`).join('');
+  return shell('explore', `${head('Explore', 'The warm-up lessons and references, any time')}<section><h2 class="h2">Unit 0 · Warm-up: how Arabic works</h2><div class="lib-grid">${warmCards}</div></section>${groups.map(g => `<section><h2 class="h2">${g}</h2><div class="lib-grid">${ARTICLES.filter(a => a.group === g).map(card).join('')}</div></section>`).join('')}`);
+}
+function article(id) {
+  if (OLD_ARTICLE[id]) return viewWarm(OLD_ARTICLE[id]);
+  const A = ARTICLES.find(a => a.id === id); if (!A) return viewNotFound();
+  let body = '';
+  if (id === 'letters') body = `<div class="g28 big" dir="rtl">${LETTERS.map(l => `<a class="gcell" href="#letter-${l.id}">${ar(l.g)}<small dir="ltr">${l.n}${S.done['l:' + l.id] ? ' · learned' : ''}</small></a>`).join('')}</div>`;
+  if (id === 'sunmoon') body = sunMoonGrid();
+  if (id === 'beyond') body = `<div class="ex-grid" dir="rtl">${[['ء', 'hamza', 'A catch in the throat; alone or on a seat: أ إ ؤ ئ', 'سَمَاء'], ['ة', 'tā’ marbūṭa', 'Feminine ending: a at a pause, t when linked', 'مَدْرَسَة'], ['ى', 'alif maqṣūra', 'Dotless yā’ at the end, read ā', 'عَلَى'], ['لا', 'lām-alif', 'Lām and alif fused into one shape', 'سَلَام']].map(([g, n, d, w]) => `<button type="button" class="ex tall" data-a="say" data-t="${w}">${ar(g, 'ex-w big')}<strong dir="ltr">${n}</strong><span class="ex-t" dir="ltr">${d}</span>${ar(w, 'ex-small')}</button>`).join('')}</div>`;
+  if (id === 'arabizi') { const v = U.az == null ? '7abibi 3arabi' : U.az;
+    body = `<p class="lead">Chat Arabic (Arabizi) uses digits for sounds English letters cannot write. Type some to see a rough Arabic spelling; short vowels are usually not written, so check the result.</p><label class="lbl" for="az">Type chat Arabic</label><input id="az" class="input" data-a="az" value="${esc(v)}" autocomplete="off" spellcheck="false"><div class="build"><div class="build-out" id="azout">${ar(esc(arabizi(v)) || '&nbsp;', 'build-w')}</div><div class="muted small">Rough spelling</div></div><div class="table-box"><table class="table"><thead><tr><th>Digit</th><th>Letter</th><th>Name</th></tr></thead><tbody>${ARABIZI.map(([d, g, n]) => `<tr><td class="tnum"><strong>${d}</strong></td><td>${ar(g, 'td-ar')}</td><td>${n}</td></tr>`).join('')}</tbody></table></div>`; }
+  return shell('explore', `<a class="back" href="#explore">← Explore</a>${head(A.group, A.title)}${body}`);
+}
+function arabizi(s) {
+  const multi = [["3'", 'غ'], ['3’', 'غ'], ["6'", 'ظ'], ['6’', 'ظ'], ["9'", 'ض'], ['9’', 'ض'], ["7'", 'خ'], ['7’', 'خ'], ['kh', 'خ'], ['sh', 'ش'], ['th', 'ث'], ['dh', 'ذ'], ['gh', 'غ'], ['aa', 'ا'], ['ee', 'ي'], ['ii', 'ي'], ['oo', 'و'], ['uu', 'و'], ['ou', 'و']];
+  const single = {'2': 'ء', '3': 'ع', '5': 'خ', '6': 'ط', '7': 'ح', '8': 'ق', '9': 'ص', b: 'ب', t: 'ت', j: 'ج', g: 'ج', d: 'د', r: 'ر', z: 'ز', s: 'س', f: 'ف', q: 'ق', k: 'ك', l: 'ل', m: 'م', n: 'ن', h: 'ه', w: 'و', y: 'ي', v: 'ف', p: 'ب', i: 'ي', o: 'و', u: 'و', c: 'ك', x: 'كس'};
+  return s.toLowerCase().split(/(\s+)/).map(word => {
+    if (/^\s+$/.test(word)) return word;
+    let out = '', i = 0;
+    while (i < word.length) {
+      const two = word.slice(i, i + 2); const m = multi.find(([k]) => k === two);
+      if (m) { out += m[1]; i += 2; continue; }
+      const ch = word[i];
+      if (ch === 'a' || ch === 'e') { if (i === 0) out += 'ا'; else if (i === word.length - 1 && ch === 'a') out += 'ا'; i++; continue; }
+      if (i === 0 && (ch === 'i' || ch === 'o' || ch === 'u')) { out += 'ا'; i++; continue; }
+      out += single[ch] || (/[^a-z0-9’']/.test(ch) ? ch : ''); i++;
+    }
+    return out;
+  }).join('');
+}
+
+/* ----- Letter page ----- */
+function viewLetter(id) {
+  const L = LT[id]; if (!L) return viewNotFound();
+  const ex = exampleWords(L); const r = S.srs[id];
+  return shell('explore', `<a class="back" href="#explore-letters">← All 28 letters</a><div class="split"><section class="split-a"><div class="stage">${ar(L.g, 'stage-g')}</div><div class="name-row"><div class="h2">${L.n}</div>${ar(L.ar, 'name-ar')}</div></section><section class="split-b"><div class="eyebrow">Unit ${L.u} · ${UNITS[L.u - 1].name} · ${L.sm} letter${r ? ' · in review, next ' + dueWords(r.due) : ''}</div><h1 class="title">${L.n}</h1><p class="lead">${esc(L.snd)}</p><div class="row-btns">${sayBtn(syl(L, 'a'), 'Play the sound', 'btn-soft btn-lg')}${sayBtn(L.ar, 'Hear its name')}</div><p class="note">${esc(L.tip)}</p></section></div>
+  <section><h2 class="h2">Shapes</h2><div class="dir-cue">${ICON.arrowL}<span>Read from right to left</span></div>${formStrip(L)}</section>
+  ${ex.length ? `<section><h2 class="h2">In real words</h2><div class="ex-grid" dir="rtl">${ex.map(o => `<button type="button" class="ex" data-a="say" data-t="${esc(o.w)}">${hlWord(o.w, L.g, 'ex-w')}<span class="ex-t" dir="ltr">${o.t} · ${esc(o.m)}</span><span class="ex-f" dir="ltr">${FORM_LABEL[formIn(o.w, L.g)]}</span></button>`).join('')}</div></section>` : ''}
+  <section><h2 class="h2">Practise tracing</h2>${stepTrace(L, 'letter')}</section>`);
+}
+
+/* ----- Progress and settings ----- */
+function viewProgress() {
+  const learned = learnedIds(); const kc = knownCount(); const rw = readableWords().length;
+  const cells = LETTERS.map(l => { const r = S.srs[l.id]; const st = !r ? 'new' : r.box >= 3 ? 'known' : 'learning';
+    return `<a class="pcell is-${st}" href="#letter-${l.id}">${ar(l.g)}<small dir="ltr">${st === 'new' ? 'not started' : st === 'known' ? 'known' : 'box ' + r.box}${r ? ' · ' + (r.due <= today() ? 'due' : niceDate(r.due)) : ''}</small></a>`; }).join('');
+  const acc = S.stats.ans ? Math.round(S.stats.ok / S.stats.ans * 100) : 0;
+  return shell('progress', `${head('Progress', `${kc} of 28 letters known`, 'A letter is known once you recall it on 3 separate days. Learning letters come back sooner.')}
+  <section class="grid4"><div class="tile"><div class="tile-k">Learned</div><div class="tile-v">${learned.length} <small>of 28</small></div></div><div class="tile"><div class="tile-k">Words you can read</div><div class="tile-v">${rw} <small>of ${WOBJ.length}</small></div></div><div class="tile"><div class="tile-k">Streak</div><div class="tile-v">${streakDays()} <small>days</small></div></div><div class="tile"><div class="tile-k">Accuracy</div><div class="tile-v">${acc}<small>%</small></div><p class="muted small">${S.stats.ans} answers</p></div></section>
+  <section><div class="sec-head"><h2 class="h2">Every letter</h2><span class="legend"><span class="lg new"></span>not started <span class="lg learning"></span>learning <span class="lg known"></span>known</span></div><div class="g28 prog" dir="rtl">${cells}</div></section>
+  <section class="card pad"><h2 class="h2">Settings</h2><div class="form-grid"><div><label class="lbl" for="rate-p">Audio speed</label>${rateSelect('rate-p')}</div><div><label class="lbl" for="goal">Daily goal</label><select id="goal" class="select" data-a="goal">${[5, 10, 15, 20].map(g => `<option value="${g}"${S.settings.goal === g ? ' selected' : ''}>${g} minutes</option>`).join('')}</select></div></div></section>
+  <section class="card pad"><h2 class="h2">Back up your progress</h2>${RESET_NOTE()}<p class="muted">Progress lives in this browser only. Copy it to keep a backup or move it to another device.</p><div class="row-btns">${btn('Show backup code', 'data-a="export"')}${btn('Restore from code', 'data-a="importshow"')}</div>${U.backup ? `<label class="lbl mt" for="bk">Backup code</label><textarea id="bk" class="input mono" rows="5" readonly>${esc(U.backup)}</textarea><div class="row-btns">${btn('Copy', 'data-a="copy"')}<span class="muted small">Paste it into a note or an email to yourself.</span></div>` : ''}${U.importing ? `<label class="lbl mt" for="imp">Paste a backup code</label><textarea id="imp" class="input mono" rows="5"></textarea><div class="row-btns">${btn('Restore', 'data-a="import"', 'btn-primary')}${btn('Cancel', 'data-a="importcancel"')}</div>` : ''}${U.msg ? `<p class="note" role="status">${esc(U.msg)}</p>` : ''}</section>
+  <section class="card pad danger"><h2 class="h2">Start over</h2><p class="muted">Deletes all lessons, review history and settings in this browser.</p>${U.confirmReset ? `<p class="note warn" role="alert">This cannot be undone. Make a backup first if you might want it back.</p><div class="row-btns">${btn('Yes, delete my progress', 'data-a="reset"', 'btn-danger')}${btn('Cancel', 'data-a="resetcancel"')}</div>` : btn('Reset progress', 'data-a="resetask"')}</section>`);
+}
+
+function lockedView() { const fi = firstOpen(); return shell('learn', `${head('Locked', 'Finish the earlier steps first')}<p class="lead">The path opens one step at a time, so every lesson only uses letters you already know.</p><div class="row-btns">${fi > -1 ? linkBtn('Go to: ' + esc(nodeTitle(PATH[fi])), nodeHref(PATH[fi]), 'btn-primary') : ''}${linkBtn('Open the path', '#learn')}</div>`); }
+function viewNotFound() { return shell('today', `${head('Not found', 'That page does not exist')}${linkBtn('Back to Today', '#today', 'btn-primary')}`); }
+
+/* ---------- Unit 0: Warm-up (how Arabic works) ---------- */
+const WARM = [
+  {id: 'map', title: 'Arabic in 60 seconds', sub: 'Direction, letters, vowels and roots: the whole map', min: 2, g: 'سَلَام'},
+  {id: 'origins', title: 'Where the letters came from', sub: 'From Aramaic and the Nabataeans to Kufic and Naskh, and why dots were added', min: 3, g: 'ٮـ'},
+  {id: 'world', title: 'One written Arabic, many spoken', sub: 'Fuṣḥā, the dialects, and where Arabic is used', min: 3, g: 'عَرَبِي'},
+  {id: 'roots', title: 'The root engine', sub: 'Three consonants carry a meaning; patterns make the words', min: 3, g: 'ك ت ب'},
+  {id: 'family', title: 'Arabic’s family', sub: 'Hebrew cousins, and the other languages that use the script', min: 3, g: 'سَلَام'},
+  {id: 'loans', title: 'Words you already know', sub: 'Algebra, coffee, sugar, zero: English words born in Arabic', min: 2, g: 'قَهْوَة'}
+];
+const WOBJ_CATS = {peace: 'concepts', house: 'concepts', king: 'concepts', day: 'time', night: 'time', 'earth, land': 'nature', head: 'body', 'tongue, language': 'body', blood: 'body', gold: 'nature', camel: 'nature', 'soul, self': 'concepts', liver: 'body', three: 'numbers', five: 'numbers'};
+const CATS = [['all', 'All 15'], ['concepts', 'Concepts and society'], ['nature', 'Nature and world'], ['body', 'Human body'], ['time', 'Time'], ['numbers', 'Numbers']];
+const SHIFTS = [['س', 'ש', 's ↔ sh'], ['ث', 'ש', 'th ↔ sh'], ['ذ', 'ז', 'dh ↔ z'], ['ج', 'ג', 'j ↔ g'], ['خ', 'ח', 'kh ↔ ḥ'], ['ض', 'צ', 'ḍ ↔ ts']];
+const DIALECTS = [['Modern Standard (fuṣḥā)', 'كَيْفَ حَالُكَ؟', 'kayfa ḥāluka?'], ['Egyptian', 'إزَّيَّك؟', 'izzayyak?'], ['Levantine', 'كيفك؟', 'kīfak?'], ['Gulf', 'شلونك؟', 'shlōnak?'], ['Moroccan', 'لاباس؟', 'lābās?']];
+const DOTS_DEMO = [['بـ', 'bā’', '1 dot below'], ['تـ', 'tā’', '2 dots above'], ['ثـ', 'thā’', '3 dots above'], ['نـ', 'nūn', '1 dot above'], ['يـ', 'yā’', '2 dots below']];
+
+/* colour root letters inside a word, in order, keeping the joins */
+function hlRoot(word, rootLetters, cls) {
+  const a = analyse(word); let r = 0; const on = a.map(x => { if (r < rootLetters.length && x.b === rootLetters[r]) { r++; return true; } return false; });
+  let html = '', i = 0;
+  while (i < a.length) {
+    let j = i; while (j + 1 < a.length && on[j + 1] === on[i]) j++;
+    let seg = a.slice(i, j + 1).map(x => x.s).join('');
+    if (i > 0 && a[i].jp) seg = ZWJ + seg;
+    if (j < a.length - 1 && a[j].jn) seg += ZWJ;
+    html += on[i] ? `<span class="hl">${seg}</span>` : seg; i = j + 1;
+  }
+  return ar(html, cls);
+}
+function rootsHTML() {
+  const r = ROOTS[U.root || 0]; const letters = r.r.split(' ');
+  return `<div class="seg seg-wrap" dir="rtl">${ROOTS.map((x, i) => `<button type="button" class="seg-b${i === (U.root || 0) ? ' is-sel' : ''}" data-a="root" data-i="${i}">${ar(x.r)}<span dir="ltr">${x.t}</span></button>`).join('')}</div>
+  <div class="card pad"><div class="sec-head"><div>${ar(r.r, 'root-big')}</div><div class="muted">${r.t} · core idea: ${r.m}</div></div><div class="ex-grid five" dir="rtl">${r.w.map(([w, t, m]) => `<button type="button" class="ex" data-a="say" data-t="${w}">${hlRoot(w, letters, 'ex-w')}<span class="ex-t" dir="ltr">${t} · ${esc(m)}</span></button>`).join('')}</div><p class="muted small">The coloured letters are the root. Everything else is the pattern.</p></div>`;
+}
+function loansHTML() {
+  return `<div class="table-box"><table class="table"><thead><tr><th>English</th><th>Arabic</th><th>From</th><th>How it travelled</th></tr></thead><tbody>${LOANWORDS.map(([e, a, t, n]) => `<tr><td><strong>${e}</strong></td><td><button type="button" class="link-btn" data-a="say" data-t="${a}">${ar(a, 'td-ar')}</button></td><td>${t}</td><td class="muted">${n}</td></tr>`).join('')}</tbody></table></div>`;
+}
+function cousinsHTML() {
+  const cat = U.cat || 'all';
+  const rows = COGNATES.filter(c => cat === 'all' || WOBJ_CATS[c[4]] === cat);
+  return `<div class="chips-row">${CATS.map(([id, l]) => `<button type="button" class="chip-b${cat === id ? ' is-sel' : ''}" data-a="cat" data-id="${id}" aria-pressed="${cat === id}">${l}</button>`).join('')}</div>
+  <div class="table-box"><table class="table"><thead><tr><th>Meaning</th><th>Arabic</th><th></th><th>Hebrew</th><th></th></tr></thead><tbody>${rows.map(([a, at, h, ht, m]) => `<tr><td><strong>${m}</strong></td><td><button type="button" class="link-btn" data-a="say" data-t="${a}">${ar(a, 'td-ar')}</button></td><td>${at}</td><td><span lang="he" dir="rtl" class="he">${h}</span></td><td>${ht}</td></tr>`).join('')}</tbody></table></div>
+  <div class="lbl mt">Regular sound shifts</div><div class="chips-row">${SHIFTS.map(([a, h, l]) => `<span class="shift">${ar(a)}<span class="he" lang="he">${h}</span><small>${l}</small></span>`).join('')}</div>`;
+}
+function scriptsHTML() {
+  return `<div class="table-box"><table class="table"><thead><tr><th>Language</th><th>What it adds</th></tr></thead><tbody><tr><td><strong>Persian</strong></td><td>Four letters for p, ch, zh and g: ${ar('پ چ ژ گ', 'inl')}. 32 letters in all.</td></tr><tr><td><strong>Urdu</strong></td><td>Letters for retroflex sounds, such as ${ar('ٹ ڈ ڑ', 'inl')}.</td></tr><tr><td><strong>Kurdish (Sorani)</strong></td><td>Writes all of its vowels as letters.</td></tr><tr><td><strong>Malay (Jawi)</strong></td><td>Letters such as ${ar('چ ڠ ڤ', 'inl')}.</td></tr><tr><td><strong>Pashto, Sindhi, Uyghur</strong></td><td>Their own extended sets of letters.</td></tr></tbody></table></div>`;
+}
+const fact = (k, t) => `<div class="fact"><div class="fact-k">${k}</div><div>${t}</div></div>`;
+function warmPages(id) {
+  if (id === 'map') return [
+    () => `<h1 class="title">Arabic is read from right to left</h1><p class="lead">Start at the right edge and move left. Books open from what an English reader would call the back.</p>
+    <div class="dir-demo"><button type="button" class="ex wide" data-a="say" data-t="سَلَام">${ar('سَلَام', 'ex-w big')}<span class="ex-t" dir="ltr">salām · peace, and the everyday greeting</span></button><div class="dir-cue center">${ICON.arrowL}<span>Reading direction</span></div></div>
+    <h2 class="h3 mt">The one exception: numbers</h2><p>Numbers run left to right, even inside Arabic text. Many Arab countries write them with these digits:</p><div class="digits">${'٠١٢٣٤٥٦٧٨٩'.split('').map((d, i) => `<span class="digit">${ar(d)}<small>${i}</small></span>`).join('')}</div>`,
+    () => `<h1 class="title">Five ideas that make the script click</h1><div class="facts">
+    ${fact('28 letters', `All consonants, though three of them also write long vowels: ${ar('ا و ي', 'inl')} for ā, ū, ī.`)}
+    ${fact('Joined writing', `Most letters join their neighbours, so a letter has up to four shapes: ${ar('ب بـ ـبـ ـب', 'inl')}.`)}
+    ${fact('Short vowels are marks', `Small marks above or below a letter: ${ar('بَ بِ بُ', 'inl')} read ba, bi, bu. Adult texts usually leave them out.`)}
+    ${fact('Roots of three', `Most words grow from three consonants: ${ar('ك ت ب', 'inl')} gives book, writer, office and library.`)}
+    ${fact('Shape families', `Several letters share one body and differ only in dots: ${ar('ب ت ث', 'inl')}. This course teaches them together.`)}</div>`
+  ];
+  if (id === 'origins') return [
+    () => `<h1 class="title">From Aramaic to the page you are reading</h1><ol class="timeline">
+    <li><strong>Aramaic</strong><span>The common script of the ancient Near East, and the ancestor of both the Arabic and Hebrew alphabets.</span></li>
+    <li><strong>Nabataean</strong><span>Arab traders based in Petra adapted Aramaic letters into a more joined, flowing hand.</span></li>
+    <li><strong>328 CE</strong><span>The Namara inscription, one of the oldest known texts in the Arabic language, is carved in Nabataean letters.</span></li>
+    <li><strong>7th–8th centuries</strong><span>Dots (iʿjām) and vowel marks (ḥarakāt) are added so that new readers can read accurately.</span></li>
+    <li><strong>Kufic</strong><span>An angular style used for early Qur’an manuscripts and inscriptions.</span></li>
+    <li><strong>Naskh</strong><span>A rounded book hand that became the basis of most printed Arabic. This course is set in it.</span></li></ol>`,
+    () => { const sel = U.dotSel == null ? -1 : U.dotSel; const cur = sel >= 0 ? DOTS_DEMO[sel] : null;
+      return `<h1 class="title">One shape, five letters: why dots were added</h1><p class="lead">Early Arabic writing had no dots, so this one shape could be five different letters at the start of a word. Tap a letter to add its dots.</p>
+      <div class="dots-stage">${ar(cur ? cur[0] : 'ٮـ', 'stage-g mid')}<div class="muted">${cur ? `<strong>${cur[1]}</strong> · ${cur[2]}` : 'No dots: which letter is it?'}</div></div>
+      <div class="seg seg-wrap center" dir="rtl">${DOTS_DEMO.map(([g, n, d], i) => `<button type="button" class="seg-b${i === sel ? ' is-sel' : ''}" data-a="dotsel" data-i="${i}">${ar(g)}<span dir="ltr">${n}</span></button>`).join('')}</div>
+      <p class="muted">Abu al-Aswad al-Duʾalī is credited with an early system of coloured dots for vowels. In the 8th century al-Khalīl ibn Aḥmad introduced the small marks used today: fatḥa, kasra, ḍamma, sukūn and shadda.</p>`; }
+  ];
+  if (id === 'world') return [
+    () => `<h1 class="title">Fuṣḥā for writing, dialects for daily life</h1><p class="lead">Modern Standard Arabic (fuṣḥā) is used for books, news and formal speech everywhere. At home and in the street people speak regional dialects, which differ in words and sounds. The alphabet is the same for all of them.</p>
+    <h2 class="h3 mt">“How are you?” across the Arab world</h2><div class="table-box"><table class="table"><thead><tr><th>Variety</th><th>Arabic</th><th>Sounds like</th></tr></thead><tbody>${DIALECTS.map(([v, a, t]) => `<tr><td><strong>${v}</strong></td><td><button type="button" class="link-btn" data-a="say" data-t="${a}">${ar(a, 'td-ar')}</button></td><td>${t}</td></tr>`).join('')}</tbody></table></div><p class="muted small">Said to a man. This course teaches the letters, which every variety shares.</p>`,
+    () => `<h1 class="title">Where Arabic lives</h1><div class="facts">
+    ${fact('500 million+', 'People use Arabic every day, according to UNESCO.')}
+    ${fact('20+ countries', 'Arabic is an official language from Morocco to Oman.')}
+    ${fact('Since 1973', 'One of the six official languages of the United Nations. World Arabic Language Day is 18 December.')}
+    ${fact('Worldwide', 'The language of the Qur’an, read in prayer by Muslims around the world.')}
+    ${fact('Many languages', 'The Arabic script also writes Persian, Urdu, Pashto, Kurdish and others.')}</div><p class="muted small">Sources: UNESCO and United Nations, World Arabic Language Day pages.</p>`
+  ];
+  if (id === 'roots') return [
+    () => `<h1 class="title">Three consonants carry the meaning</h1><p class="lead">Take the root ${ar('ك ت ب', 'inl')} (k-t-b), the idea of writing. Slot it into different patterns of vowels and extra letters, and related words appear. Tap a word to hear it.</p>${(() => { U.root = U.root || 0; const r = ROOTS[0]; return `<div class="ex-grid five" dir="rtl">${r.w.map(([w, t, m]) => `<button type="button" class="ex" data-a="say" data-t="${w}">${hlRoot(w, r.r.split(' '), 'ex-w')}<span class="ex-t" dir="ltr">${t} · ${esc(m)}</span></button>`).join('')}</div>`; })()}<p class="muted">Once you know a root, you can often guess a new word’s meaning. ${ar('مَ', 'inl')} at the front often means a place: maktab, a place for writing.</p>`,
+    () => `<h1 class="title">Try five roots</h1><p class="lead">Pick a root and see the family of words it makes.</p>${rootsHTML()}`
+  ];
+  if (id === 'family') return [
+    () => `<h1 class="title">Arabic’s Semitic cousins</h1><p class="lead">Arabic belongs to the Semitic family with Hebrew, Aramaic and Amharic. Many everyday words share a root, and some sounds shift in regular ways. Tap an Arabic word to hear it.</p>${cousinsHTML()}`,
+    () => `<h1 class="title">One script, many languages</h1><p class="lead">The Arabic alphabet travelled with trade, scholarship and Islam. Other languages adopted it and added letters for their own sounds.</p>${scriptsHTML()}<p class="muted">Arabic also left words in Turkish, Persian, Urdu, Malay, Indonesian, Swahili, Hausa, Spanish, Portuguese, Maltese and Sicilian. Source: UNESCO.</p>`
+  ];
+  if (id === 'loans') return [
+    () => `<h1 class="title">You already know some Arabic</h1><p class="lead">Many English words came from Arabic through medieval trade, science and Spain. Some still carry ${ar('ال', 'inl')} (al-), the Arabic word for “the”: algebra is al-jabr, alcohol is al-kuḥl.</p>${loansHTML()}`
+  ];
+  return [];
+}
+function warmChecks(id) {
+  const Q = (prompt, opts, answer, explain) => ({kind: 'Quick check', prompt, options: opts.map((l, i) => ({id: 'o' + i, lat: l})), answer: 'o' + answer, right: explain, wrong: explain});
+  const sets = {
+    map: [Q('Which way is Arabic read?', ['Right to left', 'Left to right', 'Top to bottom'], 0, 'Arabic runs right to left. Only numbers run left to right.'),
+      Q('How many letters are in the Arabic alphabet?', ['22', '26', '28', '32'], 2, 'There are 28 letters. Persian adds four more to make 32.'),
+      Q('What are short vowels in Arabic?', ['Small marks above or below a letter', 'Separate letters', 'Capital letters'], 0, 'Short vowels are small marks, and adult texts usually leave them out.')],
+    origins: [Q('Why were dots added to Arabic letters?', ['To tell apart letters with the same shape', 'To decorate the page', 'To mark the start of a sentence'], 0, 'Several letters share one body; dots tell them apart.'),
+      Q('Which style is the rounded book hand this course uses?', ['Naskh', 'Kufic', 'Nabataean'], 0, 'Naskh, the basis of most printed Arabic. Kufic is the older angular style.')],
+    world: [Q('What is fuṣḥā?', ['Standard written Arabic', 'The Gulf dialect', 'A style of calligraphy'], 0, 'Fuṣḥā, Modern Standard Arabic, is used for writing, news and formal speech.'),
+      Q('Do Egyptian and Gulf Arabic use different alphabets?', ['No, they share the same 28 letters', 'Yes, each has its own'], 0, 'Every variety uses the same alphabet, so what you learn here works everywhere.')],
+    roots: [Q(`What do ${ar('كِتَاب', 'inl')}, ${ar('كَاتِب', 'inl')} and ${ar('مَكْتَب', 'inl')} share?`, ['The root k-t-b, writing', 'The same vowels', 'Nothing, they are unrelated'], 0, 'All three are built on k-t-b: book, writer and office.'),
+      Q('Most Arabic words grow from a root of how many consonants?', ['Two', 'Three', 'Five'], 1, 'Three. A few roots have four.')],
+    family: [Q('Hebrew shalom is a cousin of which Arabic word?', ['salām', 'kitāb', 'qamar'], 0, 'salām and shalom both mean peace; Arabic s matches Hebrew sh.'),
+      Q('Which language adds the letters پ چ ژ گ?', ['Persian', 'Hebrew', 'Malay'], 0, 'Persian adds them for p, ch, zh and g.')],
+    loans: [Q('Which English word comes from Arabic qahwa?', ['Coffee', 'Cocoa', 'Cake'], 0, 'Coffee, via Turkish kahve and Italian caffè.'),
+      Q('What does the al- at the start of algebra mean?', ['The', 'Number', 'Science'], 0, 'al- (ال) is the Arabic word for “the”: al-jabr.')]
+  };
+  return sets[id] || [];
+}
+const warmDoneCount = () => WARM.filter(w => S.done['w:' + w.id]).length;
+function viewWarm(id) {
+  const k = WARM.findIndex(w => w.id === id); if (k < 0) return viewNotFound();
+  const W = WARM[k]; const pages = warmPages(id);
+  if (!U.init) { U.init = true; U.pi = 0; }
+  const labels = pages.map((_, i) => 'Part ' + (i + 1)).concat(['Check']);
+  let body, foot = '';
+  if (U.pi < pages.length) {
+    body = pages[U.pi]();
+    foot = `${U.pi > 0 ? btn('Back', 'data-a="cback"') : linkBtn('Back', '#learn')}${U.pi === 0 ? `<a class="link-btn small" href="#lesson-alif">Skip to the letters</a>` : '<span></span>'}${btn('Continue', 'data-a="cnext"', 'btn-primary btn-lg')}`;
+  } else if (!U.result) {
+    if (!U.quiz) U.quiz = newQuiz(warmChecks(id), {onDone: Q => { U.result = Q; if (!S.done['w:' + id]) { S.done['w:' + id] = true; markActive(); save(); } }});
+    body = quizHTML(U.quiz);
+  } else {
+    const nextW = WARM.slice(k + 1).find(w => !S.done['w:' + w.id]) || WARM[k + 1];
+    const fi = firstOpen(); const mainNext = fi > -1 ? PATH[fi] : null;
+    const nextBtn = nextW ? linkBtn('Next: ' + nextW.title, '#warm-' + nextW.id, 'btn-primary btn-lg') : mainNext ? linkBtn('Start the letters: ' + esc(nodeTitle(mainNext)), nodeHref(mainNext), 'btn-primary btn-lg') : '';
+    body = `<div class="center-col done"><h1 class="title">${W.title}: done</h1><p class="lead">${U.result.correct} of ${U.result.answered} on the quick check. Warm-up ${warmDoneCount()} of ${WARM.length} done.</p><div class="row-btns center">${nextBtn}${nextW && mainNext ? linkBtn('Skip to the letters', nodeHref(mainNext)) : ''}${linkBtn('Back to Today', '#today')}</div></div>`;
+  }
+  return focusShell({close: '#learn', eyebrow: `Unit 0 · Warm-up · Lesson ${k + 1} of ${WARM.length}`, title: W.title, steps: labels, si: Math.min(U.pi, pages.length), body, foot});
+}
+function warmRows() {
+  const nextIdx = WARM.findIndex(w => !S.done['w:' + w.id]);
+  return WARM.map((w, i) => {
+    const done = !!S.done['w:' + w.id]; const cur = i === nextIdx;
+    const icon = done ? `<span class="st st-done" role="img" aria-label="Done">${ICON.check}</span>` : cur ? `<span class="st st-cur" role="img" aria-label="Next">${ICON.dot}</span>` : `<span class="st st-open" role="img" aria-label="Open">${ICON.dot}</span>`;
+    const action = done ? `<a href="#warm-${w.id}" class="small">Replay</a>` : cur ? linkBtn('Start', '#warm-' + w.id, 'btn-primary') : `<a href="#warm-${w.id}" class="small">Open</a>`;
+    return `<div class="prow${cur ? ' is-cur' : ''}">${icon}${ar(w.g, 'row-g w')}<span class="prow-t"><strong>${w.title}</strong> · ${esc(w.sub)} <span class="muted small">· ${w.min} min</span></span>${action}</div>`;
+  }).join('');
+}
+
+/* ---------- Router, actions, tracing pad ---------- */
+let U = {}; let ROUTE = ''; let PAD = null; let STORAGE_OK = true;
+const $app = document.getElementById('app');
+
+let LAST = 'no taps yet';
+const EMB = (() => { try { return window.self !== window.top; } catch (e) { return true; } })();
+const ss = {get(k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { sessionStorage.setItem(k, v); } catch (e) {} }};
+const LOADS = (Number(ss.get('aas.loads')) || 0) + 1; ss.set('aas.loads', String(LOADS));
+/* Google Sites 'embed code' runs the page on a new *-atari-embeds address every visit, so saved progress cannot survive a reload there */
+const CODE_EMBED = /-atari-embeds\.googleusercontent\.com$/.test(location.hostname || '');
+const hashRoute = () => (location.hash || '').replace(/^#\/?/, '');
+/* inside an embed (Google Sites) the address is never touched; the current screen is kept in memory and in sessionStorage */
+let CUR = (!EMB && hashRoute()) || (EMB && ss.get('aas.route')) || hashRoute() || 'today';
+function parse() { const h = CUR || 'today'; const m = h.match(/^([a-z]+)(?:[-\/](.+))?$/); return m ? {name: m[1], arg: m[2], key: h} : {name: 'x', key: h}; }
+function go(h) {
+  h = String(h || '').replace(/^#\/?/, '') || 'today';
+  CUR = h; ss.set('aas.route', h); touch(); save();
+  if (!EMB) { try { if (hashRoute() !== h) location.hash = h; } catch (e) {} }
+  try { render({focusMain: true}); } catch (e) { NOTICE = 'Something went wrong: ' + e.message; try { $app.insertAdjacentHTML('afterbegin', noticeHTML()); } catch (x) {} }
+}
+/* in-app links lose their href, so the host page's link rules (Google Sites opens every link in a new window) never apply */
+function linkify(root) {
+  root.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.setAttribute('data-go', a.getAttribute('href')); a.removeAttribute('href');
+    if (!a.hasAttribute('role')) a.setAttribute('role', 'link');
+    if (!a.hasAttribute('tabindex')) a.setAttribute('tabindex', '0');
+  });
+}
+function view(r) {
+  switch (r.name) {
+    case 'today': return viewToday();
+    case 'learn': return viewLearn();
+    case 'lesson': return viewLesson(r.arg);
+    case 'concept': return viewConcept(r.arg);
+    case 'warm': return viewWarm(r.arg);
+    case 'checkpoint': return viewCheckpoint(r.arg);
+    case 'testout': return viewTestout(r.arg);
+    case 'finale': return viewFinale();
+    case 'review': return viewReview();
+    case 'explore': return r.arg ? article(r.arg) : viewExplore();
+    case 'letter': return viewLetter(r.arg);
+    case 'progress': return viewProgress();
+    default: return viewNotFound();
+  }
+}
+function render(opts) {
+  const r = parse();
+  if (r.key !== ROUTE) { ROUTE = r.key; U = {}; NOTICE = NOTICE && Speech.warned ? NOTICE : null; }
+  const keepScroll = opts && opts.keepScroll; const y = window.scrollY;
+  const focusSel = document.activeElement && document.activeElement.id ? '#' + document.activeElement.id : null;
+  $app.innerHTML = view(r);
+  linkify($app);
+  document.title = 'Arabic Alphabet Studio';
+  mount();
+  if (keepScroll) window.scrollTo(0, y); else { window.scrollTo(0, 0); const m = document.getElementById('main'); if (m && opts && opts.focusMain) m.focus({preventScroll: true}); }
+  if (focusSel && keepScroll) { const el = document.querySelector(focusSel); if (el && el.tagName === 'INPUT') { el.focus(); const v = el.value; el.setSelectionRange(v.length, v.length); } }
+  const q = U.quiz && !U.quiz.finished && U.quiz.qs[U.quiz.i];
+  if (q && q.autoplay && U.quiz.picked === null && !U.quiz['played' + U.quiz.i]) { U.quiz['played' + U.quiz.i] = true; setTimeout(() => Speech.say(q.audio), 150); }
+  if (U.quiz && U.quiz.picked !== null) { const b = document.getElementById('qnext'); if (b) b.focus({preventScroll: true}); }
+}
+const rerender = () => render({keepScroll: true});
+
+/* tracing pad on a canvas: score = how much of the letter is covered + how much ink stays on it */
+function mount() {
+  PAD = null;
+  const c = document.getElementById('pad'); if (!c) return;
+  const r = parse(); const L = LT[r.name === 'letter' ? r.arg : r.arg];
+  if (!L) return;
+  const text = formsOf(L)[U.traceForm || 0][1];
+  PAD = tracePad(c, text, L, res => { U.traceRes = res; if (res && res.pass) { S.traced[L.id] = true; save(); }
+    const st = document.getElementById('tstatus'); if (st) st.innerHTML = traceStatusHTML();
+    const nb = document.querySelector('[data-a="lnext"]'); if (nb && U.steps && U.steps[U.si] === 'Trace') { const ok = !!(res && res.pass); nb.disabled = !ok; nb.setAttribute('aria-disabled', String(!ok)); } });
+}
+function tracePad(canvas, text, L, onResult) {
+  const wrap = canvas.parentElement; const dpr = Math.max(1, Math.min(3, window.devicePixelRatio || 1));
+  const W = Math.max(260, wrap.clientWidth), H = Math.max(220, Math.min(380, Math.round(W * 0.5)));
+  canvas.style.width = W + 'px'; canvas.style.height = H + 'px'; canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+  const ctx = canvas.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const css = getComputedStyle(document.documentElement);
+  const col = n => css.getPropertyValue(n).trim();
+  const lw = Math.max(10, Math.round(H * 0.055));
+  const strokes = []; let cur = null; let geo = null;
+  function layout(c, scale) {
+    c.font = `600 100px "Noto Naskh Arabic", "Amiri", serif`; c.direction = 'rtl';
+    const m = c.measureText(text); const w = m.width || 100, h = (m.actualBoundingBoxAscent + m.actualBoundingBoxDescent) || 100;
+    const s = Math.min(0.62 * H / 100, 0.8 * W / w, 0.8 * H / h);
+    return {px: 100 * s, asc: m.actualBoundingBoxAscent * s, desc: m.actualBoundingBoxDescent * s};
+  }
+  function ghost(c, color, k) {
+    if (!geo) geo = layout(c);
+    c.save(); c.fillStyle = color; c.textAlign = 'center'; c.textBaseline = 'alphabetic'; c.direction = 'rtl';
+    c.font = `600 ${geo.px * k}px "Noto Naskh Arabic", "Amiri", serif`;
+    c.fillText(text, (W * k) / 2, (H * k) / 2 + ((geo.asc - geo.desc) * k) / 2); c.restore();
+  }
+  function line(c, s, k, wd) {
+    const wv = wd || lw * k;
+    c.lineCap = 'round'; c.lineJoin = 'round'; c.lineWidth = wv;
+    if (s.length === 1) { c.beginPath(); c.arc(s[0][0] * k, s[0][1] * k, wv / 2, 0, Math.PI * 2); c.fill(); return; }
+    c.beginPath(); c.moveTo(s[0][0] * k, s[0][1] * k); for (let i = 1; i < s.length; i++) c.lineTo(s[i][0] * k, s[i][1] * k); c.stroke();
+  }
+  function redraw() {
+    ctx.clearRect(0, 0, W, H); if (!geo) geo = layout(ctx);
+    ghost(ctx, col('--ghost'), 1);
+    ctx.strokeStyle = col('--primary'); ctx.fillStyle = col('--primary');
+    strokes.concat(cur ? [cur] : []).forEach(s => line(ctx, s, 1));
+  }
+  const pos = e => { const r = canvas.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+  canvas.addEventListener('pointerdown', e => { e.preventDefault(); try { canvas.setPointerCapture(e.pointerId); } catch (x) {} cur = [pos(e)]; redraw(); });
+  canvas.addEventListener('pointermove', e => { if (!cur) return; const p = pos(e); const l = cur[cur.length - 1]; if (Math.hypot(p[0] - l[0], p[1] - l[1]) < 1.5) return; cur.push(p);
+    ctx.strokeStyle = col('--primary'); line(ctx, [l, p], 1); });
+  const end = () => { if (!cur) return; strokes.push(cur); cur = null; redraw(); score(); };
+  canvas.addEventListener('pointerup', end); canvas.addEventListener('pointercancel', end); canvas.addEventListener('pointerleave', e => { if (e.buttons === 0) end(); });
+  function mask(c, w, h) { const d = c.getImageData(0, 0, w, h).data; const m = new Uint8Array(w * h); for (let i = 0; i < w * h; i++) m[i] = d[i * 4 + 3] > 90 ? 1 : 0; return m; }
+  function dilate(m, w, h, r) { const o = new Uint8Array(w * h); for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { if (!m[y * w + x]) continue; for (let dy = -r; dy <= r; dy++) for (let dx = -r; dx <= r; dx++) { const X = x + dx, Y = y + dy; if (X >= 0 && Y >= 0 && X < w && Y < h) o[Y * w + X] = 1; } } return o; }
+  function comps(m, w, h) { const seen = new Uint8Array(w * h), out = []; for (let i = 0; i < w * h; i++) { if (!m[i] || seen[i]) continue; const st = [i], cc = []; seen[i] = 1;
+    while (st.length) { const j = st.pop(); cc.push(j); const x = j % w, y = (j / w) | 0; for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) { const X = x + dx, Y = y + dy; if (X < 0 || Y < 0 || X >= w || Y >= h) continue; const k = Y * w + X; if (m[k] && !seen[k]) { seen[k] = 1; st.push(k); } } } out.push(cc); } return out; }
+  function score() {
+    if (!strokes.length) { onResult(null); return; }
+    const k = 0.25, w = Math.ceil(W * k), h = Math.ceil(H * k);
+    const gc = document.createElement('canvas'); gc.width = w; gc.height = h; const g = gc.getContext('2d', {willReadFrequently: true}); ghost(g, '#000', k); const G = mask(g, w, h);
+    const uc = document.createElement('canvas'); uc.width = w; uc.height = h; const u = uc.getContext('2d', {willReadFrequently: true}); u.strokeStyle = '#000'; u.fillStyle = '#000'; strokes.forEach(s => line(u, s, k, Math.max(1.5, lw * 0.35 * k))); const Um = mask(u, w, h);
+    const Gd = dilate(G, w, h, 2), Ud = dilate(Um, w, h, 2);
+    let un = 0, uin = 0, gn = 0, gcov = 0;
+    for (let i = 0; i < w * h; i++) { if (Um[i]) { un++; if (Gd[i]) uin++; } if (G[i]) { gn++; if (Ud[i]) gcov++; } }
+    const precision = un ? uin / un : 0, recall = gn ? gcov / gn : 0;
+    const cs = comps(G, w, h); const big = Math.max(1, ...cs.map(c => c.length));
+    const missingDots = cs.filter(c => c.length < big * 0.3 && c.filter(i => Ud[i]).length / c.length < 0.3).length;
+    const match = Math.round(100 * Math.min(1, 0.6 * recall + 0.4 * precision));
+    onResult({precision, recall, missingDots, match, pass: precision >= 0.7 && recall >= 0.6 && missingDots === 0});
+  }
+  redraw();
+  if (document.fonts && document.fonts.load) document.fonts.load('600 100px "Noto Naskh Arabic"', text).then(() => { geo = null; redraw(); }).catch(() => {});
+  return {clear() { strokes.length = 0; cur = null; redraw(); onResult(null); }, undo() { strokes.pop(); redraw(); score(); }, _strokes: strokes, _score: score, _size: [W, H]};
+}
+
+/* actions */
+const ACT = {
+  say: el => Speech.say(el.dataset.t),
+  dismiss: () => { NOTICE = null; const n = document.getElementById('notice'); if (n) { n.hidden = true; n.innerHTML = ''; } },
+  pick: el => { quizPick(U.quiz, Number(el.dataset.i)); rerender(); },
+  qnext: () => { quizNext(U.quiz); render(); },
+  lnext: () => { const L = LT[parse().arg]; if (U.steps[U.si] === 'Trace' && !(U.traceRes && U.traceRes.pass)) return; lessonAdvance(L); render(); },
+  lback: () => { const L = LT[parse().arg]; U.si = Math.max(0, U.si - 1); prepStep(L); render(); },
+  lskip: () => { const L = LT[parse().arg]; lessonAdvance(L); render(); },
+  tform: el => { U.traceForm = Number(el.dataset.i); U.traceRes = null; rerender(); },
+  tundo: () => PAD && PAD.undo(),
+  tclear: () => PAD && PAD.clear(),
+  jtile: el => { const J = U.join; const t = J.tiles[Number(el.dataset.i)]; const letters = [...strip(J.words[J.wi].w)];
+    if (letters[J.built] === t.g) { t.used = true; J.built++; J.msg = ''; if (J.built >= letters.length) Speech.say(J.words[J.wi].w); }
+    else J.msg = `Not that one. The next letter is ${LT[BYG[letters[J.built]].id].n}. Listen again if you need to.`;
+    rerender(); },
+  jnext: () => { startJoin(U.join.wi + 1); rerender(); },
+  cnext: () => { U.pi++; render(); },
+  cback: () => { U.pi = Math.max(0, U.pi - 1); render(); },
+  sbkey: el => { U.sandbox = (U.sandbox || '') + el.dataset.g; rerender(); },
+  sbback: () => { U.sandbox = [...(U.sandbox || '')].slice(0, -1).join(''); rerender(); },
+  sbclear: () => { U.sandbox = ''; rerender(); },
+  smsel: el => { U.smSel = el.dataset.id; const ex = WOBJ.find(o => strip(o.w)[0] === LT[el.dataset.id].g); rerender(); if (ex) { const a = alWord(ex); if (a) Speech.say(a.w); } },
+  root: el => { U.root = Number(el.dataset.i); rerender(); },
+  cat: el => { U.cat = el.dataset.id; rerender(); },
+  dotsel: el => { U.dotSel = Number(el.dataset.i); rerender(); },
+  retry: () => { U = {}; render(); },
+  extra: () => { U.extra = true; render(); },
+  export: () => { U.backup = btoa(unescape(encodeURIComponent(JSON.stringify(S)))); U.importing = false; U.msg = ''; rerender(); },
+  copy: () => { const t = document.getElementById('bk'); if (!t) return; t.select(); let ok = false; try { ok = document.execCommand('copy'); } catch (e) {} if (navigator.clipboard) navigator.clipboard.writeText(t.value).then(() => {}, () => {}); U.msg = ok ? 'Copied.' : 'Select the code and copy it.'; rerender(); },
+  importshow: () => { U.importing = true; U.backup = null; U.msg = ''; rerender(); },
+  importcancel: () => { U.importing = false; rerender(); },
+  import: () => { const t = document.getElementById('imp'); try { const o = JSON.parse(decodeURIComponent(escape(atob(t.value.trim())))); if (!o || o.version !== 2) throw 0; S = Object.assign(fresh(), o); save(); U = {msg: 'Progress restored.'}; } catch (e) { U.msg = 'That code could not be read. Check that it was copied in full.'; } rerender(); },
+  resetask: () => { U.confirmReset = true; rerender(); },
+  resetcancel: () => { U.confirmReset = false; rerender(); },
+  reset: () => { S = fresh(); save(); go('today'); }
+};
+window.addEventListener('click', e => {
+  const t = e.target && e.target.closest ? e.target : (e.target && e.target.parentElement);
+  if (!t) return;
+  const nav = t.closest('[data-go], a[href^="#"]');
+  if (nav) { e.preventDefault(); const to = nav.getAttribute('data-go') || nav.getAttribute('href'); LAST = 'last tap: ' + to + ' (pending)'; go(to); LAST = LAST.replace(' (pending)', ' ✓'); const d = document.getElementById('diag'); if (d) d.lastChild.textContent = LAST; return; }
+  const e2 = {target: t};
+  const el = e2.target.closest('[data-a]'); if (!el || el.tagName === 'SELECT' || el.tagName === 'INPUT') return;
+  if (el.disabled || el.getAttribute('aria-disabled') === 'true') { if (el.dataset.a !== 'pick') return; if (U.quiz && U.quiz.picked !== null) return; }
+  touch(); const f = ACT[el.dataset.a]; if (f) { e.preventDefault(); LAST = 'last tap: ' + el.dataset.a + ' (pending)'; f(el); LAST = LAST.replace(' (pending)', ' ✓'); const d = document.getElementById('diag'); if (d) d.lastChild.textContent = LAST; }
+}, true);
+document.addEventListener('change', e => {
+  const el = e.target;
+  if (el.dataset.a === 'rate') { S.settings.rate = Number(el.value); save(); document.querySelectorAll('[data-a="rate"]').forEach(s => { s.value = el.value; }); Speech.say('بَ'); }
+  if (el.dataset.a === 'goal') { S.settings.goal = Number(el.value); save(); }
+});
+document.addEventListener('input', e => {
+  const el = e.target;
+  if (el.dataset.a === 'az') { U.az = el.value; const o = document.getElementById('azout'); if (o) o.innerHTML = ar(esc(arabizi(el.value)) || '&nbsp;', 'build-w'); }
+});
+document.addEventListener('keydown', e => {
+  if (/INPUT|TEXTAREA|SELECT/.test((e.target.tagName || ''))) return;
+  if (e.key === 'Enter' && e.target.closest && e.target.closest('a[data-go]')) { e.preventDefault(); e.target.closest('a[data-go]').click(); return; }
+  if (e.key === 'Escape') { const r = parse(); if (['lesson', 'concept', 'warm', 'checkpoint', 'testout', 'finale', 'review'].includes(r.name)) { go(r.name === 'review' ? 'today' : 'learn'); } return; }
+  const Q = U.quiz; if (!Q || Q.finished) return;
+  if (Q.picked === null && /^[1-9]$/.test(e.key)) { const i = Number(e.key) - 1; if (Q.qs[Q.i] && i < Q.qs[Q.i].options.length) { touch(); quizPick(Q, i); rerender(); } }
+  else if (Q.picked !== null && e.key === 'Enter' && document.activeElement && document.activeElement.id !== 'qnext') { e.preventDefault(); quizNext(Q); render(); }
+});
+window.addEventListener('hashchange', () => { if (EMB) return; const h = hashRoute() || 'today'; if (h === CUR) return; CUR = h; touch(); save(); render({focusMain: true}); });
+window.addEventListener('error', e => { notice('Something went wrong: ' + (e.message || 'unknown error') + '. Reloading the page usually fixes it.'); });
+let rsz, lastW = window.innerWidth; window.addEventListener('resize', () => { clearTimeout(rsz); rsz = setTimeout(() => { if (Math.abs(window.innerWidth - lastW) > 40 && document.getElementById('pad')) { lastW = window.innerWidth; rerender(); } }, 250); });
+Speech.init();
+try { if (window.self !== window.top) document.documentElement.classList.add('embedded'); } catch (e) { document.documentElement.classList.add('embedded'); }
+(function () { try { localStorage.setItem('aas.t', '1'); localStorage.removeItem('aas.t'); } catch (e) { STORAGE_OK = false; NOTICE = 'This browser is blocking storage for this page, so progress will not be kept after you close it. Use Progress, then Back up, to save a code you can restore later.'; } })();
+if (S.time.date !== today()) { S.time = {date: today(), sec: 0}; save(); }
+render();
+window.__aas = {go, EMB, LOADS, S: () => S, U: () => U, PAD: () => PAD, LT, PATH, analyse, arabizi, save, reload: () => { S = load(); render(); }};
+
+} catch (err) {
+  var box = document.getElementById('app');
+  if (box) box.innerHTML = '<p style="padding:24px;font-family:Arial,sans-serif">The app could not start: ' + String(err && err.message || err).replace(/</g, '&lt;') + '</p>';
+}
+})();
+</script>
+</body>
+</html>
