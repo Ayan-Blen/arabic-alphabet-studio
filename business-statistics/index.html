@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Business Statistics</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Source+Sans+3:wght@400;600&family=Source+Code+Pro:wght@400&display=swap">
+<link rel="stylesheet" href="margin.css">
+<style>
+/* VOICE everyday learning, calm and exact: the Margin design system (text-first, ink on paper)
+   IDEA a textbook with working parts: one reading column, questions set between rules
+   PICTURE the practice card itself; small charts inside explanations
+   COLOUR Margin tokens: paper, ink, one interactive blue, correct / incorrect / hint states
+   TYPE Source Serif 4 for reading, Source Sans 3 for controls, Source Code Pro for formulas
+   LAYOUT phone: one column; laptop: lesson beside practice up to the wide token */
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/27px var(--font-serif);overflow-x:clip;-webkit-text-size-adjust:100%}
+.bar{border-bottom:1px solid var(--rule)}
+.bar-in{max-width:var(--wide);margin:0 auto;padding:10px max(16px,4vw);display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;font-family:var(--font-sans)}
+.brand{font-size:15px;font-weight:600;margin-right:auto;color:var(--ink);text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.nav{display:flex;flex-wrap:wrap;gap:2px}
+.nav a{min-height:44px;display:inline-flex;align-items:center;padding:0 10px;border-radius:var(--radius-1);font-size:15px;font-weight:600;color:var(--accent);text-decoration:none}
+.nav a:hover{background:var(--accent-soft)}
+.nav a[aria-current=page]{color:var(--ink);text-decoration:underline;text-underline-offset:6px}
+main{max-width:var(--wide);margin:0 auto;padding:24px max(16px,4vw) 48px}
+.col{max-width:var(--measure)}
+h1{font-size:28px;line-height:34px;font-weight:600;margin:0}
+h2{font-size:21px;line-height:28px;font-weight:600;margin:0}
+.stack{display:flex;flex-direction:column}
+.g4{gap:4px}.g8{gap:8px}.g12{gap:12px}.g16{gap:16px}.g24{gap:24px}.g32{gap:32px}
+.block{border-top:1px solid var(--rule);padding-top:20px}
+p{margin:0}
+.lead{font-size:17px;line-height:27px}
+.small{font-size:16px;line-height:25px}
+.m-datarow{font-family:var(--font-sans);font-size:16px;line-height:24px;background:var(--paper-alt);border-radius:var(--radius-2);padding:10px 14px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.q blockquote{margin:0;padding:12px 16px;background:var(--paper-alt);border-radius:var(--radius-2);font-size:17px;line-height:27px}
+.q{display:flex;flex-direction:column;gap:12px;font-size:17px;line-height:27px}
+.m-scroll{overflow-x:auto}
+.m-table{margin:2px 0}
+.steps-nav{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 6px;font-family:var(--font-sans)}
+.steps-nav button{min-height:44px;padding:0 8px;border:0;border-radius:var(--radius-1);background:none;font:13px/18px var(--font-sans);color:var(--ink-muted);cursor:pointer}
+.steps-nav button:hover{background:var(--paper-alt)}
+.steps-nav button.done{color:var(--ink)}
+.steps-nav button[aria-current=step]{color:var(--accent);font-weight:600}
+.weekdays{display:flex;flex-wrap:wrap;gap:6px}
+.weekdays button{min-width:44px;min-height:44px;border:1px solid var(--ink-muted);border-radius:var(--radius-1);background:var(--paper);color:var(--ink);font:600 14px var(--font-sans);cursor:pointer}
+.weekdays button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--paper)}
+.weekdays button.today{box-shadow:inset 0 -3px 0 var(--hint)}
+.weekdays button[aria-pressed=true].today{box-shadow:inset 0 -3px 0 var(--paper)}
+.secmap{display:grid;gap:4px}
+.skill-link{color:var(--ink);text-decoration:none}
+.skill-link:hover{color:var(--accent);text-decoration:underline}
+.m-skill{gap:6px 16px}
+.m-skill a.m-skill-name,.m-skill label.m-skill-name{min-height:44px;display:flex;align-items:center}
+.m-skill input[type=checkbox]{width:24px;height:24px;margin:10px}
+.m-choice{flex-wrap:wrap}.m-choice>span:first-child{flex:1 1 14em}.m-choice .m-mark{white-space:normal}
+.sum-meta{margin-left:8px}
+.row a.skill-link{min-height:44px;display:flex;align-items:center}
+.m-scroll:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.math-sub{font-size:0.8em}
+.fml{background:var(--paper-alt);border-radius:var(--radius-2);padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+.fml math[display=block]{font-size:19px;overflow-x:auto;overflow-y:hidden;padding:2px 0}
+.fml .where{font:15px/22px var(--font-sans);color:var(--ink-muted);margin-top:4px}
+.fml .where math{font-size:16px}
+details.more>summary{margin-top:4px}
+details.more>div{margin-top:8px}
+.viz{display:flex;flex-direction:column;gap:8px;margin:4px 0}
+.viz svg{width:100%;height:auto;display:block;overflow:visible}
+.viz svg text{font:13px var(--font-sans);fill:var(--ink-muted);stroke:none}
+.viz{max-width:560px}
+.viz svg text.k{fill:var(--ink);font-weight:600}
+.sess-parts{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px;font:600 13px/18px var(--font-sans)}
+.sess-parts li{padding:6px 10px;border-radius:var(--radius-1);border:1px solid var(--rule);color:var(--ink-muted)}
+.sess-parts li.now{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+.sess-parts li.done{color:var(--ink)}
+.sess-banner{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;background:var(--accent-soft);border-radius:var(--radius-2);padding:8px 12px;font:600 14px/20px var(--font-sans);color:var(--ink)}
+.why-text{min-height:88px;font:16px/24px var(--font-sans);padding:10px 12px;resize:vertical;width:100%}
+pre.sql{margin:0;background:var(--paper-alt);border-radius:var(--radius-2);padding:12px 14px;overflow-x:auto;font:14px/21px var(--font-mono, ui-monospace, monospace)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+label.m-btn{cursor:pointer}
+label.m-btn:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+.viz figcaption{font:13px/18px var(--font-sans);color:var(--ink-muted)}
+.pgrid{display:grid;gap:32px;align-items:start}
+@media(min-width:960px){.pgrid{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}.pgrid .recap summary{display:none}.pgrid .pcol{position:sticky;top:16px}}
+.recap summary{cursor:pointer;font:600 15px/20px var(--font-sans);color:var(--accent);min-height:44px;display:flex;align-items:center}
+.explain p+p{margin-top:12px}
+.fig{position:relative;height:220px;margin:4px 0}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:13px var(--font-sans);fill:var(--ink-muted);paint-order:stroke;stroke:var(--paper);stroke-width:4px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:0 12px;border:1px solid var(--ink-muted);border-radius:var(--radius-1);background:var(--paper);color:var(--ink);font:600 14px var(--font-sans);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.dists{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.dist{border:1px solid var(--rule);border-radius:var(--radius-2);padding:8px}
+.dd{display:grid;grid-template-columns:repeat(5,24px);gap:4px;margin-top:4px}
+.zt{font-size:13px}.zt td,.zt th{padding:4px 6px}
+.dot{width:24px;height:24px;border-radius:var(--radius-1);display:grid;place-items:center;font:600 13px/1 var(--font-sans);border:1px solid var(--rule);color:var(--ink-muted)}
+.dot.C{background:var(--paper-alt);color:var(--ink)}.dot.B{background:var(--rule);color:var(--ink)}
+.dot.sel{background:var(--accent);border-color:var(--accent);color:var(--paper);box-shadow:0 0 0 2px var(--paper),0 0 0 3px var(--accent)}
+.hbars{display:grid;grid-template-columns:64px minmax(0,1fr) 92px;gap:8px 10px;align-items:center;font:13px/18px var(--font-sans);font-variant-numeric:tabular-nums}
+.hbars .b{height:12px;border-radius:2px;background:var(--chart-context)}
+.hbars .b.on{background:var(--chart-main)}
+.score{font-size:32px;line-height:36px;font-weight:600;font-variant-numeric:tabular-nums}
+.rows{display:grid;gap:10px}
+.row{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr) 3.5em;gap:12px;align-items:center;font:15px/20px var(--font-sans)}
+.row .n{text-align:right;font-variant-numeric:tabular-nums}
+.track{height:8px;background:var(--rule);border-radius:2px;overflow:hidden}.track i{display:block;height:100%;background:var(--accent)}
+.review-list{list-style:none;margin:0;padding:0}
+.review-list>li{border-top:1px solid var(--rule);padding:16px 0}
+details.steps-d summary{cursor:pointer;color:var(--accent);font:600 15px/20px var(--font-sans);min-height:44px;display:inline-flex;align-items:center}
+.m-steps{margin:8px 0 0;padding-left:22px;font-size:16px;line-height:25px}
+.m-steps li{margin:4px 0}
+.road{list-style:none;margin:0;padding:0}
+.road li{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--rule);padding:8px 0;font:15px/20px var(--font-sans)}
+.two{display:grid;gap:40px}
+@media(min-width:900px){.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+footer{border-top:1px solid var(--rule)}
+footer div{max-width:var(--wide);margin:0 auto;padding:20px max(16px,4vw) 40px;font:13px/18px var(--font-sans);color:var(--ink-muted)}
+footer p{margin:0 0 6px;max-width:90ch}
+.m-input{font-size:16px}
+.m-question{gap:20px}
+@media(max-width:600px){h1{font-size:26px;line-height:32px}.row{grid-template-columns:minmax(0,1fr) 3.5em}.row .track{grid-column:1/-1;grid-row:2}main{padding-top:16px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="brand" href="#home">Business statistics</a>
+  <nav class="nav" aria-label="Course">
+    <a href="#home" data-v="home">This week</a>
+    <a href="#review" data-v="review">Review</a>
+    <a href="#quiz" data-v="quiz">Quiz</a>
+    <a href="#progress" data-v="progress">Progress</a>
+  </nav>
+</div></header>
+<main id="view" aria-live="polite"></main>
+<footer><div>
+  <p>Course content adapted from <a href="https://openstax.org/details/books/introductory-business-statistics-2e"><i>Introductory Business Statistics 2e</i></a> by Alexander Holmes, Barbara Illowsky and Susan Dean, published by OpenStax at Rice University under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Free to read at openstax.org.</p>
+  <p>Changes: explanations rewritten in plain language; all problems, examples and quizzes are new, with business scenarios. Not made or endorsed by OpenStax or Rice University.</p>
+  <p id="sync">Progress is saved in this browser.</p>
+</div></footer>
+<script src="stats.js"></script>
+<script src="chapters/ch1.js"></script>
+<script src="chapters/ch2.js"></script>
+<script src="chapters/ch3.js"></script>
+<script src="chapters/ch4.js"></script>
+<script src="chapters/ch5.js"></script>
+<script src="chapters/ch6.js"></script>
+<script src="chapters/ch7.js"></script>
+<script src="chapters/ch8.js"></script>
+<script src="chapters/ch9.js"></script>
+<script src="chapters/ch10.js"></script>
+<script src="chapters/ch11.js"></script>
+<script src="chapters/ch12.js"></script>
+<script src="chapters/ch13.js"></script>
+<script src="explain2.js"></script>
+<script src="charts.js"></script>
+<script src="why.js"></script>
+<script src="cards.js"></script>
+<script src="activities.js"></script>
+<script>
+{
+/* ---------- utilities ---------- */
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const R = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const fx = (x, d = 0) => Number(x).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+const sum = a => a.reduce((x, y) => x + y, 0);
+const ord = n => { const s = ['th', 'st', 'nd', 'rd'], v = n % 100; return n + (s[(v - 20) % 10] || s[v] || s[0]); };
+const DAY = 864e5;
+const dayKey = t => { const d = new Date(t); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+const dateWord = t => new Date(t).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+const ago = t => { const d = Math.floor((Date.now() - t) / DAY); return d <= 0 ? 'Today' : d === 1 ? 'Yesterday' : d + ' days ago'; };
+
+function parseNum(s) {
+  s = String(s).trim().replace(/[,\s]/g, '').replace(/−/g, '-'); if (!s) return null;
+  let pct = false; if (s.endsWith('%')) { pct = true; s = s.slice(0, -1); }
+  const m = s.match(/^(-?\d*\.?\d+)\/(\d*\.?\d+)$/); let v;
+  if (m) v = +m[1] / +m[2]; else { if (!/^-?\d*\.?\d+$/.test(s)) return null; v = +s; }
+  return isFinite(v) ? { v, pct } : null;
+}
+function normNum(p, raw) {
+  const x = parseNum(raw); if (!x) return null; let v = x.v;
+  if (p.fmt === 'dec') { if (x.pct) v /= 100; else if (v > 1 && v <= 100) v /= 100; }
+  else if (p.fmt === 'pct') { if (!x.pct && v <= 1 && p.ans > 1) v *= 100; }
+  return v;
+}
+const near = (p, v, target) => Math.abs(v - target) <= p.tol + 1e-9;
+function grade(p, raw) {
+  if (p.kind === 'mc') return raw === p.ans;
+  const v = normNum(p, raw); return v != null && near(p, v, p.ans);
+}
+function diagnose(p, raw) {
+  if (p.kind === 'mc') return raw != null && p.why[raw] ? p.why[raw] : '';
+  const v = normNum(p, raw), x = parseNum(raw); if (v == null || !x) return '';
+  const cands = [v, x.v, x.pct ? x.v / 100 : x.v * 100];
+  const e = (p.errs || []).find(e => cands.some(c => near(p, c, e.v))); if (e) return e.msg;
+  return rangeCheck(p, v, x);
+}
+/* generic checks after the listed mistakes: range, sign, table area, decimal point */
+const NONNEG_Q = /standard deviation|variance|chi-square|χ²|F-ratio|F statistic|F test statistic|standard error|interquartile|sample size|how many (?:people|customers|observations)/i;
+const SIGNED_Q = /z-score|\bz\b|how many standard deviations|number of standard deviations|\bt-score|\bt\b statistic|difference|slope|coefficient|change/i;
+function rangeCheck(p, v, x) {
+  const q = String(p.q).replace(/<[^>]+>/g, ' ');
+  if (p.fmt === 'dec') {
+    if (x.v < 0 || (x.pct && x.v > 100) || (!x.pct && x.v > 100)) return 'A probability or proportion lies between 0 and 1 (0% to 100%), so this value cannot be right.';
+    if (!x.pct && x.v > 1) return `This was read as ${fx(x.v, 2)}%. If you meant a z-score or another value, remember the answer here is a probability or proportion between 0 and 1.`;
+    if (p.ans > 0 && p.ans < 1 && Math.abs(p.ans - 0.5) > p.tol * 2 && /normal|N\(|z\b|z-score|table/i.test(q) && near(p, v, Math.abs(p.ans - 0.5))) return "That is the table area between 0 and z. The book's table gives that area, so add it to 0.5 or subtract it from 0.5 as the question needs.";
+    if (p.ans > 0 && p.ans < 1 && Math.abs(p.ans - 0.5) > p.tol * 2 && near(p, v, 1 - p.ans)) return 'That is the other side: check whether the question asks for more than or less than the value.';
+  }
+  const ask = (q.split(/(?<=[.?!])\s+/).filter(t => t.includes('?')).pop() || q);
+  if (p.ans > 0 && v < 0 && NONNEG_Q.test(ask) && !SIGNED_Q.test(ask)) return 'This quantity cannot be negative. Check the order of the subtraction or the square root.';
+  if (p.fmt !== 'pct' && p.fmt !== 'dec' && p.ans !== 0 && (near(p, v * 100, p.ans) || near(p, v / 100, p.ans))) return 'Check the decimal point: your answer is off by a factor of 100.';
+  return '';
+}
+function mc(o) {
+  const opts = shuffle([o.ok, ...o.bad]), why = {};
+  opts.forEach((t, i) => { if (o.why && o.why[t]) why[i] = o.why[t]; });
+  return { kind: 'mc', q: o.q, table: o.table || '', opts, ans: opts.indexOf(o.ok), show: o.ok, steps: o.steps, hint: o.hint, hint2: o.hint2 || o.hint, why, counts: opts.length >= 4 };
+}
+function num(o) {
+  const p = Object.assign({ kind: 'num', table: '', ph: 'Your answer', counts: true, hint2: o.hint }, o);
+  if (Math.abs(p.ans) < 1e-9) p.ans = 0;
+  const seen = [p.ans]; p.errs = (o.errs || []).filter(e => isFinite(e.v) && (e.v === 0 || Math.abs(e.v) >= 1e-5) && !seen.some(s => Math.abs(s - e.v) <= p.tol + 1e-9) && seen.push(e.v));
+  return p;
+}
+const U = { R, pick, shuffle, fx, esc, ord, sum, mc, num, st: window.STATS || {} };
+/* notation: H0, Ha, μ0, p0, σ0 print with subscripts in rendered text */
+const nota = h => String(h).replace(/\bH0\b/g, 'H₀').replace(/\bHa\b/g, 'Hₐ').replace(/μ0\b/g, 'μ₀').replace(/σ0\b/g, 'σ₀').replace(/\bp0\b/g, 'p₀').replace(/\bq0\b/g, 'q₀');
+
+/* ---------- course ---------- */
+const CH = (window.COURSE_CHAPTERS || []).slice().sort((a, b) => a.num - b.num);
+const SK = {}, ORDER = [];
+CH.forEach(ch => ch.sections.forEach(sec => sec.skills.forEach(id => { SK[id] = Object.assign({ id, ch, sec }, ch.skills[id]); ORDER.push(id); })));
+function gen(id) { const p = SK[id].gen(U); p.skill = id; return p; }
+const chSkills = ch => ch.sections.flatMap(sec => sec.skills);
+const chOf = n => CH.find(c => c.num === n);
+const chStats = ch => { const ids = chSkills(ch); return { n: ids.length, prof: ids.filter(id => level(id) >= 3).length, started: ids.filter(id => sk(id).h.length).length }; };
+const BOOK = ['Sampling and Data', 'Descriptive Statistics', 'Probability Topics', 'Discrete Random Variables', 'Continuous Random Variables', 'The Normal Distribution', 'The Central Limit Theorem', 'Confidence Intervals', 'Hypothesis Testing with One Sample', 'Hypothesis Testing with Two Samples', 'The Chi-Square Distribution', 'F Distribution and One-Way ANOVA', 'Linear Regression and Correlation'];
+
+/* ---------- progress ---------- */
+const KEY = 'ibs2e-course-v2', INTERVALS = [2, 7, 21, 60], LEVELS = ['Not started', 'Attempted', 'Familiar', 'Proficient', 'Mastered'];
+const blank = () => ({ v: 2, plan: { days: [1, 3, 5, 6], len: 35, time: '19:00' }, skills: {}, days: {}, quiz: {}, sess: null, wk: null, act: {}, t: 0 });
+function norm(o) {
+  const b = blank(); if (!o || o.v !== 2) return b;
+  if (o.plan && Array.isArray(o.plan.days)) b.plan.days = o.plan.days.filter(d => d >= 0 && d <= 6);
+  if (o.plan && [20, 35, 45].includes(o.plan.len)) b.plan.len = o.plan.len;
+  if (o.plan && /^\d\d:\d\d$/.test(o.plan.time || '')) b.plan.time = o.plan.time;
+  if (o.sess && typeof o.sess === 'object' && o.sess.d) { const q = x => (Array.isArray(x) ? x : []).filter(id => SK[id]); b.sess = { d: String(o.sess.d), t0: +o.sess.t0 || 0, stage: ['warm', 'new', 'mixed', 'done'].includes(o.sess.stage) ? o.sess.stage : 'warm', warm: q(o.sess.warm), newId: SK[o.sess.newId] ? o.sess.newId : null, mixed: q(o.sess.mixed), i: +o.sess.i || 0, ok: +o.sess.ok || 0, n: +o.sess.n || 0 }; }
+  if (o.act && typeof o.act === 'object') for (const k in o.act) if (window.ACTS && window.ACTS[k] && Array.isArray(o.act[k])) b.act[k] = [...new Set(o.act[k].map(Number).filter(i => i >= 0 && i < window.ACTS[k].tasks.length))].sort((a, c) => a - c);
+  if (o.wk && typeof o.wk === 'object') { b.wk = { s: +o.wk.s || 0, lv: {}, seen: +o.wk.seen || 0, prev: o.wk.prev && typeof o.wk.prev === 'object' ? { s: +o.wk.prev.s || 0, sess: +o.wk.prev.sess || 0, ans: +o.wk.prev.ans || 0, up: +o.wk.prev.up || 0 } : null }; for (const id in o.wk.lv || {}) if (SK[id]) b.wk.lv[id] = +o.wk.lv[id] || 0; }
+  for (const id in o.skills || {}) { if (!SK[id]) continue; const s = o.skills[id] || {}; b.skills[id] = { h: Array.isArray(s.h) ? s.h.slice(-24).map(x => [+x[0] || 0, x[1] ? 1 : 0, x[2] ? 1 : 0]) : [], iv: Number.isInteger(s.iv) ? s.iv : -1, due: +s.due || 0, seen: +s.seen || 0 }; }
+  for (const k in o.days || {}) b.days[k] = +o.days[k] || 0;
+  for (const c in o.quiz || {}) b.quiz[c] = (o.quiz[c] || []).slice(-30).map(q => ({ d: +q.d || 0, s: +q.s || 0, n: +q.n || 12, b: q.b || {}, legacy: !!q.legacy }));
+  b.t = +o.t || 0; return b;
+}
+let P = blank();
+try { const raw = localStorage.getItem(KEY); if (raw) P = norm(JSON.parse(raw)); } catch (e) {}
+const sk = id => P.skills[id] || (P.skills[id] = { h: [], iv: -1, due: 0, seen: 0 });
+const counted = id => sk(id).h.filter(x => x[2]);
+function rawLevel(id) {
+  const h = sk(id).h; if (!h.length) return 0;
+  const c = counted(id), last10 = c.slice(-10), last8 = c.slice(-8), last5 = c.slice(-5);
+  const ok10 = sum(last10.map(x => x[1])), ok8 = sum(last8.map(x => x[1]));
+  const days = new Set(c.filter(x => x[1]).map(x => dayKey(x[0]))).size;
+  if (ok10 >= 8 && days >= 2) return 4;
+  if (ok8 >= 6) return 3;
+  if (sum(c.map(x => x[1])) >= 3 && sum(last5.map(x => x[1])) >= 3) return 2;
+  return 1;
+}
+function isFading(id) { const s = sk(id); return s.iv >= 0 && s.due && Date.now() > s.due; }
+function level(id) {
+  let l = rawLevel(id); const s = sk(id);
+  if (l >= 3 && isFading(id) && Date.now() > s.due + INTERVALS[Math.max(0, s.iv)] * DAY) l -= 1;
+  return l;
+}
+const lastPractised = id => { const h = sk(id).h; return h.length ? h[h.length - 1][0] : 0; };
+const correctTotal = id => sum(counted(id).map(x => x[1]));
+function record(id, ok, isCounted) {
+  const s = sk(id), now = Date.now(), before = rawLevel(id), wasDue = s.iv >= 0 && now >= s.due;
+  s.h.push([now, ok ? 1 : 0, isCounted ? 1 : 0]); if (s.h.length > 24) s.h = s.h.slice(-24);
+  const k = dayKey(now); P.days[k] = (P.days[k] || 0) + 1;
+  if (isCounted) {
+    const after = rawLevel(id);
+    if (s.iv < 0 && after >= 3) { s.iv = 0; s.due = now + INTERVALS[0] * DAY; }
+    else if (s.iv >= 0 && wasDue) { s.iv = ok ? Math.min(s.iv + 1, 3) : Math.max(s.iv - 1, 0); s.due = now + INTERVALS[s.iv] * DAY; }
+    else if (s.iv >= 0 && !ok) { s.due = Math.min(s.due, now + DAY); }
+    if (before < 4 && after === 4 && s.iv < 1) { s.iv = 1; s.due = now + INTERVALS[1] * DAY; }
+  }
+  save();
+}
+/* weekly sessions: a day with 5 or more answers */
+function weekStart(t = Date.now()) { const d = new Date(t); const wd = (d.getDay() + 6) % 7; d.setHours(0, 0, 0, 0); return d.getTime() - wd * DAY; }
+function sessionsThisWeek() { const s = weekStart(); let c = 0; for (let i = 0; i < 7; i++) if ((P.days[dayKey(s + i * DAY + 3600e3)] || 0) >= 5) c++; return c; }
+
+/* ---------- storage ---------- */
+let CLOUD = null, writing = false, dirty = false;
+const LOCALMSG = 'Progress is saved in this browser only.';
+const setSync = t => { const el = $('#sync'); if (el) el.textContent = t; };
+async function flush() {
+  if (!CLOUD) return; if (writing) { dirty = true; return; } writing = true;
+  try { await CLOUD.set(JSON.parse(JSON.stringify(P))); setSync('Progress saves to your Claude account.'); }
+  catch (e) { if (e && e.code === 'invalid_argument') { CLOUD = null; setSync(LOCALMSG); } else setSync('Could not save to your account just now. Saved in this browser.'); }
+  writing = false; if (dirty) { dirty = false; flush(); }
+}
+function save() { P.t = Date.now(); try { localStorage.setItem(KEY, JSON.stringify(P)); } catch (e) {} flush(); }
+async function cloud() {
+  const C = window.claude; if (!C || !C.use) { setSync(LOCALMSG); return; }
+  setSync('Connecting to your account…'); let done = false;
+  const tm = setTimeout(() => { if (!done) setSync('Your account is not reachable yet. Progress is saved in this browser for now.'); }, 10000);
+  try {
+    const db = await C.use('db'), u = await C.use('user'), id = u ? await u.id() : null;
+    if (!db || !id) { done = true; clearTimeout(tm); setSync(LOCALMSG); return; }
+    const ref = db.doc('data/users/' + id + '/course-ibs2e'), snap = await ref.get(); done = true; clearTimeout(tm); CLOUD = ref;
+    if (snap.exists) { const r = norm(snap.data()); if (r.t >= P.t) { P = r; try { localStorage.setItem(KEY, JSON.stringify(P)); } catch (e) {} render(); } else await flush(); }
+    else {
+      try { const old = await db.doc('data/users/' + id + '/ibs2e-ch1').get(); if (old.exists) { const o = old.data(); if (o && Array.isArray(o.quiz) && o.quiz.length) { P.quiz.ch1 = (P.quiz.ch1 || []).concat(o.quiz.map(q => ({ d: +q.d || 0, s: +q.s || 0, n: 12, b: {}, legacy: true }))); render(); } } } catch (e) {}
+      if (P.t || (P.quiz.ch1 || []).length) { P.t = P.t || Date.now(); await flush(); }
+    }
+    if (CLOUD) setSync('Progress saves to your Claude account.');
+  } catch (e) { done = true; clearTimeout(tm); setSync(LOCALMSG); }
+}
+
+/* ---------- shared bits ---------- */
+const meter = l => `<span class="m-mastery" data-level="${l}"><span class="m-seg"><i></i><i></i><i></i><i></i></span><span class="m-level"${l === 0 ? ' style="color:var(--ink-muted)"' : ''}>${LEVELS[l]}</span></span>`;
+const fadeTag = id => (isFading(id) ? '<span class="m-fade">Fading</span>' : '');
+function nextSkill() { return ORDER.find(id => level(id) < 3) || null; }
+function fadingSkills() { return ORDER.filter(isFading).sort((a, b) => sk(a).due - sk(b).due); }
+function last10Text(id) { const c = counted(id).slice(-10); return c.length ? `${sum(c.map(x => x[1]))} of your last ${c.length} right` : 'No scored answers yet'; }
+function stepsHTML(p) { return `<ol class="m-steps">${p.steps.map(s => `<li>${s}</li>`).join('')}</ol>`; }
+
+/* ---------- the practice card ---------- */
+/* st: {p, mode: try|example|practice|review|quiz, stage: answer|wrong1|wrong2|done, sel, raw, hints, firstOk, retryOk, msg} */
+const newCard = (id, mode) => ({ p: gen(id), mode, stage: 'answer', sel: null, raw: '', hints: 0, firstOk: null, retryOk: null, msg: '' });
+function answerHTML(st, idp) {
+  const p = st.p, locked = st.stage === 'done' || st.stage === 'wrong2';
+  if (p.kind === 'mc') {
+    return `<div class="m-choices" role="group" aria-label="Answer options">${p.opts.map((o, i) => {
+      let cls = '', mark = '';
+      if (st.mode !== 'quiz' && (st.stage === 'done' || st.stage === 'wrong2')) { if (i === p.ans) { cls = ' m-choice--correct'; mark = '<span class="m-mark">✓ Correct answer</span>'; } else if (i === st.sel) { cls = ' m-choice--incorrect'; mark = '<span class="m-mark">✗ Your answer</span>'; } }
+      return `<button type="button" class="m-choice${cls}" data-act="opt" data-i="${i}" aria-pressed="${st.sel === i}"${locked ? ' disabled' : ''}><span>${esc(o)}</span>${mark}</button>`;
+    }).join('')}</div>`;
+  }
+  const help = p.fmt === 'dec' ? 'A decimal, percentage or fraction' : p.fmt === 'pct' ? 'A percentage' : p.fmt === 'count' ? 'A whole number' : 'A number';
+  const cls = st.mode !== 'quiz' && st.stage !== 'answer' ? (st.stage === 'done' && (st.firstOk || st.retryOk) ? ' m-input--correct' : ' m-input--incorrect') : '';
+  return `<div class="m-field"><label for="${idp}-in">Your answer</label><input id="${idp}-in" class="m-input${cls}" type="text" inputmode="decimal" autocomplete="off" placeholder="${esc(p.ph)}" value="${esc(st.raw)}"${locked ? ' disabled' : ''}><span class="m-help">${help}</span></div>`;
+}
+function ladderHTML(st) {
+  if (st.mode === 'try' || st.mode === 'quiz' || st.mode === 'example' || st.stage === 'answer' || (st.stage === 'done' && st.firstOk)) return '';
+  const s = st.stage, a = ['Hint', 'Retry', 'Worked solution', 'Twin problem'];
+  const cls = i => { if (s === 'wrong1') return i === 0 ? 'is-done' : i === 1 ? 'is-current' : ''; if (s === 'done') return i <= 1 ? 'is-done' : ''; if (s === 'wrong2') return i <= 2 ? 'is-done' : i === 3 ? 'is-current' : ''; return ''; };
+  return `<ol class="m-ladder" aria-label="Help after a wrong answer">${a.map((t, i) => `<li class="${cls(i)}">${t}</li>`).join('')}</ol>`;
+}
+function feedbackHTML(st) {
+  const p = st.p;
+  if (st.mode === 'quiz' || st.stage === 'answer') return st.hints && st.stage === 'answer' ? `<div class="m-feedback m-feedback--hint"><b>Hint ${st.hints} of 2</b>${esc(st.hints >= 2 ? p.hint2 : p.hint)}</div>` : '';
+  if (st.mode === 'try') {
+    return st.firstOk ? `<div class="m-feedback m-feedback--correct"><b>✓ Correct</b>You already have this, so you can skip ahead to practice.</div>` : `<div class="m-feedback m-feedback--incorrect"><b>Not yet, and that's fine</b>The answer is ${esc(p.show)}. The explanation comes next.</div>`;
+  }
+  if (st.stage === 'done') {
+    const head = st.firstOk ? '✓ Correct' : '✓ Correct on the retry';
+    return `<div class="m-feedback m-feedback--correct"><b>${head}</b>${st.firstOk ? (st.counted ? '' : 'Not scored, because a hint was used. ') : 'Retries are not scored, so mastery is unchanged. '}<details class="steps-d"><summary>Show steps</summary>${stepsHTML(p)}</details></div>`;
+  }
+  if (st.stage === 'wrong1') {
+    const why = st.msg ? esc(st.msg) : 'That is not it.';
+    return `<div class="m-feedback m-feedback--incorrect"><b>✗ Not quite</b>${why}<span style="display:block;margin-top:10px"><span style="font:600 15px var(--font-sans);color:var(--hint)">Hint: </span>${esc(st.wrongHint || p.hint)}</span></div>`;
+  }
+  return `<div class="m-feedback m-feedback--incorrect"><b>Worked solution</b>The answer is <b>${esc(p.show)}</b>.${stepsHTML(p)}</div>`;
+}
+function actionsHTML(st) {
+  const m = st.mode, s = st.stage;
+  if (m === 'quiz') return '';
+  if (s === 'answer') {
+    const check = `<button type="button" class="m-btn m-btn--primary" data-act="check">${m === 'try' ? 'Check' : 'Check answer'}</button>`;
+    if (m === 'try') return check + `<button type="button" class="m-btn m-btn--quiet" data-act="toExplain">Not sure yet, explain first</button>`;
+    return check + (m === 'example' ? '' : `<button type="button" class="m-btn" data-act="hint"${st.hints >= 2 ? ' disabled' : ''}>${st.hints ? 'Another hint' : 'Hint'}</button>${picBtn(st)}`);
+  }
+  if (m === 'try') return st.firstOk ? `<button type="button" class="m-btn m-btn--primary" data-act="toPractice">Skip to practice</button><button type="button" class="m-btn" data-act="toExplain">Read the explanation</button>` : `<button type="button" class="m-btn m-btn--primary" data-act="toExplain">Continue to the explanation</button>`;
+  if (s === 'wrong1') return `<button type="button" class="m-btn m-btn--primary" data-act="check">Check again</button><button type="button" class="m-btn" data-act="solution">Show worked solution</button>${picBtn(st)}`;
+  if (s === 'wrong2') return m === 'review' ? `<button type="button" class="m-btn m-btn--primary" data-act="next">Next</button>` : `<button type="button" class="m-btn m-btn--primary" data-act="twin">Try a twin problem</button>`;
+  return `<button type="button" class="m-btn m-btn--primary" data-act="next">${m === 'review' ? 'Next' : 'Next problem'}</button>`;
+}
+const picBtn = st => st.p.pic && !st.pic && window.VIZ && (st.mode === 'practice' || st.mode === 'review') ? `<button type="button" class="m-btn m-btn--quiet" data-act="pic">Show the picture</button>` : '';
+const picHTML = st => st.p.pic && window.VIZ && (st.pic || (st.stage === 'wrong2' && st.mode !== 'quiz')) ? window.VIZ.pic(st.p) : '';
+function cardHTML(st, label, idp = 'card') {
+  const p = st.p;
+  return nota(`<div class="m-question" id="${idp}"><div><span class="m-skilltag">${esc(label)}</span></div><div class="q">${p.q}</div>${p.table}${answerHTML(st, idp)}${ladderHTML(st)}${picHTML(st)}${feedbackHTML(st)}<div class="m-actions">${actionsHTML(st)}</div></div>`);
+}
+/* returns true if the answer was checkable */
+function checkCard(st, root) {
+  const p = st.p; let raw;
+  if (p.kind === 'mc') { if (st.sel == null) return false; raw = st.sel; }
+  else { const inp = $('input.m-input', root); raw = (inp ? inp.value : st.raw).trim(); st.raw = raw; if (!raw || parseNum(raw) == null) { if (inp) { inp.setCustomValidity('Enter a number, such as 0.25, 25% or 5/20.'); inp.reportValidity(); setTimeout(() => inp.setCustomValidity(''), 2500); } return false; } }
+  const ok = grade(p, raw);
+  if (st.stage === 'answer') {
+    st.firstOk = ok; st.counted = p.counts && st.hints === 0;
+    if (st.mode === 'practice' || st.mode === 'review') record(p.skill, ok, st.counted);
+    if (st.mode === 'try') { sk(p.skill).seen = Math.max(sk(p.skill).seen, 1); save(); st.stage = 'done'; return true; }
+    if (ok) st.stage = 'done'; else { st.stage = 'wrong1'; st.msg = diagnose(p, raw); st.wrongHint = st.hints >= 1 ? p.hint2 : p.hint; st.hints = Math.max(st.hints, 1); }
+  } else if (st.stage === 'wrong1') {
+    if (ok) { st.retryOk = true; st.stage = 'done'; } else { st.stage = 'wrong2'; }
+  }
+  return true;
+}
+
+/* ---------- views ---------- */
+let V = { name: 'home' };          // current view state
+const W = {};                      // per-view working state
+
+function render() {
+  const el = $('#view'); const n = V.name;
+  $$('.nav a').forEach(a => a.toggleAttribute('aria-current', false));
+  const navName = n === 'skill' || n === 'chapter' || n === 'session' || n === 'card' || n === 'act' ? 'home' : n; const na = $(`.nav a[data-v="${navName}"]`); if (na) na.setAttribute('aria-current', 'page');
+  if (n === 'home') el.innerHTML = homeHTML();
+  else if (n === 'skill') el.innerHTML = skillHTML();
+  else if (n === 'chapter') el.innerHTML = chapterHTML(V.ch);
+  else if (n === 'review') el.innerHTML = reviewHTML();
+  else if (n === 'quiz') el.innerHTML = quizHTML();
+  else if (n === 'progress') el.innerHTML = progressHTML();
+  else if (n === 'session') el.innerHTML = sessionHTML();
+  else if (n === 'card') el.innerHTML = cardViewHTML(V.n);
+  else if (n === 'act') el.innerHTML = actHTML(V.n);
+  afterRender();
+}
+
+/* ---- home ---- */
+const WD = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], WD_ORDER = [1, 2, 3, 4, 5, 6, 0];
+function homeHTML() {
+  const days = P.plan.days, target = Math.max(1, days.length), done = sessionsThisWeek(), today = new Date().getDay();
+  const nextDay = (() => { for (let i = 0; i < 7; i++) { const d = (today + i) % 7; if (days.includes(d)) return i === 0 ? 'Today is a study day.' : `Next study day: ${WD[d]}.`; } return 'Pick the days you plan to study.'; })();
+  const dots = Array.from({ length: target }, (_, i) => `<i${i < done ? ' class="on"' : ''}></i>`).join('');
+  const nx = nextSkill(), fad = fadingSkills();
+  const practisedIds = ORDER.filter(id => sk(id).h.length), lastAny = Math.max(0, ...practisedIds.map(lastPractised));
+  const away = lastAny ? Math.floor((Date.now() - lastAny) / DAY) : 0;
+  const reentry = fad.length >= 3 || (away >= 7 && practisedIds.length > 0);
+  const reBlock = reentry ? `<section class="block stack g12"><span class="m-caption">Before anything new</span><h2>Review first</h2><p class="small">${away >= 7 ? `You've been away ${away} days. ` : ''}${fad.length ? `${fad.length} skill${fad.length > 1 ? 's are' : ' is'} fading.` : 'Your older skills are due a refresher.'} A short mixed review brings them back before new material. You choose which skills go in.</p><div class="m-actions"><a class="m-btn" href="#review">Choose a review · about 12 min</a></div></section>` : '';
+  const ch = nx ? SK[nx].ch : CH[CH.length - 1];
+  const nextBlock = nx ? `<section class="block stack g12"><span class="m-caption">Next skill · ${esc(SK[nx].sec.id)} ${esc(SK[nx].sec.title)}</span><h2>${esc(SK[nx].title)}</h2><p class="small">${level(nx) ? `${LEVELS[level(nx)]} so far. ${last10Text(nx)}.` : 'New skill. Starts with one question before any explanation.'}</p><span class="m-caption">About 20 minutes for a new skill</span><div class="m-actions"><a class="m-btn" href="#skill-${nx}">${level(nx) ? 'Continue' : 'Start'}</a></div></section>`
+    : `<section class="block stack g12"><span class="m-caption">All built chapters</span><h2>Every skill is Proficient</h2><p class="small">Take a chapter quiz to check it all hangs together.</p><div class="m-actions"><a class="m-btn m-btn--primary" href="#quiz">Choose a chapter quiz</a></div></section>`;
+  const fadeBlock = fad.length ? `<section class="block stack g8"><h2>${fad.length} skill${fad.length > 1 ? 's are' : ' is'} fading</h2><span class="m-caption">Due for review. A short mixed set brings ${fad.length > 1 ? 'them' : 'it'} back.</span><ul class="m-skills">${fad.slice(0, 3).map(id => `<li class="m-skill"><a class="m-skill-name skill-link" href="#skill-${id}">${esc(SK[id].title)}</a><span class="m-fade">Fading</span><span class="m-skill-meta">${meter(level(id))}<span class="m-caption">Due since ${dateWord(sk(id).due)}</span></span></li>`).join('')}</ul><div class="m-actions" style="margin-top:8px"><a class="m-btn" href="#review">Choose a review</a></div></section>` : '';
+  const map = chapterMap(ch);
+  const all = `<section class="block stack g8"><h2>All chapters</h2><details class="steps-d"><summary>Show all ${BOOK.length} chapters</summary><ul class="m-skills">${BOOK.map((t, i) => { const c = chOf(i + 1); if (!c) return `<li class="m-skill"><span class="m-skill-name" style="color:var(--ink-muted)">${i + 1}. ${esc(t)}</span><span></span><span class="m-skill-meta"><span class="m-caption">Coming</span></span></li>`; const st = chStats(c); return `<li class="m-skill"><a class="m-skill-name skill-link" href="#ch-${c.num}">${c.num}. ${esc(t)}</a><span></span><span class="m-skill-meta"><span class="m-caption">${st.prof} of ${st.n} skills Proficient</span></span></li>`; }).join('')}</ul></details></section>`;
+  return homeLayout(days, target, done, today, nextDay, dots, weekCard() + sessionBlock() + (reentry ? reBlock + nextBlock : nextBlock), reentry ? '' : fadeBlock, ch, map, all);
+}
+function chapterMap(ch) {
+  return ch.sections.map(sec => `<div class="stack g4" style="margin-top:12px"><div style="font:600 15px/20px var(--font-sans)">${esc(sec.id)} ${esc(sec.title)} <a class="m-btn m-btn--quiet" style="font-size:13px" href="${sec.url}" aria-label="Read section ${esc(sec.id)} in the book">book</a></div><ul class="m-skills">${sec.skills.map(id => `<li class="m-skill"><a class="m-skill-name skill-link" href="#skill-${id}">${esc(SK[id].title)}</a>${fadeTag(id) || '<span></span>'}<span class="m-skill-meta">${meter(level(id))}${lastPractised(id) ? `<span class="m-caption">${ago(lastPractised(id))}</span>` : ''}</span></li>`).join('')}</ul></div>`).join('');
+}
+function chapterSection(ch, map, fold) {
+  const st = chStats(ch);
+  return `<section class="block stack g4"><h2>Chapter ${ch.num} · ${esc(ch.title)}</h2><span class="m-caption">Proficient = 6 of your last 8 scored answers right. Mastered = 8 of the last 10, on at least two different days.</span>${fold ? `<details class="steps-d"><summary>Show all ${st.n} skills <span class="m-caption sum-meta">${st.prof} Proficient</span></summary>${map}</details>` : map}
+      <div class="stack g8" style="margin-top:16px"><span class="m-caption">The chapter quiz is best taken once every skill is Proficient. You can take it any time.</span><div class="m-actions"><a class="m-btn" href="#quiz-${ch.num}">Chapter ${ch.num} quiz</a>${window.CARDS && window.CARDS[ch.num] ? `<a class="m-btn" href="#card-${ch.num}">Reference card</a>` : ''}${window.ACTS && window.ACTS[ch.num] ? `<a class="m-btn" href="#act-${ch.num}">Applied activity · ${actDone(ch.num).length} of ${window.ACTS[ch.num].tasks.length}</a>` : ''}${st.started ? '' : `<a class="m-btn m-btn--quiet" href="#place-${ch.num}">Placement check</a>`}</div></div>
+    </section>`;
+}
+function chapterHTML(n) {
+  const ch = chOf(n); if (!ch) return homeHTML();
+  return `<div class="col stack g24"><div><a class="m-btn m-btn--quiet" href="#home" style="padding-left:0">← This week</a></div>${chapterSection(ch, chapterMap(ch))}</div>`;
+}
+function homeLayout(days, target, done, today, nextDay, dots, nextBlock, fadeBlock, ch, map, all) {
+  return `<div class="col stack g32">
+    <div class="stack g12"><h1>This week</h1>
+      <div class="m-target"><span class="m-dots">${dots}</span><span>${done} of ${target} session${target > 1 ? 's' : ''}</span></div>
+      <span class="m-caption">${nextDay} A session is a day with 5 or more answers. A missed day costs nothing.</span>
+      <details class="steps-d" id="plan"><summary>Plan your study days</summary><div class="stack g8" style="margin-top:8px"><div class="weekdays" role="group" aria-label="Study days">${WD_ORDER.map(d => `<button type="button" data-day="${d}" aria-pressed="${days.includes(d)}" class="${d === today ? 'today' : ''}">${WD[d]}</button>`).join('')}</div><span class="m-caption">Your weekly target is the number of days you pick. Today is underlined.</span><span class="m-caption" style="margin-top:8px">Session length</span><div class="chips" role="group" aria-label="Session length">${[20, 35, 45].map(n => `<button type="button" class="chip" data-len="${n}" aria-pressed="${P.plan.len === n}">${n} min</button>`).join('')}</div><label class="m-caption" for="studytime" style="margin-top:8px">Study time, for a calendar reminder</label><input id="studytime" class="m-input" type="time" value="${esc(P.plan.time || '19:00')}" style="max-width:10em"><div class="m-actions"><button type="button" class="m-btn" data-act="ics">Add my study days to a calendar</button></div><span class="m-caption">Downloads an .ics file with a repeating event on your study days. Google Calendar imports .ics files on a computer.</span></div></details>
+    </div>
+    ${nextBlock}${fadeBlock}
+    ${chapterSection(ch, map, true)}
+    ${CH.length > 1 || BOOK.length > 1 ? all : ''}</div>`;
+}
+
+/* ---- skill ---- */
+const STEPS = [['try', 'Try first'], ['explain', 'Explanation'], ['example', 'Worked example'], ['practice', 'Practice']];
+function openSkill(id) {
+  const s = sk(id);
+  W.skill = { id, step: s.seen >= 2 ? 'practice' : s.seen >= 1 ? 'explain' : 'try', tryCard: null, exCard: null, card: null, exFixed: null };
+}
+function chartHTML(kind) {
+  if (kind === 'coin') return `<div class="stack g8"><div class="chips" role="group" aria-label="Number of tosses">${[4, 40, 400, 4000].map(n => `<button type="button" class="chip" data-sim="${n}">${fx(n)} tosses</button>`).join('')}</div><div class="fig"><svg id="simsvg" role="img" aria-label="Running share of heads"></svg></div><p class="m-caption" id="simout"></p></div>`;
+  if (kind === 'dots') return `<div class="stack g8"><div class="chips" role="group" aria-label="Sampling method">${[['srs', 'Simple random'], ['str', 'Stratified'], ['clu', 'Cluster'], ['sys', 'Systematic'], ['con', 'Convenience']].map(([k, t]) => `<button type="button" class="chip" data-m="${k}">${t}</button>`).join('')}<button type="button" class="m-btn" id="redraw">Draw again</button></div><div class="dists" id="dists"></div><p class="m-caption" id="dcap"></p><p class="m-caption">60 drivers in six districts; the letter is the tariff class: E Economy, C Comfort, B Business.</p></div>`;
+  if (kind === 'freq' || kind === 'cumul') {
+    const F = [3, 6, 11, 10, 7, 3]; let c = 0;
+    if (kind === 'freq') return `<figure class="stack g8" style="margin:0"><figcaption style="font:600 15px/20px var(--font-sans)">Rides in the first online hour, 40 drivers</figcaption><div class="hbars">${F.map((f, i) => `<span style="color:var(--ink-muted)">${i} ride${i === 1 ? '' : 's'}</span><div class="b${i === 2 ? ' on' : ''}" style="width:${(f / 11) * 100}%"></div><span style="text-align:right">${f} · ${fx((f / 40) * 100, 1)}%</span>`).join('')}</div><span class="m-caption">Example data.</span></figure>`;
+    return `<div class="m-scroll"><table class="m-table"><thead><tr><th class="n">Rides</th><th class="n">Frequency</th><th class="n">Relative</th><th class="n">Cumulative</th></tr></thead><tbody>${F.map((f, i) => { c += f; return `<tr><td class="n">${i}</td><td class="n">${f}</td><td class="n">${fx(f / 40, 3)}</td><td class="n">${fx(c / 40, 3)}</td></tr>`; }).join('')}</tbody><tfoot><tr><td>Total</td><td class="n">40</td><td class="n">1.000</td><td></td></tr></tfoot></table></div><span class="m-caption">Example data. Read “cumulative at 2 = 0.500” as: half the drivers did 2 rides or fewer.</span>`;
+  }
+  if (kind === 'ttable') {
+    const S = window.STATS, CLs = [80, 90, 95, 98, 99], dfs = [...Array(30).keys()].map(i => i + 1).concat([40, 60, 120]);
+    const rows = dfs.map(df => `<tr><th scope="row" class="n">${df}</th>${CLs.map(c => `<td class="n">${S.tInv(1 - (1 - c / 100) / 2, df).toFixed(3)}</td>`).join('')}</tr>`).join('') + `<tr><th scope="row" class="n">∞ (z)</th>${CLs.map(c => `<td class="n">${S.normInv(1 - (1 - c / 100) / 2).toFixed(3)}</td>`).join('')}</tr>`;
+    return `<details class="steps-d"><summary>Student's t table: t<sub>α/2</sub> by degrees of freedom</summary><div class="m-scroll" style="margin-top:8px"><table class="m-table zt"><thead><tr><th class="n">Confidence</th>${CLs.map(c => `<th class="n">${c}%</th>`).join('')}</tr><tr><th class="n">One-tail area</th>${CLs.map(c => `<th class="n">${((100 - c) / 200).toFixed(3).replace(/0$/, '')}</th>`).join('')}</tr><tr><th class="n">df</th>${CLs.map(() => '<th></th>').join('')}</tr></thead><tbody>${rows}</tbody></table></div><span class="m-caption">Each column gives the t value with the stated area in one tail; the confidence level is the area between −t and t. The last row gives the matching z values.</span></details>`;
+  }
+  if (kind === 'chitable') {
+    const S = window.STATS, A = [0.995, 0.99, 0.975, 0.95, 0.90, 0.10, 0.05, 0.025, 0.01, 0.005], dfs = [...Array(30).keys()].map(i => i + 1).concat([40, 50, 60]);
+    const rows = dfs.map(df => `<tr><th scope="row" class="n">${df}</th>${A.map(a => `<td class="n">${S.chi2Inv(1 - a, df).toFixed(3)}</td>`).join('')}</tr>`).join('');
+    return `<details class="steps-d"><summary>Chi-square table: critical values by area to the right</summary><div class="m-scroll" style="margin-top:8px"><table class="m-table zt"><thead><tr><th class="n">df</th>${A.map(a => `<th class="n">${a}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div><span class="m-caption">Each column gives the value with that area to its right. Right-tail tests use the small areas (0.10, 0.05 …); left-tail tests use 0.95, 0.975 …</span></details>`;
+  }
+  if (kind === 'ftable') {
+    const S = window.STATS, d1s = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 15, 20], d2s = [...Array(30).keys()].map(i => i + 1).concat([40, 60, 120]);
+    const one = a => `<p class="m-caption" style="margin-top:8px">α = ${a} (area to the right)</p><div class="m-scroll"><table class="m-table zt"><thead><tr><th class="n">df₂ \\ df₁</th>${d1s.map(d => `<th class="n">${d}</th>`).join('')}</tr></thead><tbody>${d2s.map(d2 => `<tr><th scope="row" class="n">${d2}</th>${d1s.map(d1 => `<td class="n">${S.fInv(1 - a, d1, d2).toFixed(2)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+    return `<details class="steps-d"><summary>F table: right-tail critical values</summary>${one(0.05)}${one(0.01)}<span class="m-caption">Columns: numerator df (df₁). Rows: denominator df (df₂).</span></details>`;
+  }
+  if (kind === 'ztable') {
+    const S = window.STATS, rows = []; for (let r = 0; r <= 34; r++) rows.push(`<tr><th scope="row" class="n">${(r / 10).toFixed(1)}</th>${[...Array(10).keys()].map(c => `<td class="n">${Math.max(0, S.normCdf(r / 10 + c / 100) - 0.5).toFixed(4)}</td>`).join('')}</tr>`);
+    return `<details class="steps-d"><summary>Standard normal table: area between 0 and z</summary><div class="m-scroll" style="margin-top:8px"><table class="m-table zt"><thead><tr><th class="n">z</th>${[...Array(10).keys()].map(c => `<th class="n">.0${c}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table></div><span class="m-caption">Row = z to one decimal place; column = the second decimal place. For a negative z, use the same area by symmetry.</span></details>`;
+  }
+  return '';
+}
+/* tex-lite to MathML: \frac{}{}, \sqrt{}, \bar{}, \hat{}, \tilde{}, \text{}, _{} ^{} and prescripts */
+const MWORDS = ['IQR', 'CV', 'df', 'MS', 'odds', 'SE', 'pooled', 'between', 'within'];
+function tex2mml(src) {
+  let i = 0; const s = src;
+  const e = t => String(t).replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+  const OPS = '+−-=×±≤≥·⋯()|/,!:[]<>≈';
+  const attach = /[̀-ͯ′₀-₉ᵢ]/;
+  function group() { if (s[i] === '{') { i++; const r = seq('}'); i++; return r; } return atom(); }
+  function rawGroup() { if (s[i] !== '{') return ''; let d = 0, st = ++i; while (i < s.length) { if (s[i] === '{') d++; else if (s[i] === '}') { if (!d) break; d--; } i++; } const t = s.slice(st, i); i++; return t; }
+  function atom() {
+    const c = s[i];
+    if (c === '\\') {
+      const m = s.slice(i + 1).match(/^[a-zA-Z]+/); const cmd = m ? m[0] : ''; i += 1 + cmd.length;
+      if (cmd === 'frac') { const a = group(), b = group(); return `<mfrac><mrow>${a}</mrow><mrow>${b}</mrow></mfrac>`; }
+      if (cmd === 'sqrt') return `<msqrt><mrow>${group()}</mrow></msqrt>`;
+      if (cmd === 'bar' || cmd === 'hat' || cmd === 'tilde') { const a = group(); const acc = { bar: '¯', hat: '^', tilde: '~' }[cmd]; return `<mover accent="true"><mrow>${a}</mrow><mo>${acc}</mo></mover>`; }
+      if (cmd === 'text') return `<mtext>${e(rawGroup()).replace(/ /g, ' ')}</mtext>`;
+      return `<mi>${e(cmd)}</mi>`;
+    }
+    if (c === '{') return group();
+    if (/[0-9.]/.test(c)) { let t = ''; while (i < s.length && /[0-9.]/.test(s[i])) t += s[i++]; return `<mn>${t}</mn>`; }
+    if (c === 'Σ') { i++; return '<mo>Σ</mo>'; }
+    if (OPS.includes(c)) { i++; return `<mo>${e(c === '-' ? '−' : c)}</mo>`; }
+    const w = MWORDS.find(x => s.startsWith(x, i) && !/[a-zA-Z]/.test(s[i + x.length] || ''));
+    if (w) { i += w.length; return `<mi mathvariant="normal">${w}</mi>`; }
+    let t = s[i++]; while (i < s.length && attach.test(s[i])) t += s[i++];
+    if (t.length > 1 && t.endsWith('′')) { const b = t.slice(0, -1); return `<msup><mi${b.length > 1 ? ' mathvariant="italic"' : ''}>${e(b)}</mi><mo>′</mo></msup>`; }
+    return `<mi${t.length > 1 && /[A-Za-zα-ω]/.test(t[0]) ? ' mathvariant="italic"' : ''}>${e(t)}</mi>`;
+  }
+  function seq(end) {
+    let out = '';
+    while (i < s.length && s[i] !== end) {
+      if (s[i] === ' ') { i++; continue; }
+      let base;
+      if (s[i] === '_' || s[i] === '^') base = '<mrow></mrow>'; else base = atom();
+      let sub = null, sup = null;
+      while (s[i] === '_' || s[i] === '^') { const k = s[i++]; const g = group(); if (k === '_') sub = g; else sup = g; }
+      out += sub != null && sup != null ? `<msubsup>${base}<mrow>${sub}</mrow><mrow>${sup}</mrow></msubsup>` : sub != null ? `<msub>${base}<mrow>${sub}</mrow></msub>` : sup != null ? `<msup>${base}<mrow>${sup}</mrow></msup>` : base;
+    }
+    return out;
+  }
+  return seq(null);
+}
+const mathBlock = t => `<math display="block"><mrow>${tex2mml(t)}</mrow></math>`;
+const mathInline = t => `<math><mrow>${tex2mml(t)}</mrow></math>`;
+function fmlHTML(f, sym) {
+  return `<div class="fml" role="group" aria-label="Formula">${f.map(mathBlock).join('')}${sym && sym.length ? `<p class="where">where ${sym.map(([a, b]) => `${mathInline(a)} is ${esc(b)}`).join('; ')}.</p>` : ''}</div>`;
+}
+function explainHTML(S) {
+  const X = window.EXPLAIN2 && window.EXPLAIN2[S.id];
+  const tables = S.chart ? String(S.chart).split(' ').map(chartHTML).join('') : '';
+  const viz = window.VIZ && window.VIZ.explain[S.id] ? window.VIZ.html(window.VIZ.explain[S.id], 'ex-' + S.id) : '';
+  if (!X) return `<div class="explain stack g12">${nota(S.explain)}${viz}${tables}</div>`;
+  return `<div class="explain stack g12">${nota(`${X.core ? `<p>${X.core}</p>` : ''}${X.lead || ''}`)}${X.f ? fmlHTML(X.f, X.sym) : ''}${viz}${tables}${X.more ? `<details class="steps-d more"><summary>More from the book</summary><div class="stack g12">${nota(X.more)}</div></details>` : ''}</div>`;
+}
+function exampleFade(id, p) { const c = correctTotal(id), f = c >= 6 ? 2 : c >= 2 ? 1 : 0; return Math.min(f, p.steps.length - 1); }
+function workedHTML(W2, idp) {
+  const st = W2.exCard, p = st.p, fade = W2.exFade;
+  const shown = fade && st.stage === 'answer' ? p.steps.slice(0, p.steps.length - fade) : p.steps;
+  const label = fade ? (st.stage === 'answer' ? `${fade} step${fade > 1 ? 's' : ''} left for you` : (st.firstOk ? '✓ You finished the example' : 'Here is the full example')) : 'Every step shown';
+  return `<div class="stack g12"><div class="q">${p.q}</div>${p.table}<div class="m-worked"><div class="m-skilltag" style="margin-bottom:8px">${label}</div><ol>${shown.map(s => `<li>${s}</li>`).join('')}${fade && st.stage === 'answer' ? `<li style="color:var(--ink-muted)">Your turn: finish it below.</li>` : ''}</ol></div>
+    ${fade ? `${st.stage === 'answer' ? answerHTML(st, idp) : ''}${st.stage !== 'answer' ? `<div class="m-feedback m-feedback--${st.firstOk ? 'correct' : 'incorrect'}"><b>${st.firstOk ? '✓ Correct' : '✗ Not quite'}</b>The answer is ${esc(p.show)}.</div>` : ''}` : ''}
+    <div class="m-actions">${fade && st.stage === 'answer' ? `<button type="button" class="m-btn m-btn--primary" data-act="exCheck">Check</button>` : `<button type="button" class="m-btn m-btn--primary" data-act="toPractice">Start practice</button>`}</div></div>`;
+}
+function skillHTML() {
+  const w = W.skill, S = SK[w.id], s = sk(w.id), l = level(w.id);
+  const stepIdx = STEPS.findIndex(x => x[0] === w.step);
+  const nav = `<ol class="steps-nav" aria-label="Parts of this skill">${STEPS.map(([k, t], i) => `<li><button type="button" data-step="${k}" class="${i < stepIdx ? 'done' : ''}"${k === w.step ? ' aria-current="step"' : ''}>${i < stepIdx ? '✓ ' : ''}${t}</button></li>`).join('')}</ol>`;
+  const head = `<div class="stack g8"><span class="m-caption">${esc(S.sec.id)} ${esc(S.sec.title)} · skill ${S.sec.skills.indexOf(w.id) + 1} of ${S.sec.skills.length}</span><h1>${esc(S.title)}</h1>${nav}<div style="display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center">${meter(l)}${fadeTag(w.id)}<span class="m-caption">${last10Text(w.id)}</span></div></div>`;
+  let body = '';
+  if (w.step === 'try') { if (!w.tryCard) w.tryCard = newCard(w.id, 'try'); body = `<p class="lead">Have a go before any explanation. A wrong guess now makes the explanation stick, and try-first answers never lower your mastery.</p>${cardHTML(w.tryCard, 'Try first', 'trycard')}`; }
+  else if (w.step === 'explain') { body = `${explainHTML(S)}<div class="m-actions"><button type="button" class="m-btn m-btn--primary" data-act="toExample">See a worked example</button><a class="m-btn m-btn--quiet" href="${S.sec.url}">Read the section in the book</a></div>`; }
+  else if (w.step === 'example') { if (!w.exCard) { w.exCard = newCard(w.id, 'example'); w.exFade = exampleFade(w.id, w.exCard.p); } body = workedHTML(w, 'excard') + (!w.exFade || w.exCard.stage !== 'answer' ? whyBlock(w) : ''); }
+  else {
+    if (!w.card) w.card = newCard(w.id, 'practice');
+    if (!w.exFixed) w.exFixed = gen(w.id);
+    const ex = w.exFixed;
+    body = `<div class="pgrid"><details class="recap"><summary>Review the explanation</summary><div class="stack g16">${explainHTML(S)}<div class="stack g8"><h2 style="font-size:18px;line-height:24px">Worked example</h2><div class="q">${ex.q}</div>${ex.table}<div class="m-worked"><ol>${ex.steps.map(x => `<li>${x}</li>`).join('')}</ol></div></div></div></details><div class="pcol">${cardHTML(w.card, `Practice · problem ${s.h.length + (w.card.stage === 'answer' ? 1 : 0)}`, 'pcard')}<p class="m-caption" style="margin-top:12px">New numbers every time. Only first answers without hints count toward mastery.</p></div></div>`;
+  }
+  return `<div class="stack g24">${sessBanner(w.id)}<div><a class="m-btn m-btn--quiet" href="#ch-${S.ch.num}" style="padding-left:0">← Chapter ${S.ch.num}</a></div><div class="${w.step === 'practice' ? '' : 'col '}stack g24">${head}${body}</div></div>`;
+}
+
+/* ---- review ---- */
+function reviewHTML() {
+  const r = W.review || (W.review = { stage: 'pick', sel: null, count: 8 });
+  if (r.stage === 'run') return reviewRunHTML(r);
+  if (r.stage === 'end') return reviewEndHTML(r);
+  const practised = ORDER.filter(id => sk(id).h.length).sort((a, b) => (isFading(b) - isFading(a)) || (lastPractised(a) - lastPractised(b)));
+  if (!practised.length) return `<div class="col stack g16"><h1>Choose a review</h1><p class="lead">Nothing to review yet. Practise a skill first, and it will appear here.</p><div class="m-actions"><a class="m-btn m-btn--primary" href="#home">Back to this week</a></div></div>`;
+  if (!r.sel) { const f = practised.filter(isFading); r.sel = new Set((f.length ? f : practised.slice(0, 3)).slice(0, 6)); }
+  return `<div class="col stack g24"><div class="stack g12"><h1>Choose a review</h1><p class="small">Tick the skills you want. ${fadingSkills().length ? 'Fading skills are ticked for you.' : 'Your least recent skills are ticked for you.'} Change anything. Problems come mixed across skills on purpose: mixing is what makes them stick.</p></div>
+    ${CH.filter(c => practised.some(id => SK[id].ch === c)).map(c => `<div class="stack g4"><span class="m-caption">Chapter ${c.num} · ${esc(c.title)}</span><ul class="m-skills" style="border-top:1px solid var(--rule)">${practised.filter(id => SK[id].ch === c).map(id => `<li class="m-skill"><label class="m-skill-name" for="rv-${id}">${esc(SK[id].title)}</label><input id="rv-${id}" type="checkbox" data-rv="${id}"${r.sel.has(id) ? ' checked' : ''}><span class="m-skill-meta">${meter(level(id))}${fadeTag(id)}<span class="m-caption">${ago(lastPractised(id))}</span></span></li>`).join('')}</ul></div>`).join('')}
+    <fieldset style="border:0;margin:0;padding:0" class="stack g8"><legend style="font:600 15px/20px var(--font-sans);padding:0;margin-bottom:8px">How many problems</legend><div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">${[[8, 12], [12, 18], [16, 25]].map(([n, m]) => `<button type="button" class="m-choice" data-count="${n}" aria-pressed="${r.count === n}" style="justify-content:center">${n} · ${m} min</button>`).join('')}</div></fieldset>
+    <div class="m-actions"><button type="button" class="m-btn m-btn--primary" data-act="rvStart"${r.sel.size ? '' : ' disabled'}>Start review · ${r.count} problems</button></div><span class="m-caption">${r.sel.size ? `${r.sel.size} skill${r.sel.size > 1 ? 's' : ''} selected.` : 'Pick at least one skill.'} Reviews use the same hint ladder and update your review schedule.</span></div>`;
+}
+function reviewRunHTML(r) {
+  const st = r.card, i = r.i;
+  return `<div class="col stack g24"><div class="stack g8"><span class="m-caption">Review · problem ${i + 1} of ${r.queue.length}</span><div class="track" style="height:6px"><i style="width:${(i / r.queue.length) * 100}%"></i></div></div>${cardHTML(st, SK[st.p.skill].title, 'rvcard')}<div><button type="button" class="m-btn m-btn--quiet" data-act="rvQuit">End review</button></div></div>`;
+}
+function reviewEndHTML(r) {
+  const tot = r.results.length, ok = r.results.filter(x => x.ok).length, per = {};
+  r.results.forEach(x => { per[x.id] = per[x.id] || [0, 0]; per[x.id][1]++; if (x.ok) per[x.id][0]++; });
+  return `<div class="col stack g24"><div class="stack g8"><span class="m-caption">Review done</span><p class="score">${ok} of ${tot}</p><p class="small">right on the first try.</p></div><ul class="m-skills">${Object.keys(per).map(id => `<li class="m-skill"><span class="m-skill-name">${esc(SK[id].title)}</span><span class="m-caption">${per[id][0]} of ${per[id][1]}</span><span class="m-skill-meta">${meter(level(id))}${sk(id).due ? `<span class="m-caption">Next review ${dateWord(sk(id).due)}</span>` : ''}</span></li>`).join('')}</ul><div class="m-actions"><a class="m-btn m-btn--primary" href="#home">Back to this week</a><button type="button" class="m-btn" data-act="rvAgain">Another review</button></div></div>`;
+}
+
+/* ---- quiz ---- */
+function quizHTML() {
+  const qz = W.quiz;
+  if (!qz && W.special) return specialIntroHTML(W.special);
+  if (!qz) {
+    if (!W.quizCh) return `<div class="col stack g16"><h1>Chapter quizzes</h1><p class="lead">12 questions per chapter, spread across its sections and drawn fresh every time. Untimed, no hints, no feedback until the end.</p><ul class="m-skills"><li class="m-skill"><a class="m-skill-name skill-link" href="#challenge-mid">Mid-book challenge · Chapters 1–7</a><span></span><span class="m-skill-meta"><span class="m-caption">24 questions across 12 skills</span></span></li><li class="m-skill"><a class="m-skill-name skill-link" href="#challenge-book">Whole-book challenge · Chapters 1–13</a><span></span><span class="m-skill-meta"><span class="m-caption">30 questions across 15 skills</span></span></li>${CH.map(c => { const h = P.quiz[c.id] || [], b = h.reduce((a, q) => Math.max(a, q.s), -1); return `<li class="m-skill"><a class="m-skill-name skill-link" href="#quiz-${c.num}">Chapter ${c.num} · ${esc(c.title)}</a><span></span><span class="m-skill-meta"><span class="m-caption">${b < 0 ? 'Not taken' : 'Best ' + b + ' of 12'}</span></span></li>`; }).join('')}</ul></div>`;
+    const qc = chOf(W.quizCh), hist = (P.quiz[qc.id] || []).slice().reverse(), best = hist.reduce((a, q) => Math.max(a, q.s), -1);
+    return `<div class="two"><div class="stack g16"><div><a class="m-btn m-btn--quiet" href="#quiz" style="padding-left:0">← All quizzes</a></div><h1>Chapter ${qc.num} quiz</h1><p class="lead">${esc(qc.title)}. 12 questions spread across its sections, drawn fresh every time. Untimed, no hints, no feedback until the end; then a worked solution for every question.</p><p class="small">Quiz answers count toward mastery like practice does.</p><div class="m-actions"><button type="button" class="m-btn m-btn--primary" data-act="qzStart">Start the quiz</button></div></div><div class="stack g8"><span class="m-caption">Best score</span><p class="score">${best < 0 ? '–' : best + ' of 12'}</p>${hist.length ? `<span class="m-caption">Recent: ${hist.slice(0, 4).map(q => `${q.s}/12 on ${dateWord(q.d)}${q.legacy ? ' (first version)' : ''}`).join(' · ')}</span>` : '<span class="m-caption">No attempts yet.</span>'}</div></div>`;
+  }
+  if (qz.done) return qz.kind ? specialResultsHTML(qz) : quizResultsHTML(qz);
+  const st = qz.cards[qz.i], last = qz.i === qz.cards.length - 1;
+  return `<div class="col stack g24"><div class="stack g8"><span class="m-caption">${esc(SK[st.p.skill].sec.id)} ${esc(SK[st.p.skill].sec.title)} · question ${qz.i + 1} of ${qz.cards.length}</span><div class="track" style="height:6px"><i style="width:${(qz.i / qz.cards.length) * 100}%"></i></div></div>${cardHTML(st, SK[st.p.skill].title, 'qzcard')}<div class="m-actions"><button type="button" class="m-btn" data-act="qzBack"${qz.i ? '' : ' disabled'}>Back</button><button type="button" class="m-btn m-btn--primary" data-act="qzNext">${last ? 'Finish and see results' : 'Next question'}</button><button type="button" class="m-btn m-btn--quiet" data-act="qzQuit">Leave quiz</button></div></div>`;
+}
+function startQuiz() {
+  const ch = chOf(W.quizCh) || CH[0], cards = [], secs = ch.sections.map(sec => ({ sec, ids: shuffle(sec.skills), k: 0 }));
+  for (let i = 0; i < 12; i++) { const s = secs[i % secs.length]; cards.push(newCard(s.ids[s.k++ % s.ids.length], 'quiz')); }
+  const order = cards.map((c, i) => [ch.sections.findIndex(x => x.id === SK[c.p.skill].sec.id), i, c]).sort((a, b) => a[0] - b[0] || a[1] - b[1]).map(x => x[2]);
+  W.quiz = { ch: ch.num, cards: order, i: 0, done: false };
+}
+function finishQuiz() {
+  const qz = W.quiz, by = {};
+  if (qz.kind) {
+    qz.res = qz.cards.map(st => { const raw = st.p.kind === 'mc' ? st.sel : st.raw; const answered = raw != null && raw !== ''; const ok = answered && grade(st.p, raw); if (qz.kind === 'place') { if (ok) { record(st.p.skill, true, st.p.counts); sk(st.p.skill).seen = Math.max(sk(st.p.skill).seen, 1); } } else if (answered) record(st.p.skill, ok, st.p.counts); return ok; });
+    qz.score = sum(qz.res.map(Number)); qz.done = true; (P.quiz[qz.kind] = P.quiz[qz.kind] || []).push({ d: Date.now(), s: qz.score, n: qz.cards.length, b: {} }); P.quiz[qz.kind] = P.quiz[qz.kind].slice(-30); save(); return;
+  }
+  qz.res = qz.cards.map(st => { const raw = st.p.kind === 'mc' ? st.sel : st.raw; const answered = raw != null && raw !== ''; const ok = answered && grade(st.p, raw); if (answered) record(st.p.skill, ok, st.p.counts); return ok; });
+  qz.cards.forEach((st, i) => { const s = SK[st.p.skill].sec.id; by[s] = (by[s] || 0) + (qz.res[i] ? 1 : 0); });
+  qz.score = sum(qz.res.map(Number)); qz.by = by; qz.done = true;
+  const cid = chOf(qz.ch).id; (P.quiz[cid] = P.quiz[cid] || []).push({ d: Date.now(), s: qz.score, n: 12, b: by }); P.quiz[cid] = P.quiz[cid].slice(-30); save();
+}
+const missedIds = qz => [...new Set(qz.cards.filter((c, i) => !qz.res[i]).map(c => c.p.skill))];
+const practiceCount = qz => Math.max(8, Math.min(16, 2 * missedIds(qz).length));
+function startReview(ids, count, from) {
+  const order = shuffle(ids), q = []; for (let i = 0; i < count; i++) q.push(order[i % order.length]);
+  const queue = shuffle(q);
+  W.review = { stage: 'run', sel: new Set(ids), count, queue, i: 0, results: [], card: newCard(queue[0], 'review'), from };
+}
+function quizResultsHTML(qz) {
+  const yours = st => st.p.kind === 'mc' ? (st.sel == null ? 'No answer' : st.p.opts[st.sel]) : (st.raw || 'No answer');
+  const s = qz.score, qc = chOf(qz.ch), msg = s >= 10 ? `Strong result. Chapter ${qc.num} hangs together.` : s >= 7 ? 'A good base. Practise the weakest section, then retake.' : 'Worth another round of practice before retaking.';
+  return `<div class="two"><div class="stack g16"><span class="m-caption">Your score</span><p class="score">${s} of 12</p><p class="small">${msg}</p><div class="rows">${qc.sections.map(sec => { const n = qz.cards.filter(c => SK[c.p.skill].sec.id === sec.id).length; return `<div class="row"><a class="skill-link" href="#ch-${qc.num}">${esc(sec.id)} ${esc(sec.title)}</a><div class="track"><i style="width:${n ? ((qz.by[sec.id] || 0) / n) * 100 : 0}%"></i></div><span class="n">${qz.by[sec.id] || 0} / ${n}</span></div>`; }).join('')}</div><div class="m-actions">${missedIds(qz).length ? `<button type="button" class="m-btn m-btn--primary" data-act="qzPractice">Practise what I missed · ${practiceCount(qz)} problems</button><button type="button" class="m-btn" data-act="qzAgain">Take a new quiz</button>` : `<button type="button" class="m-btn m-btn--primary" data-act="qzAgain">Take a new quiz</button><a class="m-btn" href="#home">Back to this week</a>`}</div></div>
+    <div class="stack g8"><h2>Review</h2><ol class="review-list">${nota(qz.cards.map((st, i) => `<li class="stack g8"><span style="font:600 15px var(--font-sans);color:${qz.res[i] ? 'var(--correct)' : 'var(--incorrect)'}">${qz.res[i] ? '✓ Right' : '✗ Wrong'} · <span class="m-caption">${esc(SK[st.p.skill].title)}</span></span><div class="q">${st.p.q}</div>${st.p.table}<p class="small">Your answer: <b>${esc(yours(st))}</b>${qz.res[i] ? '' : `<br>Correct answer: <b>${esc(st.p.show)}</b>`}</p><details class="steps-d"><summary>Show steps</summary>${stepsHTML(st.p)}</details></li>`).join(''))}</ol></div></div>`;
+}
+
+/* ---- progress ---- */
+let resetArm = false;
+function progressHTML() {
+  const rowsFor = ch => ch.sections.map(sec => sec.skills.map(id => { const s = sk(id); return `<tr><td>${esc(SK[id].title)}</td><td>${LEVELS[level(id)]}${isFading(id) ? ' · fading' : ''}</td><td class="n">${counted(id).slice(-10).length ? `${counted(id).slice(-10).filter(x => x[1]).length} of ${counted(id).slice(-10).length}` : '–'}</td><td>${lastPractised(id) ? ago(lastPractised(id)) : '–'}</td><td>${s.due ? dateWord(s.due) : '–'}</td></tr>`; }).join('')).join('');
+  const hist = CH.flatMap(c => (P.quiz[c.id] || []).map(q => Object.assign({ c: c.num }, q))).sort((a, b) => b.d - a.d);
+  const tables = CH.map(c => { const st = chStats(c); return `<details class="steps-d"${st.started ? ' open' : ''}><summary>Chapter ${c.num} · ${esc(c.title)}<span class="m-caption sum-meta">${st.prof} of ${st.n} Proficient</span></summary><div class="m-scroll" style="margin-top:8px" data-label="Chapter ${c.num} skills table"><table class="m-table" style="width:100%"><thead><tr><th>Skill</th><th>Level</th><th class="n">Right of last 10</th><th>Practised</th><th>Next review</th></tr></thead><tbody>${rowsFor(c)}</tbody></table></div></details>`; }).join('');
+  return `<div class="two"><div class="stack g16"><h1>Progress</h1>${tables}
+    <h2 style="margin-top:16px">Quiz attempts</h2>${hist.length ? `<div class="m-scroll"><table class="m-table"><thead><tr><th>Date</th><th>Chapter</th><th class="n">Score</th></tr></thead><tbody>${hist.map(q => `<tr><td>${dateWord(q.d)}${q.legacy ? ' (first version)' : ''}</td><td>${q.c}</td><td class="n">${q.s} / 12</td></tr>`).join('')}</tbody></table></div>` : '<p class="m-caption">No quiz attempts yet.</p>'}
+    <div class="stack g8" style="margin-top:16px"><h2>Move your progress</h2><p class="small">Save your progress as a file, or load a file saved from the course on another site or device. Loading replaces what is here.</p>${W.imp ? `<p class="small">The file holds ${W.imp.n} answered problems, last active ${W.imp.d}. Replace the progress here with it?</p><div class="m-actions"><button type="button" class="m-btn m-btn--primary" data-act="impYes">Replace my progress</button><button type="button" class="m-btn" data-act="impNo">Cancel</button></div>` : `<div class="m-actions"><button type="button" class="m-btn" data-act="expProg">Save progress to a file</button><label class="m-btn" for="impfile">Load progress from a file</label><input id="impfile" type="file" accept="application/json,.json" class="vh"></div>`}${W.impErr ? `<p class="small" style="color:var(--incorrect)">${esc(W.impErr)}</p>` : ''}</div>
+    <div style="margin-top:16px">${resetArm ? `<p class="small">This clears all practice, reviews and quiz history. It cannot be undone.</p><div class="m-actions" style="margin-top:8px"><button type="button" class="m-btn" data-act="resetNo">Keep my progress</button><button type="button" class="m-btn m-btn--primary" data-act="resetYes">Yes, reset everything</button></div>` : `<button type="button" class="m-btn" data-act="resetArm">Reset progress</button>`}</div></div>
+    <div class="stack g8"><h2>The whole book</h2><p class="m-caption">${CH.length} of ${BOOK.length} chapters built. New chapters are added to this same page, so progress stays in one place.</p><ul class="road">${BOOK.map((t, i) => `<li><span>${i + 1}. ${t}</span><span class="m-caption">${CH.some(c => c.num === i + 1) ? 'Built' : 'Coming'}</span></li>`).join('')}</ul></div></div>`;
+}
+
+
+
+
+/* ---- applied activities ---- */
+const COURSE_URL = /^https?:$/.test(location.protocol) && !/claude|anthropic/.test(location.hostname) ? location.href.split('#')[0] : 'https://claude.ai/artifact/Q9oZaivgWvHJpWtxe2jGho';
+const actDone = n => (P.act && P.act[n]) || [];
+function actCsv(a) { const q = v => /[",\n]/.test(String(v)) ? `"${String(v).replace(/"/g, '""')}"` : String(v); return [a.cols.join(','), ...a.rows.map(r => a.cols.map(c => q(r[c])).join(','))].join('\n') + '\n'; }
+function actTable(a, rows) { return `<table class="m-table" style="width:100%"><thead><tr>${a.cols.map(c => `<th${typeof a.rows[0][c] === 'number' ? ' class="n"' : ''}>${esc(c)}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${a.cols.map(c => `<td${typeof r[c] === 'number' ? ' class="n"' : ''}>${typeof r[c] === 'number' && /usd|per_km/.test(c) ? fx(r[c], 2) : typeof r[c] === 'number' && /_km$|pct/.test(c) ? fx(r[c], 1) : esc(r[c])}</td>`).join('')}</tr>`).join('')}</tbody></table>`; }
+function actHTML(n) {
+  const a = window.ACTS && window.ACTS[n], ch = chOf(n); if (!a || !ch) return homeHTML();
+  const w = W.act && W.act.n === n ? W.act : (W.act = { n, st: {}, sim: null });
+  const done = actDone(n);
+  const sim = a.sim ? `<div class="stack g8"><div class="m-actions"><button type="button" class="m-btn" data-act="actSim">Draw 200 samples of ${a.sim.n}</button></div>${w.sim ? `<p class="small">Spread of the 200 sample means: <b>${fx(w.sim.sd, 3)}</b> USD. σ/√n = ${fx(a.sim.sig / Math.sqrt(a.sim.n), 3)}. Their average: ${fx(w.sim.m, 2)} (μ = ${fx(a.sim.mu, 2)}).</p>` : ''}</div>` : '';
+  const tasks = a.tasks.map((t, i) => {
+    const s = w.st[i] || (w.st[i] = { raw: '', sel: null, tries: 0, ok: done.includes(i) ? true : null });
+    const solved = s.ok === true, shown = solved || s.tries >= 2;
+    const input = t.opts ? `<div class="m-choices" role="group" aria-label="Answer choices">${t.opts.map((o, k) => { let cls = '', mark = ''; if (shown && k === t.ok) { cls = ' m-choice--correct'; mark = '<span class="m-mark">✓ Correct</span>'; } else if (shown && k === s.sel && k !== t.ok) { cls = ' m-choice--incorrect'; mark = '<span class="m-mark">✗ Your answer</span>'; } return `<button type="button" class="m-choice${cls}" data-act="actOpt" data-t="${i}" data-k="${k}" aria-pressed="${s.sel === k}"${shown ? ' disabled' : ''}><span>${esc(o)}</span>${mark}</button>`; }).join('')}</div>`
+      : `<div class="m-answer"><label class="m-caption" for="act-in-${i}">Your answer</label><input id="act-in-${i}" class="m-input act-in" data-t="${i}" inputmode="decimal" autocomplete="off" value="${esc(s.raw)}"${shown ? ' disabled' : ''}></div>`;
+    const ans = t.opts ? t.opts[t.ok] : fx(t.ans, t.dp);
+    const fb = solved ? `<div class="m-feedback m-feedback--correct"><b>✓ Right</b>${t.steps.map(esc).join('<br>')}</div>`
+      : s.tries >= 2 ? `<div class="m-feedback m-feedback--incorrect"><b>Answer: ${esc(ans)}</b>${t.steps.map(esc).join('<br>')}</div>`
+      : s.tries === 1 ? `<div class="m-feedback m-feedback--hint"><b>Not yet. Try again with this hint</b>${esc(t.hint || (t.steps[0] || ''))}</div>` : '';
+    return `<section class="m-question" id="act-${i}"><div><span class="m-skilltag">Task ${i + 1} of ${a.tasks.length}</span></div><div class="q"><p>${esc(t.q)}</p></div>${input}${fb}${shown ? '' : `<div class="m-actions"><button type="button" class="m-btn m-btn--primary" data-act="actCheck" data-t="${i}">${s.tries ? 'Check again' : 'Check'}</button></div>`}</section>`;
+  }).join('');
+  return nota(`<div class="stack g24"><div><a class="m-btn m-btn--quiet" href="#ch-${n}" style="padding-left:0">← Chapter ${n}</a></div><div class="two"><div class="stack g16"><div class="stack g8"><span class="m-caption">Applied activity · Chapter ${n} · sections ${esc(a.sec)}</span><h1>${esc(a.title)}</h1></div><p class="lead">${esc(a.intro)}</p><span class="m-caption">Practice dataset made for this course: the trips are simulated, not real records. ${done.length} of ${a.tasks.length} tasks done. Activities don't change skill levels.</span>
+    <div class="m-scroll" data-label="First rows of the data">${actTable(a, a.rows.slice(0, 8))}</div><details class="steps-d"><summary>Show all ${a.rows.length} rows</summary><div class="m-scroll" style="margin-top:8px;max-height:420px" data-label="All rows of the data">${actTable(a, a.rows)}</div></details>
+    <div class="m-actions"><button type="button" class="m-btn" data-act="actCsv">Download the CSV for Sheets</button><a class="m-btn m-btn--quiet" href="#card-${n}">Reference card</a></div><span class="m-caption">In Sheets: File, then Import, then upload the CSV. The hints name the Sheets function for each task.</span>${sim}</div>
+    <div class="stack g16">${tasks}</div></div></div>`);
+}
+function actClick(t, act) {
+  const n = W.act && W.act.n, a = window.ACTS[n]; if (!a) return;
+  if (act === 'actCsv') { saveFile(`ch${n}-activity.csv`, actCsv(a), 'text/csv', t); return; }
+  if (act === 'actSim') { const pop = a.sim.pop, means = []; for (let r = 0; r < 200; r++) { let s0 = 0; for (let k = 0; k < a.sim.n; k++) s0 += pop[Math.floor(Math.random() * pop.length)]; means.push(s0 / a.sim.n); } const m = means.reduce((x, y) => x + y, 0) / 200; W.act.sim = { m, sd: Math.sqrt(means.reduce((x, y) => x + (y - m) ** 2, 0) / 199) }; render(); return; }
+  const i = +t.dataset.t, task = a.tasks[i], s = W.act.st[i]; if (!task || !s) return;
+  if (act === 'actOpt') { s.sel = +t.dataset.k; render(); return; }
+  if (act === 'actCheck') {
+    let ok;
+    if (task.opts) { if (s.sel == null) return; ok = s.sel === task.ok; }
+    else { const el = $(`#act-in-${i}`); s.raw = el ? el.value.trim() : s.raw; const x = parseNum(s.raw); if (!x) { const el2 = $(`#act-in-${i}`); if (el2) { el2.setAttribute('aria-invalid', 'true'); el2.focus(); } return; } ok = Math.abs(x.v - task.ans) <= task.tol; }
+    if (ok) { s.ok = true; P.act = P.act || {}; P.act[n] = [...new Set([...(P.act[n] || []), i])].sort((p, q) => p - q); save(); } else s.tries++;
+    render(); const sec = $(`#act-${i}`); if (sec) sec.scrollIntoView({ block: 'nearest' });
+  }
+}
+/* ---- export and import progress ---- */
+function exportProgress(btn) { saveFile(`business-statistics-progress-${dayKey(Date.now())}.json`, JSON.stringify(P), 'application/json', btn); }
+
+/* ---- reference cards ---- */
+function cardViewHTML(n) {
+  const c = window.CARDS && window.CARDS[n], ch = chOf(n);
+  if (!c || !ch) return homeHTML();
+  return `<div class="col stack g24"><div><a class="m-btn m-btn--quiet" href="#ch-${n}" style="padding-left:0">← Chapter ${n}</a></div><div class="stack g8"><span class="m-caption">Reference card · Chapter ${n}</span><h1>${esc(ch.title)}</h1></div>
+    <section class="stack g8"><h2>When to use it</h2><p>${esc(c.when)}</p></section>
+    <section class="stack g8"><h2>The book's formula</h2>${fmlHTML(c.f, [])}</section>
+    <section class="stack g8"><h2>In Google Sheets</h2><div class="m-scroll"><table class="m-table" style="width:100%"><thead><tr><th>Formula</th><th>What it gives</th></tr></thead><tbody>${c.sheets.map(([a, b]) => `<tr><td><code>${esc(a)}</code></td><td>${esc(b)}</td></tr>`).join('')}</tbody></table></div>${c.bridge ? `<div class="m-feedback m-feedback--hint"><b>Bridge to the book</b>${esc(c.bridge)}</div>` : ''}</section>
+    <section class="stack g8"><h2>In BigQuery SQL</h2><pre class="sql" tabindex="0" aria-label="SQL pattern"><code>${esc(c.sql)}</code></pre><span class="m-caption">A pattern to adapt: replace the table and column names with your own.</span></section></div>`;
+}
+/* ---- placement checks and cumulative challenges ---- */
+const SPECIAL = { place: 'Placement check', mid: 'Mid-book challenge', book: 'Whole-book challenge' };
+function startSpecial(kind, chn) {
+  let ids = [], per = 1;
+  if (kind === 'place') { const c = chOf(chn), secs = c.sections.map(x => shuffle(x.skills)), all = chSkills(c); for (let i = 0; ids.length < Math.min(8, all.length) && i < 80; i++) { const sx = secs[i % secs.length], id = sx[Math.floor(i / secs.length) % sx.length]; if (!ids.includes(id)) ids.push(id); } }
+  else { const maxCh = kind === 'mid' ? 7 : 13, n = kind === 'mid' ? 12 : 15, pool = ORDER.filter(id => SK[id].ch.num <= maxCh); ids = shuffle(pool.filter(id => level(id) >= 2)).concat(shuffle(pool.filter(id => level(id) < 2))).slice(0, n); per = 2; }
+  const cards = []; ids.forEach(id => { for (let k = 0; k < per; k++) cards.push(newCard(id, 'quiz')); });
+  W.quiz = { kind, ch: chn || 0, cards: kind === 'place' ? cards : shuffle(cards), i: 0, done: false };
+}
+function specialIntroHTML(sp) {
+  if (sp.kind === 'place') { const c = chOf(sp.ch); return `<div class="col stack g16"><div><a class="m-btn m-btn--quiet" href="#ch-${c.num}" style="padding-left:0">← Chapter ${c.num}</a></div><h1>Placement check · Chapter ${c.num}</h1><p class="lead">Up to 8 questions across ${esc(c.title)}, one per skill. Each right answer counts like a quiz answer and skips that skill's try-first step. A wrong answer changes nothing.</p><div class="m-actions"><button type="button" class="m-btn m-btn--primary" data-act="spStart">Start the placement check</button></div></div>`; }
+  const mid = sp.kind === 'mid';
+  return `<div class="col stack g16"><div><a class="m-btn m-btn--quiet" href="#quiz" style="padding-left:0">← All quizzes</a></div><h1>${SPECIAL[sp.kind]}</h1><p class="lead">${mid ? '24 questions, two each on 12 skills from Chapters 1 to 7' : '30 questions, two each on 15 skills from the whole book'}, chosen from skills you have practised first. Untimed, no hints. Both answers count toward each skill's level: two right lifts it, two wrong lowers it, one of each leaves it about where it was.</p><div class="m-actions"><button type="button" class="m-btn m-btn--primary" data-act="spStart">Start the challenge</button></div></div>`;
+}
+function specialResultsHTML(qz) {
+  const per = {}; qz.cards.forEach((st, i) => { const id = st.p.skill; per[id] = per[id] || [0, 0]; per[id][1]++; if (qz.res[i]) per[id][0]++; });
+  const yours = st => st.p.kind === 'mc' ? (st.sel == null ? 'No answer' : st.p.opts[st.sel]) : (st.raw || 'No answer');
+  const verdict = ([r, n]) => qz.kind === 'place' ? (r ? '✓ Placed: try-first skipped' : 'Not placed') : r === n ? 'Both right' : r === 0 ? 'Both wrong' : 'One of each';
+  return `<div class="two"><div class="stack g16"><span class="m-caption">${SPECIAL[qz.kind]}${qz.kind === 'place' ? ` · Chapter ${qz.ch}` : ''}</span><p class="score">${qz.score} of ${qz.cards.length}</p><ul class="m-skills">${Object.keys(per).map(id => `<li class="m-skill"><a class="m-skill-name skill-link" href="#skill-${id}">${esc(SK[id].title)}</a><span class="m-caption">${verdict(per[id])}</span><span class="m-skill-meta">${meter(level(id))}</span></li>`).join('')}</ul><div class="m-actions">${qz.kind === 'place' ? `<a class="m-btn m-btn--primary" href="#ch-${qz.ch}">Back to Chapter ${qz.ch}</a>` : `<a class="m-btn m-btn--primary" href="#home">Back to this week</a>`}</div></div>
+    <div class="stack g8"><h2>Review</h2><ol class="review-list">${nota(qz.cards.map((st, i) => `<li class="stack g8"><span style="font:600 15px var(--font-sans);color:${qz.res[i] ? 'var(--correct)' : 'var(--incorrect)'}">${qz.res[i] ? '✓ Right' : '✗ Wrong'} · <span class="m-caption">${esc(SK[st.p.skill].title)}</span></span><div class="q">${st.p.q}</div>${st.p.table}<p class="small">Your answer: <b>${esc(yours(st))}</b>${qz.res[i] ? '' : `<br>Correct answer: <b>${esc(st.p.show)}</b>`}</p><details class="steps-d"><summary>Show steps</summary>${stepsHTML(st.p)}</details></li>`).join(''))}</ol></div></div>`;
+}
+
+/* ---- today's session ---- */
+function avgSecPerAnswer() {
+  const ts = ORDER.flatMap(id => sk(id).h.map(x => x[0])).sort((a, b) => a - b);
+  if (ts.length < 30) return 75;
+  const gaps = []; for (let i = 1; i < ts.length; i++) { const g = (ts[i] - ts[i - 1]) / 1000; if (g > 5 && g < 600) gaps.push(g); }
+  if (gaps.length < 20) return 75; gaps.sort((a, b) => a - b); return Math.max(30, Math.min(240, gaps[Math.floor(gaps.length / 2)]));
+}
+function planSession() {
+  const t = avgSecPerAnswer(), target = (P.plan.len || 35) * 60;
+  const practised = ORDER.filter(id => sk(id).h.length);
+  let warmIds = fadingSkills(); if (!warmIds.length) warmIds = practised.filter(id => level(id) >= 3).sort((a, b) => lastPractised(a) - lastPractised(b));
+  const warm = []; for (let i = 0; i < Math.min(4, warmIds.length * 2); i++) warm.push(warmIds[i % warmIds.length]);
+  const newId = nextSkill(), newSec = newId ? Math.min(20 * 60, Math.max(8 * 60, target - warm.length * t - 3 * t)) : 0;
+  let cands = practised.filter(id => level(id) >= 3 && id !== newId); if (cands.length < 2) cands = practised.filter(id => id !== newId);
+  const mixedN = cands.length ? Math.max(3, Math.min(24, Math.round((target - warm.length * t - newSec) / t))) : 0;
+  const order = shuffle(cands), mixed = []; for (let i = 0; i < mixedN; i++) mixed.push(order[i % order.length]);
+  return { warm, newId, mixed: shuffle(mixed), mins: Math.max(5, Math.round((warm.length * t + newSec + mixed.length * t) / 60)) };
+}
+const sessToday = () => P.sess && P.sess.d === dayKey(Date.now()) ? P.sess : null;
+function startSession() {
+  const pl = planSession();
+  P.sess = { d: dayKey(Date.now()), t0: Date.now(), stage: pl.warm.length ? 'warm' : pl.newId ? 'new' : 'mixed', warm: pl.warm, newId: pl.newId, mixed: pl.mixed, i: 0, ok: 0, n: 0 };
+  if (!pl.warm.length && !pl.newId && !pl.mixed.length) P.sess.stage = 'done';
+  save(); W.sess = null;
+}
+function sessAdvance() { const ss = P.sess; ss.i = 0; ss.stage = ss.stage === 'warm' ? (ss.newId ? 'new' : 'mixed') : ss.stage === 'new' ? 'mixed' : 'done'; if (ss.stage === 'mixed' && !ss.mixed.length) ss.stage = 'done'; save(); W.sess = null; }
+const capFirst = t => t.charAt(0).toUpperCase() + t.slice(1);
+function sessionBlock() {
+  const ss = sessToday();
+  if (ss && ss.stage !== 'done') return `<section class="block stack g12"><span class="m-caption">Today's session</span><h2>Pick up where you left off</h2><p class="small">You stopped in the ${ss.stage === 'warm' ? 'warm-up' : ss.stage === 'new' ? 'new skill' : 'mixed practice'}. Progress is saved, on this device or your other one.</p><div class="m-actions"><a class="m-btn m-btn--primary" href="#session">Resume today's session</a></div></section>`;
+  if (ss) return `<section class="block stack g8"><span class="m-caption">Today's session</span><h2>Done for today</h2><p class="small">${ss.n} answers, ${ss.ok} right on the first try. Anything more is a bonus.</p></section>`;
+  const pl = planSession(); if (!pl.warm.length && !pl.newId && !pl.mixed.length) return '';
+  const bits = [pl.warm.length ? `a ${pl.warm.length}-problem warm-up review` : '', pl.newId ? `the new skill “${esc(SK[pl.newId].title)}”` : '', pl.mixed.length ? `${pl.mixed.length} mixed problems from skills you know` : ''].filter(Boolean);
+  return `<section class="block stack g12"><span class="m-caption">Today's session</span><h2>About ${pl.mins} minutes</h2><p class="small">${capFirst(bits.join(', then '))}.</p><div class="m-actions"><button type="button" class="m-btn m-btn--primary" data-act="sessStart">Start today's session</button></div></section>`;
+}
+function sessParts(ss) { return [['warm', 'Warm-up review'], ['new', 'New skill'], ['mixed', 'Mixed practice']].filter(([k]) => k === 'warm' ? ss.warm.length : k === 'new' ? ss.newId : ss.mixed.length); }
+function sessionHTML() {
+  const ss = sessToday();
+  if (!ss) return `<div class="col stack g16"><h1>Today's session</h1><p class="lead">No session started today.</p><div class="m-actions"><button type="button" class="m-btn m-btn--primary" data-act="sessStart">Start today's session</button><a class="m-btn" href="#home">Back to this week</a></div></div>`;
+  const parts = sessParts(ss), idx = parts.findIndex(([k]) => k === ss.stage);
+  const bar = `<ol class="sess-parts" aria-label="Session parts">${parts.map(([k, t], i) => `<li class="${ss.stage === 'done' || i < idx ? 'done' : i === idx ? 'now' : ''}"${i === idx ? ' aria-current="step"' : ''}>${ss.stage === 'done' || i < idx ? '✓ ' : ''}${t}</li>`).join('')}</ol>`;
+  const head = `<div class="stack g8"><span class="m-caption">Today's session${idx >= 0 ? ` · part ${idx + 1} of ${parts.length}` : ''}</span>${bar}</div>`;
+  if (ss.stage === 'done') return `<div class="col stack g24">${head}<h1>Session done</h1><p class="lead">${ss.n} answers, ${ss.ok} right on the first try.${ss.newId ? ` New skill: ${esc(SK[ss.newId].title)}, now ${LEVELS[level(ss.newId)]}.` : ''}</p><div class="m-actions"><a class="m-btn m-btn--primary" href="#home">Back to this week</a></div></div>`;
+  if (ss.stage === 'new') { const id = ss.newId, pr = level(id) >= 3; return `<div class="col stack g24">${head}<h1>${esc(SK[id].title)}</h1><p class="lead">${pr ? 'Proficient already, so you can move on to mixed practice.' : 'Work through the skill until it reaches Proficient, or about 12 problems. The banner at the top of the skill brings you back.'}</p><div class="m-actions"><a class="m-btn${pr ? '' : ' m-btn--primary'}" href="#skill-${id}">${pr ? 'Practise it more' : 'Start the skill'}</a><button type="button" class="m-btn${pr ? ' m-btn--primary' : ''}" data-act="sessNext">Go to mixed practice</button></div></div>`; }
+  const q = ss.stage === 'warm' ? ss.warm : ss.mixed;
+  if (ss.i >= q.length) { sessAdvance(); return sessionHTML(); }
+  const w = W.sess || (W.sess = { card: newCard(q[ss.i], 'review') });
+  const label = (ss.stage === 'mixed' ? 'Mixed on purpose · ' : 'Warm-up · ') + SK[w.card.p.skill].title;
+  return `<div class="col stack g24">${head}<div class="stack g8"><span class="m-caption">Problem ${ss.i + 1} of ${q.length}${ss.stage === 'mixed' ? '. Mixing skills feels harder; that is what makes them stick.' : ''}</span><div class="track" style="height:6px"><i style="width:${(ss.i / q.length) * 100}%"></i></div></div>${cardHTML(w.card, label, 'sscard')}<div class="m-actions"><button type="button" class="m-btn m-btn--quiet" data-act="sessNext">Skip to the next part</button><button type="button" class="m-btn m-btn--quiet" data-act="sessEnd">End the session</button></div></div>`;
+}
+function sessionClick(t, act) {
+  if (act === 'sessStart') { startSession(); render(); return; }
+  const ss = sessToday(); if (!ss) return;
+  if (act === 'sessNext') { sessAdvance(); render(); window.scrollTo({ top: 0 }); return; }
+  if (act === 'sessEnd') { ss.stage = 'done'; save(); render(); return; }
+  const w = W.sess; if (!w) return; const st = w.card;
+  if (cardCommon(st, t, act)) return;
+  if (act === 'check') { const was = st.stage; if (checkCard(st, $('#view'))) { if (was === 'answer') { ss.n++; if (st.firstOk) ss.ok++; save(); } render(); const nb = $('#view .m-actions .m-btn--primary'); if (nb) nb.focus({ preventScroll: true }); } return; }
+  if (act === 'next' || act === 'twin') { ss.i++; save(); W.sess = null; render(); const f = $('#sscard input.m-input, #sscard .m-choice'); if (f) f.focus({ preventScroll: true }); }
+}
+function sessBanner(id) {
+  const ss = sessToday(); if (!ss || ss.stage !== 'new' || ss.newId !== id) return '';
+  const pr = level(id) >= 3;
+  return `<div class="sess-banner"><span>Today's session · new skill${pr ? ' · Proficient reached' : ''}</span><a class="m-btn${pr ? ' m-btn--primary' : ''}" href="#session">${pr ? 'Go to mixed practice' : 'Back to the session'}</a></div>`;
+}
+/* ---- calendar file ---- */
+function icsFile() {
+  const BY = ['SU', 'MO', 'TU', 'WE', 'TH', 'FR', 'SA'], days = P.plan.days.slice().sort((a, b) => a - b);
+  const [hh, mm] = (P.plan.time || '19:00').split(':').map(Number), now = new Date();
+  let d = new Date(now.getFullYear(), now.getMonth(), now.getDate(), hh, mm);
+  for (let k = 0; k < 8 && !(days.includes(d.getDay()) && d > now); k++) d = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1, hh, mm);
+  const pad = n => String(n).padStart(2, '0'), loc = x => `${x.getFullYear()}${pad(x.getMonth() + 1)}${pad(x.getDate())}T${pad(x.getHours())}${pad(x.getMinutes())}00`, u = new Date();
+  const stamp = `${u.getUTCFullYear()}${pad(u.getUTCMonth() + 1)}${pad(u.getUTCDate())}T${pad(u.getUTCHours())}${pad(u.getUTCMinutes())}00Z`;
+  return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Business Statistics course//EN', 'CALSCALE:GREGORIAN', 'BEGIN:VEVENT', `UID:ibs2e-study-${u.getTime()}@course`, `DTSTAMP:${stamp}`, `DTSTART:${loc(d)}`, `DURATION:PT${P.plan.len || 35}M`, `RRULE:FREQ=WEEKLY;BYDAY=${days.map(x => BY[x]).join(',')}`, "SUMMARY:Business statistics: today's session", `DESCRIPTION:Open the course and start today's session. ${COURSE_URL}`, 'END:VEVENT', 'END:VCALENDAR'].join('\r\n') + '\r\n';
+}
+let DL = null; try { if (window.claude && window.claude.use) window.claude.use('downloads').then(d => { DL = d; }).catch(() => {}); } catch (e) {}
+async function saveFile(filename, data, type, btn) {
+  if (DL) { try { await DL.save({ filename, data }); flash(btn, 'Saved'); } catch (e) { flash(btn, 'Not saved'); } return; }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([data], { type })); a.download = filename; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+}
+function flash(btn, t) { if (!btn) return; const o = btn.textContent; btn.textContent = t; setTimeout(() => { btn.textContent = o; }, 1800); }
+function downloadIcs(btn) { saveFile('business-statistics-study.ics', icsFile(), 'text/calendar', btn); }
+/* ---- your week ---- */
+function weekCard() {
+  const ws = weekStart();
+  if (!P.wk || P.wk.s !== ws) {
+    let prev = null;
+    if (P.wk && P.wk.s) { const s0 = P.wk.s; let sess = 0, ans = 0; for (let i = 0; i < 7; i++) { const n = P.days[dayKey(s0 + i * DAY + 3600e3)] || 0; ans += n; if (n >= 5) sess++; } prev = { s: s0, sess, ans, up: ORDER.filter(id => level(id) > (P.wk.lv[id] || 0)).length }; }
+    const lv = {}; ORDER.forEach(id => { const l = level(id); if (l) lv[id] = l; });
+    P.wk = { s: ws, lv, seen: 0, prev }; save();
+  }
+  const pv = P.wk.prev; if (!pv || !pv.ans || P.wk.seen === ws) return '';
+  const due = ORDER.filter(id => sk(id).due && sk(id).due < ws + 7 * DAY).length;
+  return `<section class="block stack g8"><span class="m-caption">Your week</span><h2>Last week: ${pv.sess} session${pv.sess === 1 ? '' : 's'}</h2><p class="small">${pv.ans} answers and ${pv.up} skill${pv.up === 1 ? '' : 's'} levelled up. ${due} review${due === 1 ? '' : 's'} come${due === 1 ? 's' : ''} due this week.</p><div class="m-actions"><button type="button" class="m-btn" data-act="wkSeen">Got it</button></div></section>`;
+}
+/* ---- why prompts ---- */
+function whyBlock(w) {
+  const list = window.WHY && window.WHY[w.id]; if (!list) return '';
+  const y = w.why || (w.why = { k: Math.floor(Math.random() * list.length), opts: null, sel: null, done: false, text: '', cmp: false, self: '' });
+  const it = list[y.k]; if (!y.opts) y.opts = shuffle([it.ok, ...it.bad]);
+  const ans = y.opts.indexOf(it.ok);
+  const choices = `<div class="m-choices" role="group" aria-label="Reasons">${y.opts.map((o, i) => { let cls = '', mark = ''; if (y.done) { if (i === ans) { cls = ' m-choice--correct'; mark = '<span class="m-mark">✓ The reason</span>'; } else if (i === y.sel) { cls = ' m-choice--incorrect'; mark = '<span class="m-mark">✗ Your pick</span>'; } } return `<button type="button" class="m-choice${cls}" data-act="whyOpt" data-i="${i}" aria-pressed="${y.sel === i}"${y.done ? ' disabled' : ''}><span>${esc(o)}</span>${mark}</button>`; }).join('')}</div>`;
+  const fb = y.done ? `<div class="m-feedback m-feedback--${y.sel === ans ? 'correct' : 'incorrect'}"><b>${y.sel === ans ? '✓ Right' : 'Not quite'}</b>${esc(it.model)}</div>` : `<div class="m-actions"><button type="button" class="m-btn" data-act="whyCheck"${y.sel == null ? ' disabled' : ''}>Check</button></div>`;
+  const write = `<details class="steps-d"${y.cmp || y.text ? ' open' : ''}><summary>Or write it, then compare</summary><div class="stack g8" style="margin-top:8px"><label class="m-caption" for="whytext">In your own words, why?</label><textarea id="whytext" class="m-input why-text" rows="3">${esc(y.text)}</textarea><div class="m-actions"><button type="button" class="m-btn" data-act="whyCompare">Compare with the book</button></div>${y.cmp ? `<div class="m-feedback m-feedback--hint"><b>The book's reason</b>${esc(it.model)}</div><div class="chips" role="group" aria-label="How close were you?">${['Matched', 'Partly', 'Missed'].map(t => `<button type="button" class="chip" data-act="whySelf" data-v="${t}" aria-pressed="${y.self === t}">${t}</button>`).join('')}</div><span class="m-caption">Self-marks are for you only and never count toward mastery.</span>` : ''}</div></details>`;
+  return nota(`<section class="block stack g12"><span class="m-caption">Check why it works</span><p class="q" style="display:block">${esc(it.q)}</p>${choices}${fb}${write}</section>`);
+}
+function whyCard(id) {
+  const list = window.WHY[id], it = list[Math.floor(Math.random() * list.length)];
+  const p = mc({ q: `<p>${esc(it.q)}</p>`, ok: it.ok, bad: it.bad, steps: [esc(it.model)], hint: 'Think about what that step does in the method.', hint2: 'Open “Review the explanation” above for the book’s reasoning.' });
+  p.skill = id; return { p, mode: 'practice', stage: 'answer', sel: null, raw: '', hints: 0, firstOk: null, retryOk: null, msg: '', why: true };
+}
+
+/* ---------- widgets inside explanations ---------- */
+const sim = { pts: [], n: 0 };
+function runSim(N) { let h = 0; const pts = [], step = Math.max(1, Math.floor(N / 300)); for (let i = 1; i <= N; i++) { if (Math.random() < 0.5) h++; if (i <= 20 || i % step === 0 || i === N) pts.push([i, h / i]); } sim.pts = pts; sim.n = N; $$('[data-sim]').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.sim === N))); const o = $('#simout'); if (o) o.textContent = `After ${fx(N)} tosses: ${fx(h)} heads, a fraction of ${fx(h / N, 3)}. The expected probability of heads is 0.5.`; drawSim(); }
+function drawSim() {
+  const s = $('#simsvg'); if (!s) return; const W2 = s.clientWidth, H = s.clientHeight; if (!W2 || !H || !sim.n) return;
+  const m = { l: 36, r: 16, t: 14, b: 34 }, iw = W2 - m.l - m.r, ih = H - m.t - m.b, N = Math.max(10, sim.n);
+  const X = i => m.l + (Math.log10(i) / Math.log10(N)) * iw, Y = v => m.t + (1 - v) * ih;
+  const ticks = [1, 10, 100, 1000, 10000].filter(t => t <= N); const [li, lv] = sim.pts[sim.pts.length - 1];
+  s.innerHTML = `${[0, 0.5, 1].map(v => `<line x1="${m.l}" x2="${W2 - m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="${v === 0.5 ? 'var(--chart-context)' : 'var(--rule)'}"/><text x="${m.l - 6}" y="${Y(v) + 4}" text-anchor="end">${v}</text>`).join('')}${ticks.map(t => `<text x="${X(t)}" y="${H - m.b + 18}" text-anchor="${t === 1 ? 'start' : t === N ? 'end' : 'middle'}">${W2 < 520 && t >= 1000 ? t / 1000 + 'k' : fx(t)}</text>`).join('')}<text x="${W2 - m.r}" y="${H - 4}" text-anchor="end">Tosses (log scale)</text><polyline points="${sim.pts.map(([i, v]) => X(i).toFixed(1) + ',' + Y(v).toFixed(1)).join(' ')}" fill="none" stroke="var(--chart-main)" stroke-width="2"/><circle cx="${X(li)}" cy="${Y(lv)}" r="4" fill="var(--chart-main)"/><text x="${X(li) - 8}" y="${Y(lv) + (lv >= 0.5 ? -10 : 20)}" text-anchor="end" style="fill:var(--ink);font-weight:600">${fx(lv, 3)}</text>`;
+}
+const simRO = new ResizeObserver(() => drawSim());
+const DPAT = ['EECEBECECE', 'CEBCECEBCE', 'EBCEECEBCE', 'ECECEBCECE', 'EEBECEEBCE', 'CEECBECBEC'];
+const DRV = DPAT.flatMap((p, d) => [...p].map(c => ({ d, c })));
+let meth = 'srs', selSet = new Set();
+function sampleDots() {
+  const idx = DRV.map((_, i) => i); let s = [], note = '';
+  if (meth === 'srs') { s = shuffle(idx).slice(0, 12); note = 'Simple random: 12 drivers drawn by lottery from all 60.'; }
+  if (meth === 'str') { const want = { E: 6, C: 4, B: 2 }; for (const k of 'ECB') s.push(...shuffle(idx.filter(i => DRV[i].c === k)).slice(0, want[k])); note = 'Stratified: 20% of each tariff class, picked at random within the class.'; }
+  if (meth === 'clu') { const ds = shuffle([0, 1, 2, 3, 4, 5]).slice(0, 2).sort(); s = idx.filter(i => ds.includes(DRV[i].d)); note = `Cluster: districts ${ds[0] + 1} and ${ds[1] + 1} at random, everyone in them.`; }
+  if (meth === 'sys') { const st = R(0, 4); for (let k = 0; k < 12; k++) s.push(st + 5 * k); note = `Systematic: random start at driver ${st + 1}, then every 5th.`; }
+  if (meth === 'con') { s = idx.slice(0, 12); note = 'Convenience: the first 12 on the list, the most readily available. Four districts are never seen.'; }
+  selSet = new Set(s); const cnt = { E: 0, C: 0, B: 0 }; s.forEach(i => cnt[DRV[i].c]++);
+  const cap = $('#dcap'); if (cap) cap.textContent = `${note} Picked ${s.length}: ${cnt.E} Economy, ${cnt.C} Comfort, ${cnt.B} Business.`;
+  $$('[data-m]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.m === meth)));
+  const el = $('#dists'); if (el) el.innerHTML = [0, 1, 2, 3, 4, 5].map(d => `<div class="dist"><span class="m-caption">District ${d + 1}</span><div class="dd">${DRV.map((x, i) => x.d === d ? `<span class="dot ${x.c}${selSet.has(i) ? ' sel' : ''}" title="${x.c === 'E' ? 'Economy' : x.c === 'C' ? 'Comfort' : 'Business'}">${x.c}</span>` : '').join('')}</div></div>`).join('');
+}
+function afterRender() {
+  $$('#view .m-scroll').forEach(el => { if (el.scrollWidth > el.clientWidth + 1 || el.scrollHeight > el.clientHeight + 1) { el.tabIndex = 0; el.setAttribute('role', 'region'); el.setAttribute('aria-label', el.dataset.label || 'Scrollable table'); } });
+  const svg = $('#simsvg'); if (svg) { simRO.disconnect(); simRO.observe(svg); runSim(sim.n || 4000); }
+  if ($('#dists')) sampleDots();
+  const rc = $('.recap'); if (rc) rc.open = window.innerWidth >= 960;
+}
+
+/* ---------- events ---------- */
+document.addEventListener('click', e => {
+  const t = e.target.closest('button, [data-act]'); if (!t || !t.closest('#view')) return;
+  const act = t.dataset.act;
+  if (t.dataset.day != null) { const d = +t.dataset.day, days = P.plan.days; P.plan.days = days.includes(d) ? days.filter(x => x !== d) : days.concat(d).sort((x, y) => x - y); if (!P.plan.days.length) P.plan.days = [d]; save(); render(); const pl = $('#plan'); if (pl) pl.open = true; return; }
+  if (t.dataset.sim) { runSim(+t.dataset.sim); return; }
+  if (t.dataset.m) { meth = t.dataset.m; sampleDots(); return; }
+  if (t.id === 'redraw') { sampleDots(); return; }
+  if (t.dataset.step) { const w = W.skill; w.step = t.dataset.step; if (w.step === 'practice') { sk(w.id).seen = Math.max(sk(w.id).seen, 2); save(); } render(); window.scrollTo({ top: 0 }); return; }
+  if (t.dataset.count) { W.review.count = +t.dataset.count; render(); return; }
+  if (t.dataset.len) { P.plan.len = +t.dataset.len; save(); render(); const pl = $('#plan'); if (pl) pl.open = true; return; }
+  if (act === 'ics') { downloadIcs(t); return; }
+  if (act === 'wkSeen') { P.wk.seen = weekStart(); save(); render(); return; }
+  if (act === 'sessStart' && V.name !== 'session') { startSession(); location.hash = 'session'; return; }
+  if (V.name === 'session') return sessionClick(t, act);
+  if (V.name === 'act') return actClick(t, act);
+  if (act === 'expProg') { exportProgress(t); return; }
+  if (act === 'impYes' && W.imp) { P = W.imp.p; W.imp = null; save(); render(); return; }
+  if (act === 'impNo') { W.imp = null; render(); return; }
+  if (V.name === 'skill') return skillClick(t, act);
+  if (V.name === 'review') return reviewClick(t, act);
+  if (V.name === 'quiz') return quizClick(t, act);
+  if (V.name === 'progress') { if (act === 'resetArm') { resetArm = true; render(); } if (act === 'resetNo') { resetArm = false; render(); } if (act === 'resetYes') { resetArm = false; P = blank(); P.t = Date.now(); save(); W.review = null; W.quiz = null; render(); } }
+});
+document.addEventListener('toggle', () => afterScroll(), true);
+function afterScroll() { $$('#view .m-scroll').forEach(el => { if ((el.scrollWidth > el.clientWidth + 1 || el.scrollHeight > el.clientHeight + 1) && !el.hasAttribute('tabindex')) { el.tabIndex = 0; el.setAttribute('role', 'region'); el.setAttribute('aria-label', el.dataset.label || 'Scrollable table'); } }); }
+document.addEventListener('change', e => { const tm = e.target.closest('#studytime'); if (tm && /^\d\d:\d\d$/.test(tm.value)) { P.plan.time = tm.value; save(); } });
+document.addEventListener('input', e => { const ta = e.target.closest('#whytext'); if (ta && W.skill && W.skill.why) W.skill.why.text = ta.value; });
+document.addEventListener('change', e => { const cb = e.target.closest('[data-rv]'); if (cb && W.review) { cb.checked ? W.review.sel.add(cb.dataset.rv) : W.review.sel.delete(cb.dataset.rv); render(); } });
+document.addEventListener('input', e => { const inp = e.target.closest('input.m-input'); if (!inp) return; const st = activeCard(); if (st) st.raw = inp.value; });
+document.addEventListener('keydown', e => { if (e.key !== 'Enter') return; const inp = e.target.closest('input.m-input'); if (!inp) return; e.preventDefault(); if (inp.classList.contains('act-in')) { const b = $(`#view [data-act="actCheck"][data-t="${inp.dataset.t}"]`); if (b) b.click(); return; } const b = $('#view [data-act="check"], #view [data-act="exCheck"], #view [data-act="qzNext"]'); if (b) b.click(); });
+document.addEventListener('input', e => { const inp = e.target.closest('input.act-in'); if (inp && W.act && W.act.st[inp.dataset.t]) W.act.st[inp.dataset.t].raw = inp.value; });
+document.addEventListener('change', e => {
+  const f = e.target.closest('#impfile'); if (!f || !f.files || !f.files[0]) return;
+  const rd = new FileReader();
+  rd.onload = () => { let o = null; try { o = norm(JSON.parse(String(rd.result))); } catch (err) { o = null; } if (!o) { W.impErr = 'That file is not a progress file from this course.'; W.imp = null; } else { W.impErr = ''; const n0 = ORDER.reduce((x, id) => x + ((o.skills[id] && o.skills[id].h.length) || 0), 0); const last = Math.max(0, ...ORDER.map(id => o.skills[id] && o.skills[id].h.length ? o.skills[id].h[o.skills[id].h.length - 1][0] : 0)); W.imp = { p: o, n: n0, d: last ? dateWord(last) : 'never' }; } render(); };
+  rd.readAsText(f.files[0]);
+});
+function activeCard() {
+  if (V.name === 'skill') { const w = W.skill; return w.step === 'try' ? w.tryCard : w.step === 'example' ? w.exCard : w.step === 'practice' ? w.card : null; }
+  if (V.name === 'review' && W.review && W.review.stage === 'run') return W.review.card;
+  if (V.name === 'session' && W.sess) return W.sess.card;
+  if (V.name === 'quiz' && W.quiz && !W.quiz.done) return W.quiz.cards[W.quiz.i];
+  return null;
+}
+function cardCommon(st, t, act) {
+  if (act === 'opt') { st.sel = +t.dataset.i; render(); const f = $('#view [data-act="check"], #view [data-act="exCheck"]'); if (f) f.focus({ preventScroll: true }); return true; }
+  if (act === 'hint') { st.hints = Math.min(2, st.hints + 1); render(); return true; }
+  if (act === 'pic') { st.pic = true; if (st.stage === 'answer') st.hints = Math.max(1, st.hints); render(); return true; }
+  if (act === 'solution') { st.stage = 'wrong2'; render(); return true; }
+  return false;
+}
+function skillClick(t, act) {
+  const w = W.skill;
+  if (act === 'toExplain') { w.step = 'explain'; sk(w.id).seen = Math.max(sk(w.id).seen, 1); save(); render(); window.scrollTo({ top: 0 }); return; }
+  if (act === 'toExample') { w.step = 'example'; render(); window.scrollTo({ top: 0 }); return; }
+  if (act === 'toPractice') { w.step = 'practice'; sk(w.id).seen = 2; save(); render(); window.scrollTo({ top: 0 }); return; }
+  const st = activeCard(); if (!st) return;
+  if (cardCommon(st, t, act)) return;
+  if (act === 'check') { if (checkCard(st, $('#view'))) { render(); const nb = $('#view .m-actions .m-btn--primary'); if (nb) nb.focus({ preventScroll: true }); } return; }
+  if (act === 'exCheck') { const ok = checkExample(st); if (ok != null) render(); return; }
+  if (act === 'whyOpt') { w.why.sel = +t.dataset.i; render(); return; }
+  if (act === 'whyCheck') { if (w.why.sel != null) { w.why.done = true; render(); } return; }
+  if (act === 'whyCompare') { const ta = $('#whytext'); w.why.text = ta ? ta.value : w.why.text; w.why.cmp = true; render(); const d = $('#view details[open] .m-feedback--hint'); if (d) d.scrollIntoView({ block: 'nearest' }); return; }
+  if (act === 'whySelf') { w.why.self = t.dataset.v; render(); return; }
+  if (act === 'next' || act === 'twin') { w.card = act === 'next' && window.WHY && window.WHY[w.id] && level(w.id) >= 3 && !w.whyPracticed && !(w.card && w.card.why) ? (w.whyPracticed = true, whyCard(w.id)) : newCard(w.id, 'practice'); render(); const f = $('#pcard input.m-input, #pcard .m-choice'); if (f) f.focus({ preventScroll: true }); if (window.innerWidth < 960) $('#pcard').scrollIntoView({ block: 'start' }); }
+}
+function checkExample(st) {
+  const p = st.p; let raw;
+  if (p.kind === 'mc') { if (st.sel == null) return null; raw = st.sel; } else { const inp = $('#view input.m-input'); raw = (inp ? inp.value : '').trim(); st.raw = raw; if (!raw || parseNum(raw) == null) return null; }
+  st.firstOk = grade(p, raw); st.stage = 'done'; return st.firstOk;
+}
+function reviewClick(t, act) {
+  const r = W.review;
+  if (act === 'rvStart') { const ids = shuffle([...r.sel]); const q = []; for (let i = 0; i < r.count; i++) q.push(ids[i % ids.length]); r.queue = shuffle(q); r.i = 0; r.results = []; r.stage = 'run'; r.card = newCard(r.queue[0], 'review'); render(); window.scrollTo({ top: 0 }); return; }
+  if (act === 'rvQuit') { r.stage = r.results.length ? 'end' : 'pick'; render(); return; }
+  if (act === 'rvAgain') { W.review = null; render(); return; }
+  if (r.stage !== 'run') return;
+  const st = r.card; if (cardCommon(st, t, act)) return;
+  if (act === 'check') { const was = st.stage; if (checkCard(st, $('#view'))) { if (was === 'answer') r.results.push({ id: st.p.skill, ok: st.firstOk }); render(); const nb = $('#view .m-actions .m-btn--primary'); if (nb) nb.focus({ preventScroll: true }); } return; }
+  if (act === 'next' || act === 'twin') { r.i++; if (r.i >= r.queue.length) { r.stage = 'end'; render(); window.scrollTo({ top: 0 }); return; } r.card = newCard(r.queue[r.i], 'review'); render(); const f = $('#rvcard input.m-input, #rvcard .m-choice'); if (f) f.focus({ preventScroll: true }); }
+}
+function quizClick(t, act) {
+  if (act === 'spStart') { startSpecial(W.special.kind, W.special.ch); render(); window.scrollTo({ top: 0 }); return; }
+  if (act === 'qzStart' || act === 'qzAgain') { startQuiz(); render(); window.scrollTo({ top: 0 }); return; }
+  const qz = W.quiz; if (!qz) return;
+  if (act === 'qzQuit') { W.quiz = null; render(); return; }
+  if (act === 'qzPractice' && qz.done) { startReview(missedIds(qz), practiceCount(qz), 'quiz'); location.hash = 'review'; return; }
+  const st = qz.cards[qz.i];
+  if (act === 'opt') { st.sel = +t.dataset.i; render(); return; }
+  const inp = $('#view input.m-input'); if (inp) st.raw = inp.value.trim();
+  if (act === 'qzBack') { qz.i = Math.max(0, qz.i - 1); render(); return; }
+  if (act === 'qzNext') { if (qz.i === qz.cards.length - 1) { finishQuiz(); render(); window.scrollTo({ top: 0 }); } else { qz.i++; render(); const f = $('#view input.m-input, #view .m-choice'); if (f) f.focus({ preventScroll: true }); } }
+}
+
+/* ---------- routing ---------- */
+function route() {
+  const h = location.hash.slice(1);
+  if (h.startsWith('skill-') && SK[h.slice(6)]) { const id = h.slice(6); if (!W.skill || W.skill.id !== id) openSkill(id); V = { name: 'skill' }; }
+  else if (/^ch-\d+$/.test(h) && chOf(+h.slice(3))) V = { name: 'chapter', ch: +h.slice(3) };
+  else if (/^quiz-\d+$/.test(h) && chOf(+h.slice(5))) { W.special = null; const n = +h.slice(5); if (!W.quiz || W.quiz.ch !== n || W.quiz.done) W.quiz = null; W.quizCh = n; V = { name: 'quiz' }; }
+  else if (h === 'session') { V = { name: 'session' }; W.sess = null; }
+  else if (/^card-\d+$/.test(h) && window.CARDS && window.CARDS[+h.slice(5)]) V = { name: 'card', n: +h.slice(5) };
+  else if (/^act-\d+$/.test(h) && window.ACTS && window.ACTS[+h.slice(4)]) V = { name: 'act', n: +h.slice(4) };
+  else if (/^place-\d+$/.test(h) && chOf(+h.slice(6))) { W.quiz = null; W.special = { kind: 'place', ch: +h.slice(6) }; V = { name: 'quiz' }; }
+  else if (h === 'challenge-mid' || h === 'challenge-book') { W.quiz = null; W.special = { kind: h.slice(10), ch: 0 }; V = { name: 'quiz' }; }
+  else if (['review', 'quiz', 'progress'].includes(h)) { V = { name: h }; if (h === 'quiz' && !(W.quiz && !W.quiz.done && W.quiz.kind)) W.special = null; if (h === 'review' && W.review && W.review.stage !== 'run') W.review = null; if (h === 'quiz' && !(W.quiz && !W.quiz.done)) { W.quiz = null; W.quizCh = null; } }
+  else V = { name: 'home' };
+  render(); window.scrollTo({ top: 0 });
+}
+window.addEventListener('hashchange', route);
+route(); cloud();
+window.__test = { W, gen, grade, diagnose, parseNum, normNum, SK, ORDER, rawLevel, level, record, sk, P: () => P, setP: x => { P = x; }, blank, norm, INTERVALS, isFading, sessionsThisWeek, planSession, icsFile };
+}
+</script>
+</body>
+</html>
